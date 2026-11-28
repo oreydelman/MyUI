@@ -1,5 +1,5 @@
-import { type ComponentRef, forwardRef } from 'react';
-import type { TextInput as NativeTextInput } from 'react-native';
+import { forwardRef, type ForwardRefExoticComponent, type RefAttributes } from 'react';
+import type { TextInputInstance } from 'react-native';
 
 import { Input, type InputProps } from '../inputs/Input';
 import { NumberInput } from '../inputs/NumberInput';
@@ -25,7 +25,10 @@ export interface TextInputProps
  * @example
  * <TextInput name="title" label="Title" required maxLength={80} />
  */
-export const TextInput = forwardRef<ComponentRef<typeof NativeTextInput>, TextInputProps>(
+// Annotated so the published types keep React Native's public ref type.
+export const TextInput: ForwardRefExoticComponent<
+  TextInputProps & RefAttributes<TextInputInstance>
+> = forwardRef<TextInputInstance, TextInputProps>(
   (
     {
       name,

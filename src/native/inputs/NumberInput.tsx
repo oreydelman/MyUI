@@ -1,5 +1,5 @@
-import { type ComponentRef, forwardRef, useState } from 'react';
-import type { TextInput } from 'react-native';
+import { forwardRef, type ForwardRefExoticComponent, type RefAttributes, useState } from 'react';
+import type { TextInputInstance } from 'react-native';
 
 import {
   formatDraftWithCommas,
@@ -26,7 +26,10 @@ export interface NumberInputProps extends Omit<
  * @example
  * <NumberInput label="Amount" value={amount} onChange={setAmount} thousandSeparators />
  */
-export const NumberInput = forwardRef<ComponentRef<typeof TextInput>, NumberInputProps>(
+// Annotated so the published types keep React Native's public ref type.
+export const NumberInput: ForwardRefExoticComponent<
+  NumberInputProps & RefAttributes<TextInputInstance>
+> = forwardRef<TextInputInstance, NumberInputProps>(
   ({ value, onChange, thousandSeparators = false, onChangeText, onBlur, ...props }, ref) => {
     // What is being typed, so "1." and "-" survive until they become a number.
     const [draft, setDraft] = useState<string | null>(null);

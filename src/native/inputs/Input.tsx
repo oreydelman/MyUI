@@ -1,7 +1,8 @@
 import {
-  type ComponentRef,
   forwardRef,
+  type ForwardRefExoticComponent,
   type ReactNode,
+  type RefAttributes,
   useImperativeHandle,
   useRef,
   useState,
@@ -10,6 +11,7 @@ import {
   Pressable,
   StyleSheet,
   TextInput,
+  type TextInputInstance,
   type TextInputProps as NativeTextInputProps,
   View,
 } from 'react-native';
@@ -29,97 +31,99 @@ export interface InputProps extends NativeTextInputProps, FieldProps {
  * @example
  * <Input label="Title" value={title} onChangeText={setTitle} error={titleError} />
  */
-export const Input = forwardRef<ComponentRef<typeof TextInput>, InputProps>(
-  (
-    {
-      label,
-      error,
-      helperText,
-      containerStyle,
-      startAdornment,
-      endAdornment,
-      style,
-      multiline = false,
-      editable = true,
-      onFocus,
-      onBlur,
-      accessibilityLabel,
-      accessibilityHint,
-      ...props
-    },
-    ref
-  ) => {
-    const theme = useTheme();
-    const inputRef = useRef<ComponentRef<typeof TextInput>>(null);
-    const [isFocused, setIsFocused] = useState(false);
+// Annotated so the published types keep React Native's public ref type.
+export const Input: ForwardRefExoticComponent<InputProps & RefAttributes<TextInputInstance>> =
+  forwardRef<TextInputInstance, InputProps>(
+    (
+      {
+        label,
+        error,
+        helperText,
+        containerStyle,
+        startAdornment,
+        endAdornment,
+        style,
+        multiline = false,
+        editable = true,
+        onFocus,
+        onBlur,
+        accessibilityLabel,
+        accessibilityHint,
+        ...props
+      },
+      ref
+    ) => {
+      const theme = useTheme();
+      const inputRef = useRef<TextInputInstance>(null);
+      const [isFocused, setIsFocused] = useState(false);
 
-    useImperativeHandle(ref, () => inputRef.current!, []);
+      useImperativeHandle(ref, () => inputRef.current!, []);
 
-    return (
-      <View style={containerStyle}>
-        {/* The whole box focuses the input, not only the line of text. */}
-        <Pressable
-          accessible={false}
-          onPress={() => inputRef.current?.focus()}
-          style={[
-            getFieldBoxStyle(theme, {
-              isActive: isFocused,
-              hasError: Boolean(error),
-              isDisabled: !editable,
-            }),
-            multiline && { paddingVertical: theme.spacing(1) },
-          ]}
-        >
-          {startAdornment}
-          <View style={styles.body}>
-            {Boolean(label) && (
-              <AppText
-                variant="caption"
-                color={error ? 'error' : isFocused ? 'primary' : 'text.secondary'}
-                numberOfLines={1}
-              >
-                {label}
-              </AppText>
-            )}
-            <TextInput
-              ref={inputRef}
-              placeholderTextColor={theme.colors.text.disabled}
-              selectionColor={theme.colors.primary.main}
-              keyboardAppearance={theme.mode}
-              {...props}
-              multiline={multiline}
-              editable={editable}
-              accessibilityLabel={accessibilityLabel ?? (label || props.placeholder)}
-              accessibilityHint={accessibilityHint ?? getFieldMessage({ error, helperText })}
-              onFocus={event => {
-                setIsFocused(true);
-                onFocus?.(event);
-              }}
-              onBlur={event => {
-                setIsFocused(false);
-                onBlur?.(event);
-              }}
-              style={[
-                styles.input,
-                theme.font('regular'),
-                {
-                  fontSize: theme.typography.body1.fontSize,
-                  color: theme.colors.text.primary,
-                  minHeight: theme.typography.body1.lineHeight,
-                  writingDirection: theme.direction,
-                },
-                multiline && styles.multiline,
-                style,
-              ]}
-            />
-          </View>
-          {endAdornment}
-        </Pressable>
-        <FieldMessage error={error} helperText={helperText} />
-      </View>
-    );
-  }
-);
+      return (
+        <View style={containerStyle}>
+          {/* The whole box focuses the input, not only the line of text. */}
+          <Pressable
+            accessible={false}
+            onPress={() => inputRef.current?.focus()}
+            style={[
+              getFieldBoxStyle(theme, {
+                isActive: isFocused,
+                hasError: Boolean(error),
+                isDisabled: !editable,
+              }),
+              multiline && { paddingVertical: theme.spacing(1) },
+            ]}
+          >
+            {startAdornment}
+            <View style={styles.body}>
+              {Boolean(label) && (
+                <AppText
+                  variant="caption"
+                  color={error ? 'error' : isFocused ? 'primary' : 'text.secondary'}
+                  numberOfLines={1}
+                >
+                  {label}
+                </AppText>
+              )}
+              <TextInput
+                ref={inputRef}
+                placeholderTextColor={theme.colors.text.disabled}
+                selectionColor={theme.colors.primary.main}
+                keyboardAppearance={theme.mode}
+                {...props}
+                multiline={multiline}
+                editable={editable}
+                accessibilityLabel={accessibilityLabel ?? (label || props.placeholder)}
+                accessibilityHint={accessibilityHint ?? getFieldMessage({ error, helperText })}
+                onFocus={event => {
+                  setIsFocused(true);
+                  onFocus?.(event);
+                }}
+                onBlur={event => {
+                  setIsFocused(false);
+                  onBlur?.(event);
+                }}
+                style={[
+                  styles.input,
+                  theme.font('regular'),
+                  {
+                    fontSize: theme.typography.body1.fontSize,
+                    color: theme.colors.text.primary,
+                    minHeight: theme.typography.body1.lineHeight,
+                    writingDirection: theme.direction,
+                  },
+                  multiline && styles.multiline,
+                  style,
+                ]}
+              />
+            </View>
+            {endAdornment}
+          </Pressable>
+          <FieldMessage error={error} helperText={helperText} />
+        </View>
+      );
+    }
+  );
 
 Input.displayName = 'Input';
 
