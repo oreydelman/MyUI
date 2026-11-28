@@ -6,3 +6,4 @@ export * from './inputs';
 export * from './labels';
 export * from './layout';
 export * from './theme/core';
+export * from './ui';
