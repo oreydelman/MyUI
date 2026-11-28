@@ -155,6 +155,7 @@
   "files": [
     "dist",
     "COMPONENTS.md",
+    "COMPONENTS_NATIVE.md",
     "DECISIONS.md",
     "docs/USING_MYUI.md"
   ],

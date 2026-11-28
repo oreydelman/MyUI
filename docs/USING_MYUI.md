@@ -1,6 +1,31 @@
 # Using MyUI in an app
 
-For the `CLAUDE.md` of a consuming app. Paste this block:
+For the `CLAUDE.md` of a consuming app. Paste the block for its platform.
+
+## React Native / Expo apps
+
+```markdown
+## UI
+
+UI comes from `@orharush/myui/native` (react-hook-form fields: `@orharush/myui/native/forms`). Read
+`node_modules/@orharush/myui/COMPONENTS_NATIVE.md` before building any UI. Never recreate a
+component that exists there. If something is missing, say so: it is either app-specific (build it
+here from MyUI primitives) or belongs in MyUI itself.
+
+- Never import the root `@orharush/myui`, MUI or react-dom.
+- Layout with `Row` / `Column`; every screen starts with `PageLayout`; text is `AppText`.
+- Screens register `usePageHeader` and, if they create something, `usePrimaryAction`.
+- Confirmations are `ConfirmDialog`. Every data region handles loading, error and empty.
+- Colors, spacing and radii come from `useTheme()`, never hex values.
+- All text is translated: pass strings as props, and built-in ones through `MyUIProvider`.
+- Right-to-left: use `start` / `end`, never `left` / `right`; transforms are not mirrored.
+- Test on a phone and at 900px and wider, in dark and light, LTR and RTL.
+```
+
+Wiring, outermost first: `SafeAreaProvider` → `AppThemeProvider` → `MyUIProvider` (translations) →
+`ErrorBoundary` → `SnackbarProvider` → `AppShell` → navigator.
+
+## Web apps
 
 ```markdown
 ## UI

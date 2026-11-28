@@ -1,6 +1,6 @@
 # MyUI: working rules
 
-Private React component library (`@orharush/myui`). `DESIGN_GUIDELINES.md` is the design source of
+Private component library (`@orharush/myui`) for web and React Native. `DESIGN_GUIDELINES.md` is the design source of
 truth; `DECISIONS.md` records where this package differs and why. Lyra is the reference app: read it,
 never modify it. Don't invent design patterns; extract and generalize.
 
@@ -20,11 +20,11 @@ API calls, no data-fetching libraries, no app routes.
 - Defaults carry the design (spacing, radius, motion, state structure). Props override specifics:
   labels, icons, theme colors, actions, `sx`. Merge `sx` with `mergeSx`.
 - Composition and slots over boolean flags. At 15+ props, split the component.
-- Text comes from props or `useLabels()`. A new built-in string goes in `src/labels/defaultLabels.ts`
+- Text comes from props or `useLabels()`. A new built-in string goes in `src/core/labels/defaultLabels.ts`
   with an English default. No i18n libraries.
-- No hex colors outside `src/theme/`. Use palette tokens and `alpha()`; accept entity colors as
+- No hex colors outside a `theme/` folder. Use palette tokens and `alpha()`; accept entity colors as
   `ThemeColor` and resolve them with `resolveThemeColor`.
-- Radii, sizes, durations and media queries come from `src/theme/tokens.ts`. Durations are
+- Radii, sizes, durations and media queries come from `src/core/theme/tokens.ts`. Durations are
   150 / 200 / 300ms. Never `transition: 'all'`.
 - Hover transforms go inside `media.canHover`. New animations respect `media.reducedMotion`.
 - Touch targets are at least 40px (dense controls: at least on `media.coarsePointer`).
@@ -35,14 +35,23 @@ API calls, no data-fetching libraries, no app routes.
 - Every exported component and hook has a one-line JSDoc description and an `@example`.
 - `const` arrow functions. Comments explain why, not what. Name functions by what they do.
 
+## Platforms
+
+`src/core` has no UI dependency. `src/web` and `src/native` use core and never each other. Put shared
+logic and design values in core. A change to a component's behavior usually belongs in both
+platforms; say so if you only change one. Native rules: React Native `Animated` and
+`useReducedMotion`, `start` / `end` styles, `theme.direction` for transforms, `getDirectionProps` on
+every root including each `Modal`. Native tests run on Jest (`npm run test:native`), where `render`
+and `fireEvent` are awaited. Native docs go in `COMPONENTS_NATIVE.md`.
+
 ## Entry points and peers
 
 Root, `/layout`, `/hooks`, `/dialogs`, `/inputs`, `/ui` may import **required peers only**.
 `/theme` (provider), `/shell`, `/date`, `/motion` may use optional peers. Root-safe code must never
 import from those four; shared contexts live in dependency-free modules
-(e.g. `src/theme/colorModeContext.ts`). `npm run verify:dist` enforces this.
+(e.g. `src/web/theme/colorModeContext.ts`). `npm run verify:dist` enforces this.
 
-A new entry needs: `src/<name>/index.ts`, `tsup.config.ts`, `package.json` `exports`, and
+A new entry needs: `src/web/<name>/index.ts`, `tsup.config.ts`, `package.json` `exports`, and
 `scripts/verify-dist.mjs`.
 
 ## Adding a component
@@ -51,7 +60,7 @@ A new entry needs: `src/<name>/index.ts`, `tsup.config.ts`, `package.json` `expo
 2. A story in `stories/`
 3. At least a smoke test in `tests/`
 4. A row in `COMPONENTS.md` and, if it answers a common need, in its decision guide
-   (`tests/docs.test.ts` fails otherwise)
+   (`tests/web/docs.test.ts` fails otherwise)
 
 ## Releasing
 

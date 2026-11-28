@@ -1,0 +1,185 @@
+# MyUI component index: React Native
+
+Read this before building any UI in a React Native or Expo app. For web apps read `COMPONENTS.md`.
+If a row fits, use that component; don't recreate it.
+
+| Import from                   | Holds                                    |
+| ----------------------------- | ---------------------------------------- |
+| `@orharush/myui/native`       | everything except react-hook-form fields |
+| `@orharush/myui/native/forms` | react-hook-form fields and `FormDialog`  |
+
+Never import the root `@orharush/myui` in a native app: that is the web version.
+
+## Decision guide
+
+| I need…                                                 | Use                                                                    |
+| ------------------------------------------------------- | ---------------------------------------------------------------------- |
+| theme and dark/light                                    | `AppThemeProvider`, `useTheme`                                         |
+| the app frame (header, side panel, drawer, bottom tabs) | `AppShell`                                                             |
+| text / a button / an icon button / a surface            | `AppText` / `Button` / `IconButton` / `Card`                           |
+| a horizontal / vertical container                       | `Row` / `Column`                                                       |
+| the screen container                                    | `PageLayout`                                                           |
+| a screen title, create action, back button              | `usePageHeader`, `usePrimaryAction`, `useBackAction`                   |
+| a text or number field                                  | `Input` / `NumberInput` (react-hook-form: `TextInput`)                 |
+| a dropdown                                              | `SelectInput` (`RHFSelect`, `RHFGroupedSelect`)                        |
+| on/off                                                  | `SwitchInput` (`RHFSwitch`)                                            |
+| 2–4 choices                                             | `ToggleGroup` (`RHFToggleGroup`)                                       |
+| a date or month                                         | `DateInput` (`RHFDatePicker`)                                          |
+| to browse by month / day                                | `MonthSelector` / `DaySelector`                                        |
+| a view switch / status filter / multi-filter            | `SegmentedToggle` / `FilterChips` / `MultiSelectChip`                  |
+| "are you sure?"                                         | `ConfirmDialog`                                                        |
+| a create or edit popup                                  | `FormDialog` (without react-hook-form: `AppDialog`)                    |
+| any other popup                                         | `AppDialog` with `DialogContent`, `DialogActions`                      |
+| undo instead of confirm                                 | `useUndoableAction` + `UndoSnackbar`                                   |
+| success / error message                                 | `useSnackbar`                                                          |
+| empty / failed / loading region                         | `EmptyState` / `ErrorState` / `ListSkeleton`, `CardGridSkeleton`       |
+| app boot / crash                                        | `LoadingScreen` / `ErrorBoundary`                                      |
+| a list row / a section / a card grid                    | `ListRow` + `IconFrame` / `SectionCard` / `CardGrid` + `ClickableCard` |
+| an overflow menu                                        | `MenuTriggerButton` + `ActionMenu`                                     |
+
+A data component renders its states in this order: **loading → error → empty → content**.
+Icons are Ionicons names, or a function `({ color, size }) => node` (`IconSource`).
+
+## Theme, primitives, layout
+
+| Name                                                              | Use when                                    | Key props                                                             |
+| ----------------------------------------------------------------- | ------------------------------------------- | --------------------------------------------------------------------- |
+| `AppThemeProvider`                                                | once, at the root                           | `brand`, `direction`, `fonts`, `storage`, `storageKey`, `defaultMode` |
+| `useTheme`                                                        | reading colors, spacing, radius, typography |                                                                       |
+| `useAppTheme`                                                     | changing the color mode                     | `toggleColorMode`, `setColorMode`, `mode`                             |
+| `createNativeTheme`, `resolveThemeColor`, `alpha`, `contrastText` | custom styling                              |                                                                       |
+| `MyUIProvider`, `useLabels`                                       | translating built-in strings                | `labels`                                                              |
+| `AppText`                                                         | all text                                    | `variant`, `color`, `weight`, `align`                                 |
+| `Icon`                                                            | one icon                                    | `icon`, `color`, `size`, `mirrorInRtl`                                |
+| `Button`                                                          | actions                                     | `label`, `variant`, `color`, `size`, `icon`, `loading`, `onPress`     |
+| `IconButton`                                                      | icon-only actions                           | `icon`, `label`, `onPress`                                            |
+| `Card`                                                            | a plain surface                             | `padding`                                                             |
+| `Divider`                                                         | separating rows                             |                                                                       |
+| `Row`, `Column`, `Center`                                         | layout                                      | `spacing`, `alignItems`, `justifyContent`, `flex`, `wrap`             |
+| `ResponsiveRow`                                                   | a row that stacks on phones                 |                                                                       |
+| `ScrollableColumn`                                                | a scrolling region                          | `spacing`                                                             |
+| `PageLayout`                                                      | every screen                                | `hasNaturalHeight` (scrolls), `spacing`                               |
+
+## Hooks
+
+| Name                                                  | Use when                          |
+| ----------------------------------------------------- | --------------------------------- |
+| `useIsSmallScreen`, `useIsMobile`, `useIsLargeScreen` | below 900 / below 600 / from 1200 |
+| `useOpen`                                             | dialog state                      |
+| `useDebouncedValue`, `useMinLoadingDuration`          | timing                            |
+| `useUndoableAction`                                   | optimistic delete with undo       |
+| `useReducedMotion`                                    | before any animation              |
+| `useInsets`                                           | safe-area padding                 |
+| `isNavItemActive`, `findActiveItem`                   | custom navigation                 |
+
+## Shell
+
+| Name                                                                                      | Use when                          | Key props                                                                                                                            |
+| ----------------------------------------------------------------------------------------- | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `AppShell`                                                                                | framing the app, with any router  | `navigation { sidebar, drawer?, bottom }`, `pathname`, `onNavigate`, `sidebar`, `headerEnd`, `showCreateButton`, `showTitleOnMobile` |
+| `usePageHeader`                                                                           | screen title                      | `(title)`                                                                                                                            |
+| `usePrimaryAction`                                                                        | the screen's create action        | `(fn \| null)`                                                                                                                       |
+| `useNavBarActions`, `useNavBarCenter`                                                     | header controls                   | `(node)`                                                                                                                             |
+| `useBackAction`                                                                           | header back button                | `(fn \| null)`                                                                                                                       |
+| `useDrawer`                                                                               | opening the drawer yourself       | `openDrawer`                                                                                                                         |
+| `AppHeader`, `BottomNav`, `Sidebar`, `Drawer`, `PageHeaderProvider`, `usePageHeaderState` | custom shells only                |                                                                                                                                      |
+| `useSidebar`                                                                              | slot content reacting to collapse |                                                                                                                                      |
+| `BrandLogo`                                                                               | icon and wordmark                 | `icon`, `name`, `showWordmark`                                                                                                       |
+| `ThemeToggleButton`                                                                       | a theme switch outside the header |                                                                                                                                      |
+
+`NavItem`: `{ title, icon, activeIcon?, route, badge?, matchPrefix? }`.
+`NavSection`: `{ id, title?, icon?, pinned?, items }`.
+
+### expo-router
+
+```tsx
+// app/_layout.tsx, inside SafeAreaProvider and AppThemeProvider
+const pathname = usePathname();
+
+<AppShell
+  navigation={navigation}
+  pathname={pathname}
+  onNavigate={route => router.navigate(route as Href)}
+>
+  <Stack screenOptions={{ headerShown: false }} />
+</AppShell>;
+```
+
+Header slots follow the latest mounted screen and return to the one below when it leaves, which
+suits `Stack`. A navigator that keeps sibling screens mounted (`Tabs`) needs the hooks inside a
+component rendered only while `useIsFocused()` is true. The shell handles safe areas: drop your own
+top padding.
+
+## Dialogs
+
+Render dialogs only while open. Dialogs draw above toasts.
+
+| Name                                       | Use when                      | Key props                                                           |
+| ------------------------------------------ | ----------------------------- | ------------------------------------------------------------------- |
+| `AppDialog`                                | sheet below 900, dialog above | `isOpen`, `closeDialog`, `title`, `forceDialog`, `maxWidth`         |
+| `DialogContent`, `DialogActions`           | its body and buttons          |                                                                     |
+| `useDialogActionStyle`, `useDialogVariant` | sizing buttons in a sheet     | `useDialogActionStyle(isPrimary)`                                   |
+| `ConfirmDialog`                            | confirmations                 | `title`, `description`, `onConfirm`, `confirmLabel`, `confirmColor` |
+
+## Inputs (`/native`, controlled)
+
+Fields take `label`, `error`, `helperText`, `containerStyle`.
+
+| Name                                   | Use when                  | Key props                                                                    |
+| -------------------------------------- | ------------------------- | ---------------------------------------------------------------------------- |
+| `Input`                                | free text                 | RN `TextInput` props, `startAdornment`, `endAdornment`                       |
+| `NumberInput`                          | numbers, up to 2 decimals | `value: number \| null`, `onChange`, `thousandSeparators`                    |
+| `SelectInput`                          | one of a list             | `value`, `onChange`, `options` or `groups`                                   |
+| `SwitchInput`                          | on/off                    | `label`, `helper`, `value`, `onChange`                                       |
+| `ToggleGroup`                          | 2–4 form choices          | `options`, `value`, `onChange`                                               |
+| `SegmentedToggle`                      | view switch               | `options`, `value`, `onChange`                                               |
+| `MultiSelectChip`, `buildGroupedItems` | multi-value filter        | `items`, `selectedIds`, `onChange`                                           |
+| `IconPickerInput`                      | storing an icon name      | `icons`, `value`, `onChange`                                                 |
+| `DateInput`                            | date or month             | `value` (`YYYY-MM-DD`), `monthYearOnly`, `minDate`, `maxDate`, `formatValue` |
+| `MonthSelector`, `DaySelector`         | stepping through periods  | `value`, `onChange`, `formatLabel`                                           |
+
+Month and weekday names follow the device locale; pass the formatters to follow the app's language.
+`NumberInput`'s keyboard has no minus key on iOS: override `keyboardType` for negatives.
+
+## Forms (`/native/forms`)
+
+All take `name`, `required`, `rules`, inside a `FormProvider`.
+
+| Name                            | Use when                                                                 |
+| ------------------------------- | ------------------------------------------------------------------------ |
+| `TextInput`                     | text or number (`type="number"`)                                         |
+| `RHFSelect`, `RHFGroupedSelect` | dropdowns                                                                |
+| `RHFSwitch`                     | boolean                                                                  |
+| `RHFToggleGroup`                | 2–4 choices                                                              |
+| `RHFIconPicker`                 | icon name                                                                |
+| `RHFDatePicker`                 | date string                                                              |
+| `FormDialog`                    | create / edit popup; `onSubmit` may return `false` or throw to stay open |
+
+## UI
+
+| Name                                                | Use when               | Key props                                                            |
+| --------------------------------------------------- | ---------------------- | -------------------------------------------------------------------- |
+| `EmptyState`                                        | no data                | `icon`, `title`, `description`, `action`, `isMuted`, `variant`       |
+| `ErrorState`                                        | loading failed         | `message`, `onRetry`                                                 |
+| `ErrorBoundary`, `ErrorFallback`                    | crashes                | `fallback`, `onError`, `onReload`                                    |
+| `ListSkeleton`, `CardGridSkeleton`                  | loading                | `rows` / `count`, `columns`                                          |
+| `LoadingScreen`, `PulseIcon`                        | app boot               | `icon`, `caption`                                                    |
+| `SnackbarProvider`, `useSnackbar`                   | toasts                 | `alertSuccess`, `alertError`, `alertWarning`, `alertInfo`            |
+| `UndoSnackbar`                                      | undo                   | `open`, `actionKey`, `message`, `onUndo`, `onExpire`, `bottomOffset` |
+| `IconFrame`                                         | tinted icon tile       | `icon`, `color`, `size`                                              |
+| `ListRow`                                           | one row                | `title`, `subtitle`, `icon`, `value`, `onPress`, `endAction`         |
+| `SectionCard`, `ViewAllLink`                        | titled section         | `title`, `action` / `onPress`                                        |
+| `CardGrid`, `ClickableCard`                         | entity cards           | `columns` / `onPress`, `action`, `accentColor`                       |
+| `ActionMenu`, `MenuTriggerButton`                   | overflow actions       | `open`, `onClose`, `items`                                           |
+| `SettingsGroup`, `SettingsRow`, `ExpandableSection` | settings               | `title`, `label`, `helper`                                           |
+| `FilterChips`, `QuickPickChip`, `MetricChip`        | chips                  |                                                                      |
+| `InfoTooltip`                                       | "?" explanation        | `content`                                                            |
+| `ActionFab`                                         | floating create button | `onPress` or `actions`                                               |
+| `SwipeToDelete`                                     | swipe shortcut         | `onDelete`                                                           |
+
+`SnackbarProvider`, `UndoSnackbar`, `ActionFab`, `LoadingScreen` and `ErrorFallback` position
+against their parent: place them at the app or screen root, not inside scrolling content.
+
+## Not in this package
+
+Charts, file and image pickers, tables. Anything that knows a domain or an API belongs in the app.

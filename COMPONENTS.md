@@ -1,4 +1,6 @@
-# MyUI component index
+# MyUI component index: web
+
+React Native and Expo apps: read `COMPONENTS_NATIVE.md` instead.
 
 Read this before building any UI. If a row fits, use that component; don't recreate it.
 Every component accepts `sx` (or the underlying MUI props) unless noted. Props with `?` are optional.

@@ -1,19 +1,52 @@
 # @orharush/myui
 
-Private React component library for the Lyra product family: theme, layout, app shell, dialogs,
+Private component library for the Lyra product family, in two versions with matching names:
+**web** (React + MUI) and **native** (React Native / Expo). Theme, layout, app shell, dialogs,
 form inputs and UI building blocks. Dark first, RTL ready, no business logic.
 
-- [COMPONENTS.md](COMPONENTS.md): what exists and when to use it
+- [COMPONENTS.md](COMPONENTS.md): web components and when to use them
+- [COMPONENTS_NATIVE.md](COMPONENTS_NATIVE.md): React Native components and when to use them
 - [docs/USING_MYUI.md](docs/USING_MYUI.md): rules to paste into a consuming app's `CLAUDE.md`
 - [DECISIONS.md](DECISIONS.md): design decisions and differences from Lyra
 - [DESIGN_GUIDELINES.md](DESIGN_GUIDELINES.md): the source design spec
 
-## Install
+## React Native / Expo
+
+Import from `@orharush/myui/native` (and `/native/forms` for react-hook-form). Needs React 19,
+React Native 0.88+, `@expo/vector-icons` and `react-native-safe-area-context`.
+
+```powershell
+npm i github:OrHarush/MyUI#v0.2.0 @expo/vector-icons react-native-safe-area-context
+```
+
+**pnpm** blocks the build of a git package until you allow it. The first install fails and prints
+the exact entry, which includes the commit; add it to `pnpm-workspace.yaml` and install again. A
+new version needs a new entry.
+
+```yaml
+allowBuilds:
+  '@orharush/myui@git+https://github.com/OrHarush/MyUI.git#<commit>': true
+```
+
+```tsx
+<SafeAreaProvider>
+  <AppThemeProvider brand={brand} storage={AsyncStorage} storageKey="home:colorMode">
+    <AppShell navigation={navigation} pathname={pathname} onNavigate={go}>
+      {screens}
+    </AppShell>
+  </AppThemeProvider>
+</SafeAreaProvider>
+```
+
+For Hebrew on a device, set the direction with `I18nManager.forceRTL`; the provider follows it. The
+rest of this README is about the web version, except brand palettes (shared) and releasing.
+
+## Install (web)
 
 ### From git (works today)
 
 ```powershell
-npm i github:OrHarush/MyUI#v0.1.0
+npm i github:OrHarush/MyUI#v0.2.0
 ```
 
 npm clones the tag, installs the dev dependencies and runs `prepare` to build, so the first install
@@ -33,12 +66,12 @@ Set `NODE_AUTH_TOKEN` to a GitHub personal access token (classic) with `read:pac
 the token. Then:
 
 ```powershell
-npm i @orharush/myui@0.1.0
+npm i @orharush/myui@0.2.0
 ```
 
-## Peer dependencies
+## Peer dependencies (web)
 
-Required:
+Only `react` is required for every app. For web install:
 
 ```powershell
 npm i react react-dom @mui/material@7 @mui/icons-material@7 @emotion/react @emotion/styled react-router-dom react-hook-form
@@ -179,11 +212,11 @@ npm run check
 3. Tag the commit and push the tag:
 
    ```powershell
-   git tag -a v0.1.1 -m "v0.1.1"
+   git tag -a v0.2.1 -m "v0.2.1"
    ```
 
    ```powershell
-   git push origin main v0.1.1
+   git push origin main v0.2.1
    ```
 
 4. [The publish workflow](.github/workflows/publish.yml) checks that the tag matches

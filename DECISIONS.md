@@ -45,6 +45,26 @@
 - `QuickPickChip` takes a `trailing` node instead of formatting shekels; `MetricChip` takes a theme
   color instead of Lyra's "spending up is red" rule.
 
+## Native version (0.2.0)
+
+- **One package, three source folders:** `core` (logic, labels, brand, tokens), `web`, `native`.
+  Lint and `verify:dist` keep web and native from importing each other. One package, because a git
+  install can't take a subfolder.
+- **Every peer except `react` is now optional**, so a native app doesn't install MUI and a web app
+  doesn't install React Native. Web import paths are unchanged.
+- **Controlled inputs first** (`Input`, `SelectInput`, …); react-hook-form wrappers live on
+  `/native/forms`, so apps without it don't need it.
+- **No router or date library.** `AppShell` takes `pathname` and `onNavigate`; dates are
+  `YYYY-MM-DD` strings; animations use React Native `Animated`; the only native peers are
+  safe-area-context and Ionicons.
+- **Primitives exist only on native** (`AppText`, `Button`, `IconButton`, `Card`): web uses MUI's.
+- **Naming:** `onClick` is `onPress`, `sx` is `style`. No backdrop blur, gradients or hover effects.
+- **Page header slots are stacked** on both platforms: the latest screen wins and the one below
+  returns when it leaves.
+- **Ambient animations** (skeleton pulse, pulse rings) are slower than the 150 / 200 / 300 set.
+- **Installing from git builds both versions**, so the first install also downloads React Native
+  build tooling, even for a web app.
+
 ## Package structure
 
 - **Root excludes anything with an optional peer.** `AppThemeProvider` is on `/theme` (emotion cache,
