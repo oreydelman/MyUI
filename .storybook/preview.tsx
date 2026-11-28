@@ -1,8 +1,8 @@
 import type { Preview } from '@storybook/react-vite';
 import { MemoryRouter } from 'react-router-dom';
 
-import { MyUIProvider } from '../src/labels';
-import { AppThemeProvider, type ColorMode } from '../src/theme';
+import { MyUIProvider } from '../src/core/labels';
+import { AppThemeProvider, type ColorMode } from '../src/web/theme';
 import { brands } from './brands';
 
 const preview: Preview = {

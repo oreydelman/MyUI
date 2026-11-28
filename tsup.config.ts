@@ -1,24 +1,45 @@
-import { defineConfig } from 'tsup';
+import { defineConfig, type Options } from 'tsup';
 
-export default defineConfig({
-  entry: [
-    'src/index.ts',
-    'src/theme/index.ts',
-    'src/layout/index.ts',
-    'src/hooks/index.ts',
-    'src/shell/index.ts',
-    'src/dialogs/index.ts',
-    'src/inputs/index.ts',
-    'src/ui/index.ts',
-    'src/date/index.ts',
-    'src/motion/index.ts',
-  ],
+const shared: Options = {
   format: ['esm', 'cjs'],
   dts: true,
   // Shared chunks keep every React context a single instance across entries, in both formats.
   splitting: true,
   treeshake: true,
   sourcemap: true,
-  clean: true,
+  // The build script empties `dist` once: the two builds run side by side.
+  clean: false,
   target: 'es2022',
-});
+};
+
+// Output names are the public import paths, whatever the source folders are called.
+const web = (name: string) => [name, `src/web/${name}.ts`] as const;
+
+export default defineConfig([
+  {
+    ...shared,
+    entry: Object.fromEntries([
+      ...[
+        'index',
+        'theme/index',
+        'layout/index',
+        'hooks/index',
+        'shell/index',
+        'dialogs/index',
+        'inputs/index',
+        'ui/index',
+        'date/index',
+        'motion/index',
+      ].map(web),
+      ['core/index', 'src/core/index.ts'],
+    ]),
+  },
+  {
+    ...shared,
+    entry: {
+      'native/index': 'src/native/index.ts',
+      'native/forms/index': 'src/native/forms/index.ts',
+    },
+    tsconfig: 'tsconfig.native.json',
+  },
+]);

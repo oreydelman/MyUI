@@ -4,8 +4,8 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     globals: true,
-    setupFiles: ['./tests/setup.ts'],
-    include: ['tests/**/*.test.{ts,tsx}'],
+    setupFiles: ['./tests/web/setup.ts'],
+    include: ['tests/web/**/*.test.{ts,tsx}'],
     restoreMocks: true,
     testTimeout: 15000,
   },

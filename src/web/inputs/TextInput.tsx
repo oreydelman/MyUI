@@ -1,0 +1,146 @@
+import TextField, { type TextFieldProps } from '@mui/material/TextField';
+import { type ChangeEvent, forwardRef, useImperativeHandle, useRef, useState } from 'react';
+import { type RegisterOptions, useController } from 'react-hook-form';
+
+import {
+  formatDraftWithCommas,
+  formatWithCommas,
+  parseDraftNumber,
+  sanitizeDecimalInput,
+} from '../../core/forms/numberFormat';
+import { useFieldRules } from '../../core/forms/useFieldRules';
+import { useLabels } from '../../core/labels/MyUIProvider';
+
+export type TextInputProps = Omit<TextFieldProps, 'name' | 'required' | 'label' | 'inputRef'> & {
+  /** Field path in the surrounding react-hook-form form. */
+  name: string;
+  label?: string;
+  /** `true` uses the `required` label; a string is used as the message. */
+  required?: boolean | string;
+  /** For `type="number"`. */
+  min?: number;
+  max?: number;
+  /** For text. */
+  minLength?: number;
+  maxLength?: number;
+  /** Extra react-hook-form rules. Don't combine with a schema resolver. */
+  rules?: RegisterOptions;
+  /** For `type="number"`: group thousands while typing. The form value stays a number. */
+  thousandSeparators?: boolean;
+};
+
+/**
+ * The text field of every form: filled, full width, wired to react-hook-form. Number fields store
+ * numbers (`null` when empty).
+ *
+ * @example
+ * <TextInput name="title" label="Title" required maxLength={80} />
+ */
+export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
+  (
+    {
+      name,
+      label = '',
+      required,
+      min,
+      max,
+      minLength,
+      maxLength,
+      rules,
+      thousandSeparators = false,
+      type,
+      fullWidth = true,
+      helperText,
+      error,
+      slotProps,
+      onChange,
+      onBlur,
+      ...props
+    },
+    ref
+  ) => {
+    const labels = useLabels();
+    const fieldRules = useFieldRules({
+      label,
+      type,
+      required,
+      min,
+      max,
+      minLength,
+      maxLength,
+      rules,
+    });
+    const { field, fieldState } = useController({ name, rules: fieldRules });
+    const [draft, setDraft] = useState<string | null>(null);
+    const inputRef = useRef<HTMLInputElement | null>(null);
+
+    useImperativeHandle(ref, () => inputRef.current!, []);
+
+    const isGrouped = type === 'number' && thousandSeparators;
+    const errorMessage = fieldState.error?.message
+      ? labels.fieldError(fieldState.error.message, label)
+      : undefined;
+
+    const changeValue = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+      const raw = event.target.value;
+
+      if (isGrouped) {
+        const sanitized = sanitizeDecimalInput(raw);
+
+        setDraft(sanitized);
+        field.onChange(parseDraftNumber(sanitized));
+      } else if (type === 'number') {
+        field.onChange(raw === '' ? null : Number(raw));
+      } else if (type === 'date') {
+        field.onChange(raw === '' ? undefined : raw);
+      } else {
+        field.onChange(event);
+      }
+
+      onChange?.(event);
+    };
+
+    const displayValue = () => {
+      if (!isGrouped) {
+        return field.value ?? '';
+      }
+
+      return draft === null ? formatWithCommas(field.value) : formatDraftWithCommas(draft);
+    };
+
+    return (
+      <TextField
+        variant="filled"
+        {...props}
+        name={field.name}
+        label={label}
+        type={isGrouped ? 'text' : type}
+        value={displayValue()}
+        onChange={changeValue}
+        onBlur={event => {
+          setDraft(null);
+          field.onBlur();
+          onBlur?.(event);
+        }}
+        inputRef={(element: HTMLInputElement | null) => {
+          inputRef.current = element;
+          // Lets react-hook-form focus the first invalid field.
+          field.ref(element);
+        }}
+        fullWidth={fullWidth}
+        error={Boolean(errorMessage) || error}
+        helperText={errorMessage ?? helperText}
+        slotProps={{
+          ...slotProps,
+          htmlInput: {
+            ...(isGrouped && { inputMode: 'decimal' }),
+            ...(type === 'number' && { min, max }),
+            ...slotProps?.htmlInput,
+          },
+        }}
+      />
+    );
+  }
+);
+
+TextInput.displayName = 'TextInput';

@@ -9,7 +9,7 @@ import dayjs from 'dayjs';
 import { type ReactNode, useState } from 'react';
 import { type FieldValues, FormProvider, useForm } from 'react-hook-form';
 
-import { DaySelector, MonthSelector, RHFDatePicker } from '../src/date';
+import { DaySelector, MonthSelector, RHFDatePicker } from '../src/web/date';
 import {
   buildGroupedItems,
   MultiSelectChip,
@@ -20,8 +20,8 @@ import {
   RHFToggleGroup,
   SegmentedToggle,
   TextInput,
-} from '../src/inputs';
-import { Column } from '../src/layout';
+} from '../src/web/inputs';
+import { Column } from '../src/web/layout';
 
 const meta: Meta = {
   title: 'Inputs/Components',

@@ -6,7 +6,7 @@ import { Switch, Typography } from '@mui/material';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 
-import { Column, Row } from '../src/layout';
+import { Column, Row } from '../src/web/layout';
 import {
   ActionFab,
   ActionMenu,
@@ -24,7 +24,7 @@ import {
   SettingsGroup,
   SettingsRow,
   ViewAllLink,
-} from '../src/ui';
+} from '../src/web/ui';
 
 const meta: Meta = { title: 'UI/Display and actions' };
 

@@ -1,4 +1,4 @@
-import { type BrandPalette, defaultBrand } from '../src/theme';
+import { type BrandPalette, defaultBrand } from '../src/web/theme';
 
 /** A deliberately contrasting second brand, to catch anything that assumes purple. */
 const forestBrand: BrandPalette = {

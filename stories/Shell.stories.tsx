@@ -9,7 +9,7 @@ import { Card, CardContent, Typography } from '@mui/material';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Route, Routes } from 'react-router-dom';
 
-import { PageLayout } from '../src/layout';
+import { PageLayout } from '../src/web/layout';
 import {
   AppLayout,
   type AppNavigation,
@@ -22,7 +22,7 @@ import {
   ThemeToggleButton,
   usePageHeader,
   usePrimaryAction,
-} from '../src/shell';
+} from '../src/web/shell';
 
 const meta: Meta = { title: 'Shell/Components', parameters: { layout: 'fullscreen' } };
 

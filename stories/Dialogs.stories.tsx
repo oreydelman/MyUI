@@ -2,9 +2,9 @@ import { Button, DialogActions, DialogContent, Typography } from '@mui/material'
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { FormProvider, useForm } from 'react-hook-form';
 
-import { AppDialog, ConfirmDialog, FormDialog } from '../src/dialogs';
-import { useOpen } from '../src/hooks';
-import { TextInput } from '../src/inputs';
+import { AppDialog, ConfirmDialog, FormDialog } from '../src/web/dialogs';
+import { useOpen } from '../src/web/hooks';
+import { TextInput } from '../src/web/inputs';
 
 const meta: Meta = { title: 'Dialogs/Components' };
 

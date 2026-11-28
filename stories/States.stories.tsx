@@ -4,9 +4,9 @@ import TaskIcon from '@mui/icons-material/TaskAlt';
 import { Button } from '@mui/material';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { useUndoableAction } from '../src/hooks';
-import { Column } from '../src/layout';
-import { SwipeToDelete } from '../src/motion';
+import { useUndoableAction } from '../src/web/hooks';
+import { Column } from '../src/web/layout';
+import { SwipeToDelete } from '../src/web/motion';
 import {
   CardGridSkeleton,
   EmptyState,
@@ -20,7 +20,7 @@ import {
   SnackbarProvider,
   UndoSnackbar,
   useSnackbar,
-} from '../src/ui';
+} from '../src/web/ui';
 
 const meta: Meta = { title: 'UI/States and feedback' };
 
