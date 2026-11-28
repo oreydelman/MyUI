@@ -29,13 +29,16 @@ export interface AppThemeProviderProps {
   disableCssBaseline?: boolean;
 }
 
+// Node's ESM loader hands over this CommonJS package as `{ default: plugin }`; bundlers don't.
+const stylisRtl = (rtlPlugin as unknown as { default?: typeof rtlPlugin }).default ?? rtlPlugin;
+
 let rtlCache: ReturnType<typeof createCache> | undefined;
 let ltrCache: ReturnType<typeof createCache> | undefined;
 
 // Created on first use so that importing this module has no side effects.
 const getEmotionCache = (direction: 'ltr' | 'rtl') => {
   if (direction === 'rtl') {
-    rtlCache ??= createCache({ key: 'muirtl', stylisPlugins: [prefixer, rtlPlugin] });
+    rtlCache ??= createCache({ key: 'muirtl', stylisPlugins: [prefixer, stylisRtl] });
 
     return rtlCache;
   }

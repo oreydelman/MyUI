@@ -64,7 +64,8 @@ export const QuickPickChip = forwardRef<HTMLButtonElement, QuickPickChipProps>(
           variant="body2"
           sx={{ color: isActive ? 'primary.contrastText' : 'text.secondary' }}
         >
-          {trailing}
+          {/* Isolated, so "×2" or a signed number keeps its order inside RTL text. */}
+          <bdi>{trailing}</bdi>
         </Typography>
       )}
     </ButtonBase>
