@@ -8,6 +8,8 @@ export interface MyUILabels {
   retry: string;
   reload: string;
   close: string;
+  back: string;
+  clear: string;
   more: string;
   undo: string;
   search: string;
@@ -57,6 +59,8 @@ export const defaultLabels: MyUILabels = {
   retry: 'Retry',
   reload: 'Reload',
   close: 'Close',
+  back: 'Back',
+  clear: 'Clear',
   more: 'More actions',
   undo: 'Undo',
   search: 'Search',
@@ -65,7 +69,7 @@ export const defaultLabels: MyUILabels = {
   loading: 'Loading…',
   loadError: 'Something went wrong while loading.',
   errorTitle: 'Something went wrong',
-  errorDescription: 'Reload the page to try again.',
+  errorDescription: 'Reload to try again.',
   noOptions: 'No options',
   chooseIcon: 'Choose an icon',
   quickActions: 'Quick actions',

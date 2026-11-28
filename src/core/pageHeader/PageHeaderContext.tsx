@@ -1,14 +1,14 @@
 import {
   createContext,
-  type Dispatch,
   type ReactNode,
-  type SetStateAction,
+  useCallback,
   useContext,
   useEffect,
   useMemo,
   useRef,
-  useState,
 } from 'react';
+
+import { type SlotWriter, useSlotStack, useSlotValue } from './useSlotStack';
 
 export interface PageHeaderState {
   title: string;
@@ -17,16 +17,16 @@ export interface PageHeaderState {
   primaryAction: (() => void) | null;
 }
 
-interface PageHeaderSetters {
-  setTitle: Dispatch<SetStateAction<string>>;
-  setNavBarActions: Dispatch<SetStateAction<ReactNode>>;
-  setNavBarCenter: Dispatch<SetStateAction<ReactNode>>;
-  setPrimaryAction: Dispatch<SetStateAction<(() => void) | null>>;
+interface PageHeaderSlots {
+  title: SlotWriter<string>;
+  navBarActions: SlotWriter<ReactNode>;
+  navBarCenter: SlotWriter<ReactNode>;
+  primaryAction: SlotWriter<(() => void) | null>;
 }
 
-const noop = () => {};
+const noopWriter = { set: () => {}, remove: () => {} };
 
-// Two contexts: pages only subscribe to the stable setters, so filling a slot never re-renders the
+// Two contexts: pages only subscribe to the stable writers, so filling a slot never re-renders the
 // page that filled it. That is what makes inline values safe here.
 const StateContext = createContext<PageHeaderState>({
   title: '',
@@ -35,28 +35,33 @@ const StateContext = createContext<PageHeaderState>({
   primaryAction: null,
 });
 
-const SettersContext = createContext<PageHeaderSetters>({
-  setTitle: noop,
-  setNavBarActions: noop,
-  setNavBarCenter: noop,
-  setPrimaryAction: noop,
+const SlotsContext = createContext<PageHeaderSlots>({
+  title: noopWriter,
+  navBarActions: noopWriter,
+  navBarCenter: noopWriter,
+  primaryAction: noopWriter,
 });
 
 /**
- * Holds what the current page pushes into the shell. `AppLayout` already includes it.
+ * Holds what the current page pushes into the shell. The app shells already include it.
  *
  * @example
  * <PageHeaderProvider><MyShell /></PageHeaderProvider>
  */
 export const PageHeaderProvider = ({ children }: { children: ReactNode }) => {
-  const [title, setTitle] = useState('');
-  const [navBarActions, setNavBarActions] = useState<ReactNode>(null);
-  const [navBarCenter, setNavBarCenter] = useState<ReactNode>(null);
-  const [primaryAction, setPrimaryAction] = useState<(() => void) | null>(null);
+  const [title, titleSlot] = useSlotStack('');
+  const [navBarActions, actionsSlot] = useSlotStack<ReactNode>(null);
+  const [navBarCenter, centerSlot] = useSlotStack<ReactNode>(null);
+  const [primaryAction, primarySlot] = useSlotStack<(() => void) | null>(null);
 
-  const setters = useMemo(
-    () => ({ setTitle, setNavBarActions, setNavBarCenter, setPrimaryAction }),
-    []
+  const slots = useMemo(
+    () => ({
+      title: titleSlot,
+      navBarActions: actionsSlot,
+      navBarCenter: centerSlot,
+      primaryAction: primarySlot,
+    }),
+    [titleSlot, actionsSlot, centerSlot, primarySlot]
   );
   const state = useMemo(
     () => ({ title, navBarActions, navBarCenter, primaryAction }),
@@ -64,9 +69,9 @@ export const PageHeaderProvider = ({ children }: { children: ReactNode }) => {
   );
 
   return (
-    <SettersContext.Provider value={setters}>
+    <SlotsContext.Provider value={slots}>
       <StateContext.Provider value={state}>{children}</StateContext.Provider>
-    </SettersContext.Provider>
+    </SlotsContext.Provider>
   );
 };
 
@@ -79,19 +84,13 @@ export const PageHeaderProvider = ({ children }: { children: ReactNode }) => {
 export const usePageHeaderState = () => useContext(StateContext);
 
 /**
- * Sets the page title shown in the desktop top bar.
+ * Sets the page title shown in the top bar.
  *
  * @example
  * usePageHeader(t('tasks.title'));
  */
 export const usePageHeader = (title: string) => {
-  const { setTitle } = useContext(SettersContext);
-
-  useEffect(() => {
-    setTitle(title);
-
-    return () => setTitle('');
-  }, [title, setTitle]);
+  useSlotValue(useContext(SlotsContext).title, title);
 };
 
 /**
@@ -101,55 +100,35 @@ export const usePageHeader = (title: string) => {
  * useNavBarActions(<SegmentedToggle options={views} value={view} onChange={setView} />);
  */
 export const useNavBarActions = (actions: ReactNode) => {
-  const { setNavBarActions } = useContext(SettersContext);
-
-  useEffect(() => {
-    setNavBarActions(actions);
-  }, [actions, setNavBarActions]);
-
-  useEffect(() => () => setNavBarActions(null), [setNavBarActions]);
+  useSlotValue(useContext(SlotsContext).navBarActions, actions);
 };
 
 /**
- * Puts one control in the middle of the mobile top bar (at the end on desktop), such as a period
- * selector.
+ * Puts one control in the middle of the mobile top bar (at the end on wide screens), such as a
+ * period selector.
  *
  * @example
  * useNavBarCenter(<MonthSelector value={month} onChange={setMonth} />);
  */
 export const useNavBarCenter = (node: ReactNode) => {
-  const { setNavBarCenter } = useContext(SettersContext);
-
-  useEffect(() => {
-    setNavBarCenter(node);
-  }, [node, setNavBarCenter]);
-
-  useEffect(() => () => setNavBarCenter(null), [setNavBarCenter]);
+  useSlotValue(useContext(SlotsContext).navBarCenter, node);
 };
 
 /**
  * Registers the page's single create action. It drives the center "+" of the bottom navigation.
- * Pass `null` to hide it.
+ * Pass `null` for a page that has none.
  *
  * @example
  * usePrimaryAction(openCreateDialog);
  */
 export const usePrimaryAction = (action: (() => void) | null) => {
-  const { setPrimaryAction } = useContext(SettersContext);
   const actionRef = useRef(action);
   const hasAction = action !== null;
+  const run = useCallback(() => actionRef.current?.(), []);
 
   useEffect(() => {
     actionRef.current = action;
   });
 
-  useEffect(() => {
-    if (!hasAction) {
-      return;
-    }
-
-    setPrimaryAction(() => () => actionRef.current?.());
-
-    return () => setPrimaryAction(null);
-  }, [hasAction, setPrimaryAction]);
+  useSlotValue(useContext(SlotsContext).primaryAction, hasAction ? run : null);
 };

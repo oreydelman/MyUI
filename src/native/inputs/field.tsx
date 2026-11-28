@@ -1,0 +1,141 @@
+import { type ComponentRef, forwardRef, type ReactNode } from 'react';
+import { Pressable, type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native';
+
+import { AppText } from '../primitives/AppText';
+import { Icon, type IconSource } from '../primitives/Icon';
+import { useTheme } from '../theme/AppThemeProvider';
+import type { NativeTheme } from '../theme/createNativeTheme';
+
+/** The props every field shares: its caption, its message and its outer layout. */
+export interface FieldProps {
+  label?: string;
+  /** `true` marks the field invalid; a string is also shown instead of `helperText`. */
+  error?: boolean | string;
+  helperText?: string;
+  containerStyle?: StyleProp<ViewStyle>;
+}
+
+interface FieldState {
+  isActive: boolean;
+  hasError: boolean;
+  isDisabled: boolean;
+}
+
+export const getFieldBoxStyle = (
+  theme: NativeTheme,
+  { isActive, hasError, isDisabled }: FieldState
+): ViewStyle => ({
+  flexDirection: 'row',
+  alignItems: 'center',
+  gap: theme.spacing(1),
+  minHeight: theme.sizes.inputHeight,
+  paddingHorizontal: theme.spacing(1.5),
+  borderRadius: theme.radius.control,
+  borderWidth: 1,
+  borderColor: hasError
+    ? theme.colors.error.main
+    : isActive
+      ? theme.colors.primary.main
+      : theme.colors.divider,
+  backgroundColor: isActive ? theme.colors.surface.inputFocus : theme.colors.surface.input,
+  opacity: isDisabled ? 0.6 : 1,
+});
+
+/** The message under a field: its error text, or else its helper text. */
+export const getFieldMessage = ({ error, helperText }: Pick<FieldProps, 'error' | 'helperText'>) =>
+  typeof error === 'string' && error ? error : helperText;
+
+export const FieldMessage = (props: Pick<FieldProps, 'error' | 'helperText'>) => {
+  const theme = useTheme();
+  const message = getFieldMessage(props);
+
+  if (!message) {
+    return null;
+  }
+
+  return (
+    <AppText
+      variant="caption"
+      color={props.error ? 'error' : 'text.secondary'}
+      accessibilityLiveRegion={props.error ? 'polite' : 'none'}
+      style={{ paddingHorizontal: theme.spacing(1.5), paddingTop: theme.spacing(0.5) }}
+    >
+      {message}
+    </AppText>
+  );
+};
+
+interface PickerFieldProps extends FieldProps {
+  valueText: string;
+  placeholder?: string;
+  disabled?: boolean;
+  /** Its sheet is showing, so it looks focused. */
+  isOpen: boolean;
+  onPress: () => void;
+  startAdornment?: ReactNode;
+  icon: IconSource;
+}
+
+/** A field that looks like a text input and opens a sheet when pressed. */
+export const PickerField = forwardRef<ComponentRef<typeof View>, PickerFieldProps>(
+  (
+    {
+      label,
+      error,
+      helperText,
+      containerStyle,
+      valueText,
+      placeholder,
+      disabled = false,
+      isOpen,
+      onPress,
+      startAdornment,
+      icon,
+    },
+    ref
+  ) => {
+    const theme = useTheme();
+
+    return (
+      <View style={containerStyle}>
+        <Pressable
+          ref={ref}
+          accessibilityRole="button"
+          accessibilityLabel={label || placeholder || valueText}
+          accessibilityValue={{ text: valueText || placeholder }}
+          accessibilityHint={getFieldMessage({ error, helperText })}
+          accessibilityState={{ disabled, expanded: isOpen }}
+          disabled={disabled}
+          onPress={onPress}
+          style={getFieldBoxStyle(theme, {
+            isActive: isOpen,
+            hasError: Boolean(error),
+            isDisabled: disabled,
+          })}
+        >
+          {startAdornment}
+          <View style={styles.body}>
+            {Boolean(label) && (
+              <AppText
+                variant="caption"
+                color={error ? 'error' : isOpen ? 'primary' : 'text.secondary'}
+                numberOfLines={1}
+              >
+                {label}
+              </AppText>
+            )}
+            <AppText color={valueText ? 'text.primary' : 'text.disabled'} numberOfLines={1}>
+              {valueText || placeholder || ' '}
+            </AppText>
+          </View>
+          <Icon icon={icon} color="text.secondary" />
+        </Pressable>
+        <FieldMessage error={error} helperText={helperText} />
+      </View>
+    );
+  }
+);
+
+PickerField.displayName = 'PickerField';
+
+const styles = StyleSheet.create({ body: { flex: 1, minWidth: 0 } });
