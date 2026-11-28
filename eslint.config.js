@@ -15,7 +15,7 @@ export default tseslint.config(
   react.configs.flat.recommended,
   jsxA11y.flatConfigs.recommended,
   {
-    files: ['**/*.{ts,tsx,js}'],
+    files: ['**/*.{ts,tsx,js,mjs}'],
     languageOptions: { globals: { ...globals.browser, ...globals.node } },
     plugins: { 'react-hooks': reactHooks, 'simple-import-sort': simpleImportSort },
     settings: { react: { version: '19' } },

@@ -144,7 +144,8 @@
     "test:watch": "vitest",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
-    "check": "npm run lint && npm run format:check && npm run typecheck && npm test && npm run build"
+    "check": "npm run lint && npm run format:check && npm run typecheck && npm test && npm run build && npm run verify:dist",
+    "verify:dist": "node scripts/verify-dist.mjs"
   },
   "peerDependencies": {
     "@emotion/cache": "^11.11.0",
@@ -195,6 +196,7 @@
     "@testing-library/jest-dom": "6.9.1",
     "@testing-library/react": "16.3.3",
     "@testing-library/user-event": "14.6.13",
+    "@types/node": "22.20.7",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "@types/stylis": "4.2.7",
