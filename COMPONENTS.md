@@ -1,0 +1,204 @@
+# MyUI component index
+
+Read this before building any UI. If a row fits, use that component; don't recreate it.
+Every component accepts `sx` (or the underlying MUI props) unless noted. Props with `?` are optional.
+
+## Decision guide
+
+| I need…                                            | Use                                                                        |
+| -------------------------------------------------- | -------------------------------------------------------------------------- |
+| a horizontal / vertical flex container             | `Row` / `Column`                                                           |
+| something centered in the free space               | `Center`                                                                   |
+| the page container                                 | `PageLayout`                                                               |
+| the whole app frame (sidebar, top bar, bottom nav) | `AppLayout` (`/shell`)                                                     |
+| a page title, a create action, top-bar controls    | `usePageHeader`, `usePrimaryAction`, `useNavBarActions`, `useNavBarCenter` |
+| theme, dark/light, RTL                             | `AppThemeProvider` (`/theme`)                                              |
+| a form field                                       | `TextInput`                                                                |
+| a form dropdown                                    | `RHFSelect` (grouped: `RHFGroupedSelect`)                                  |
+| a form on/off value                                | `RHFSwitch`                                                                |
+| a form choice between 2–4 options                  | `RHFToggleGroup`                                                           |
+| a form date or month                               | `RHFDatePicker` (`/date`)                                                  |
+| a form icon choice                                 | `RHFIconPicker`                                                            |
+| a view switch (range, sort) that isn't form data   | `SegmentedToggle`                                                          |
+| a status filter over a list                        | `FilterChips`                                                              |
+| a multi-value filter                               | `MultiSelectChip`                                                          |
+| to browse by month / day                           | `MonthSelector` / `DaySelector` (`/date`)                                  |
+| a create or edit form in a popup                   | `FormDialog`                                                               |
+| a "are you sure?"                                  | `ConfirmDialog`                                                            |
+| any other popup or panel                           | `AppDialog`                                                                |
+| undo instead of confirm (cheap, frequent delete)   | `useUndoableAction` + `UndoSnackbar`                                       |
+| to say an action worked or failed                  | `useSnackbar`                                                              |
+| "nothing here yet" / "no results"                  | `EmptyState`                                                               |
+| "couldn't load"                                    | `ErrorState`                                                               |
+| "loading" in a data region                         | `ListSkeleton` / `CardGridSkeleton`                                        |
+| "loading" while the app boots                      | `LoadingScreen`                                                            |
+| a crash screen                                     | `ErrorBoundary` (+ `ErrorFallback`)                                        |
+| a grid of editable things                          | `CardGrid` + `ClickableCard`                                               |
+| a "⋮" menu                                         | `MenuTriggerButton` + `ActionMenu`                                         |
+| a list row                                         | `ListRow` + `IconFrame`                                                    |
+| a titled dashboard card                            | `SectionCard` + `ViewAllLink`                                              |
+| a settings screen                                  | `SettingsGroup` + `SettingsRow`, `ExpandableSection`                       |
+| a status or figure badge                           | `MetricChip`                                                               |
+| a one-tap preset                                   | `QuickPickChip`                                                            |
+| an inline explanation                              | `InfoTooltip`                                                              |
+| a floating create button on desktop                | `ActionFab`                                                                |
+
+A data component renders its states in this order: **loading → error → empty → content**.
+
+## Import paths
+
+`@orharush/myui` (root) re-exports `/layout`, `/hooks`, `/dialogs`, `/inputs`, `/ui`, labels and the
+theme functions. These need an extra optional peer, so they are **only** on their subpath:
+
+| Subpath                                     | Extra peers                                     |
+| ------------------------------------------- | ----------------------------------------------- |
+| `@orharush/myui/theme` (`AppThemeProvider`) | `@emotion/cache`, `stylis`, `stylis-plugin-rtl` |
+| `@orharush/myui/shell`                      | `framer-motion`                                 |
+| `@orharush/myui/date`                       | `@mui/x-date-pickers`, `dayjs`                  |
+| `@orharush/myui/motion`                     | `framer-motion`                                 |
+
+In the tables, "root" means `@orharush/myui` or the named subpath; other values are the only path.
+
+## Theme and labels
+
+| Name                                             | Import         | Use when                                               | Key props                                                              | Don't use for                             |
+| ------------------------------------------------ | -------------- | ------------------------------------------------------ | ---------------------------------------------------------------------- | ----------------------------------------- |
+| `AppThemeProvider`                               | `/theme`       | once, at the app root                                  | `brand`, `direction`, `lang?`, `storageKey`, `fonts?`, `themeOptions?` | scoping colors to one section             |
+| `useAppTheme`                                    | root, `/theme` | reading or changing the color mode                     | returns `mode`, `toggleColorMode`, `setColorMode`                      | reading theme tokens (use MUI `useTheme`) |
+| `createAppTheme`                                 | root, `/theme` | you need the MUI theme object (tests, custom provider) | `brand`, `mode`, `{ direction, fonts, themeOptions }`                  | normal apps (the provider calls it)       |
+| `defaultBrand`                                   | root, `/theme` | the Lyra palette, or a base to spread                  | type `BrandPalette`                                                    |                                           |
+| `resolveThemeColor`                              | root, `/theme` | turning `'success'` or an entity color into CSS        | `(theme, color)`                                                       | plain `sx` colors                         |
+| `radius`, `sizes`, `duration`, `easing`, `media` | root, `/theme` | matching the design tokens in custom UI                |                                                                        | colors                                    |
+| `MyUIProvider`                                   | root           | translating built-in strings                           | `labels`                                                               | text you pass as props                    |
+| `useLabels`                                      | root           | reusing a built-in string                              |                                                                        | app copy                                  |
+
+## Layout (root, `/layout`)
+
+| Name                | Use when                                 | Key props                                    | Don't use for                            |
+| ------------------- | ---------------------------------------- | -------------------------------------------- | ---------------------------------------- |
+| `Row`               | children side by side                    | MUI `Stack` props                            | stacking vertically                      |
+| `Column`            | children stacked                         | MUI `Stack` props                            |                                          |
+| `Center`            | centering a spinner or state             | `Column` props                               | page containers                          |
+| `ScrollableColumn`  | an inner scrolling region                | `maxHeight?`                                 | the page itself (`AppLayout` scrolls it) |
+| `ResponsiveRow`     | a row that stacks below 600px            | `Stack` props                                | rows that must stay horizontal           |
+| `PageLayout`        | the root of every page                   | `hasNaturalHeight?` (long pages), `spacing?` | sections inside a page                   |
+| `getScrollbarStyle` | the themed scrollbar on your own element | `sx={getScrollbarStyle}`                     |                                          |
+
+## Hooks (root, `/hooks`)
+
+| Name                    | Use when                                                            |
+| ----------------------- | ------------------------------------------------------------------- |
+| `useIsSmallScreen`      | below 900px: mobile shell behavior                                  |
+| `useIsMobile`           | below 600px: phone-only behavior                                    |
+| `useIsLargeScreen`      | 1200px and up                                                       |
+| `useOpen`               | dialog state: `[isOpen, open, close]`                               |
+| `useDebouncedValue`     | waiting for typing to stop                                          |
+| `useMinLoadingDuration` | stopping a loader from flashing                                     |
+| `useOnlineStatus`       | showing offline state                                               |
+| `useUndoableAction`     | optimistic delete with undo: `pending`, `trigger`, `undo`, `expire` |
+| `useDragScroll`         | mouse-dragging a horizontal strip                                   |
+| `useInViewTrigger`      | infinite scroll sentinel                                            |
+| `useFittingRowCount`    | showing only as many rows as fit (`FIT_ROW_ATTRIBUTE`)              |
+
+## App shell (`/shell`)
+
+| Name                                       | Use when                                        | Key props                                                                                                          | Don't use for                |
+| ------------------------------------------ | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | ---------------------------- |
+| `AppLayout`                                | the signed-in app frame, as a layout route      | `navigation: { sidebar, drawer?, bottom }`, `sidebar?: { brand, headerContent, footer, storageKey }`, `navBarEnd?` | login or marketing pages     |
+| `usePageHeader`                            | titling a page (desktop top bar)                | `(title)`                                                                                                          | mobile headings              |
+| `usePrimaryAction`                         | the page's one create action (mobile "+")       | `(fn \| null)`                                                                                                     | secondary actions            |
+| `useNavBarActions`                         | controls next to the title                      | `(node)`                                                                                                           | the create button            |
+| `useNavBarCenter`                          | a period selector in the top bar                | `(node)`                                                                                                           | more than one control        |
+| `usePageHeaderState`, `PageHeaderProvider` | building a custom shell                         |                                                                                                                    | pages inside `AppLayout`     |
+| `Sidebar`                                  | custom shells only                              | `sections`, `drawerSections?`, `brand?`, `footer?`, `expanded?`, `mobileOpen`                                      | inside `AppLayout`           |
+| `SidebarFooterButton`                      | an action in the sidebar footer                 | `icon`, `label`                                                                                                    | navigation (add a `NavItem`) |
+| `useSidebar`                               | slot content reacting to collapse               | `expanded`, `isDrawer`, `closeDrawer`                                                                              |                              |
+| `NavBar`                                   | custom shells only                              | `end?`, `showThemeToggle?`                                                                                         | inside `AppLayout`           |
+| `BottomNav`                                | custom shells only                              | `items` (max 4)                                                                                                    | tabs inside a page           |
+| `BrandLogo`                                | the app icon and wordmark                       | `icon`, `name`, `showWordmark?`                                                                                    |                              |
+| `ThemeToggleButton`                        | a theme switch outside the top bar (login page) |                                                                                                                    |                              |
+| `findActiveItem`, `isNavItemActive`        | your own nav highlighting                       |                                                                                                                    |                              |
+
+`NavItem`: `{ title, icon, route, badge?, matchPrefix? }`. `NavSection`: `{ id, title?, icon?, items }`
+(title + icon = collapsible group on desktop).
+
+## Dialogs (root, `/dialogs`)
+
+Render dialogs only while open: `{isOpen && <XDialog … />}`.
+
+| Name            | Use when                                                  | Key props                                                                                                                   | Don't use for                          |
+| --------------- | --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
+| `AppDialog`     | content panels: dialog on desktop, bottom sheet on mobile | `isOpen`, `closeDialog`, `title`, `titleIcon?`, `forceDialog?`, `maxWidth?`; children are `DialogContent` / `DialogActions` | confirmations, simple forms            |
+| `FormDialog`    | create / edit forms (inside `FormProvider`)               | `title`, `onSubmit` (throw or return `false` to stay open), `isUpdateForm?`, `submitLabel?`, `isPending?`                   | multi-step flows (compose `AppDialog`) |
+| `ConfirmDialog` | delete, leave, remove, "are you sure"                     | `title`, `description?`, `onConfirm`, `confirmLabel?`, `confirmColor?`, `children?`                                         | forms; cheap deletes (use undo)        |
+
+## Inputs (root, `/inputs`)
+
+All `RHF*` fields and `TextInput` need a surrounding react-hook-form `FormProvider`. With a schema
+resolver, don't also pass `required` / `rules`.
+
+| Name                | Use when                                   | Key props                                                                                                            | Don't use for                                 |
+| ------------------- | ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
+| `TextInput`         | any typed field                            | `name`, `label`, `required?`, `type?`, `min?`/`max?`, `minLength?`/`maxLength?`, `thousandSeparators?`, `multiline?` | fields outside a form (MUI `TextField`)       |
+| `RHFSelect`         | pick one from a list                       | `name`, `options: { value, label, content? }[]`                                                                      | 2–4 options (`RHFToggleGroup`)                |
+| `RHFGroupedSelect`  | pick one from grouped options              | `groups: { label?, options }[]`                                                                                      |                                               |
+| `RHFSwitch`         | boolean setting in a form                  | `name`, `label`, `helper?`                                                                                           | immediate settings (`SettingsRow` + `Switch`) |
+| `RHFToggleGroup`    | 2–4 short options                          | `name`, `options: { value, label, icon?, color? }[]`                                                                 | view switching                                |
+| `RHFIconPicker`     | storing an icon name                       | `name`, `icons: Record<string, Icon>`                                                                                |                                               |
+| `SegmentedToggle`   | view options (not form data)               | `options`, `value`, `onChange`, `ariaLabel`                                                                          | form values, status filters                   |
+| `MultiSelectChip`   | filtering by several values                | `label`, `items`, `selectedIds`, `onChange`                                                                          | form fields                                   |
+| `buildGroupedItems` | headers and dividers for `MultiSelectChip` | `(groups)`                                                                                                           |                                               |
+
+## Date (`/date`)
+
+`RHFDatePicker` and `DaySelector` need MUI's `LocalizationProvider` with the dayjs adapter.
+
+| Name            | Use when                                | Key props                                                   | Don't use for |
+| --------------- | --------------------------------------- | ----------------------------------------------------------- | ------------- |
+| `RHFDatePicker` | a date in a form; value is `YYYY-MM-DD` | `name`, `monthYearOnly?`, `minDate?`, `maxDate?`            | date-times    |
+| `MonthSelector` | browsing data by month                  | `value`, `onChange`, `minDate?`, `maxDate?`, `formatLabel?` | form fields   |
+| `DaySelector`   | browsing data by day                    | `value`, `onChange`, `format?`                              | form fields   |
+
+## UI (root, `/ui`)
+
+| Name                | Use when                                                          | Key props                                                                                              | Don't use for                            |
+| ------------------- | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ | ---------------------------------------- |
+| `EmptyState`        | a region has no data                                              | `icon`, `title`, `description?`, `action?`, `isMuted?` (filtered), `variant?` (`inline` inside a card) | errors, loading                          |
+| `ErrorState`        | a region failed to load                                           | `message?`, `onRetry?`                                                                                 | form errors, crashes                     |
+| `ErrorBoundary`     | catching render crashes                                           | `fallback?`, `onError?`                                                                                | request errors                           |
+| `ErrorFallback`     | a full-screen crash page                                          | `onReload?`, `icon?`, `title?`, `description?`                                                         | region errors                            |
+| `ListSkeleton`      | loading a list                                                    | `rows?`, `hasTrailing?`                                                                                | unusual layouts (compose MUI `Skeleton`) |
+| `CardGridSkeleton`  | loading a card grid                                               | `count?`, `cardHeight?`, `columns?`                                                                    |                                          |
+| `LoadingScreen`     | app boot                                                          | `icon?`, `caption?`                                                                                    | data loading                             |
+| `PulseIcon`         | the pulsing brand mark                                            | `icon`, `size?`, `animateEntry?`                                                                       | spinners                                 |
+| `SnackbarProvider`  | once, inside the theme provider                                   | `autoHideDuration?`                                                                                    |                                          |
+| `useSnackbar`       | toasts: `alertSuccess`, `alertError`, `alertWarning`, `alertInfo` |                                                                                                        | undo, field errors                       |
+| `UndoSnackbar`      | offering undo                                                     | `open`, `actionKey`, `message`, `onUndo`, `onExpire`                                                   | notifications                            |
+| `CardGrid`          | 1 / 2 / 3 column grid                                             | `columns?`                                                                                             | lists                                    |
+| `ClickableCard`     | an entity card that opens on click                                | `onClick`, `accentColor?`                                                                              | static content (`Card`)                  |
+| `SectionCard`       | a titled page section                                             | `title`, `action?`                                                                                     | clickable entities                       |
+| `ViewAllLink`       | "See all" in a header                                             | `to`, `label?`                                                                                         | primary actions                          |
+| `ListRow`           | icon, title, subtitle, value                                      | `title`, `subtitle?`, `icon?`, `value?`, `onClick?`, `endAction?`                                      | tabular data (MUI `Table`)               |
+| `IconFrame`         | tinted icon tile                                                  | `icon`, `color?`, `size?`                                                                              | buttons                                  |
+| `ActionMenu`        | overflow actions                                                  | `items: { label, onClick, icon?, color?, disabled?, tooltip? }[]`, `anchorEl`, `open`, `onClose`       | choosing a value                         |
+| `MenuTriggerButton` | the "⋮" that opens it                                             | `onClick`                                                                                              | other icon buttons                       |
+| `SettingsGroup`     | a titled list of settings                                         | `title?`                                                                                               |                                          |
+| `SettingsRow`       | label + helper + control                                          | `label`, `helper?`, children                                                                           | form fields                              |
+| `ExpandableSection` | collapsible content                                               | `title`, `defaultExpanded?`, `isExpanded?`                                                             | sidebar groups (config does it)          |
+| `FilterChips`       | one-of status filter                                              | `options`, `value`, `onChange`                                                                         | multi-select, form values                |
+| `QuickPickChip`     | apply a preset in one tap                                         | `label`, `trailing?`, `isActive?`, `startAdornment?`                                                   | filtering                                |
+| `MetricChip`        | small tinted status / figure                                      | `label`, `color?`, `icon?`, `tooltip?`, `isLtr?`                                                       | actions                                  |
+| `InfoTooltip`       | a "?" explanation                                                 | `content`                                                                                              | essential information                    |
+| `ActionFab`         | desktop floating create button                                    | `onClick` or `actions`                                                                                 | mobile (`usePrimaryAction`)              |
+
+## Motion (`/motion`)
+
+| Name            | Use when                       | Key props                         | Don't use for          |
+| --------------- | ------------------------------ | --------------------------------- | ---------------------- |
+| `SwipeToDelete` | touch shortcut to delete a row | `onDelete`, `label?`, `disabled?` | the only way to delete |
+
+## Not in this package
+
+Tables, tabs, progress bars, banners, buttons, avatars and charts: use MUI directly; the theme
+styles them. Money and number formatting is the app's job. Anything that knows about a domain or an
+API belongs in the app.
