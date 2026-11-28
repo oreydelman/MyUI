@@ -4,6 +4,7 @@ import { Animated, Easing, Modal, Pressable, StyleSheet, View } from 'react-nati
 import { useLabels } from '../../core/labels/MyUIProvider';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import { type ColorModeStorage, useTheme } from '../theme/AppThemeProvider';
+import { getDirectionProps } from '../theme/directionProps';
 import type { NavSection } from './navigation';
 import { type NavHighlight, NavList } from './NavList';
 import { SidebarContext } from './SidebarContext';
@@ -150,6 +151,7 @@ export const Drawer = ({
     return null;
   }
 
+  const direction = getDirectionProps(theme.direction);
   // Transforms are not mirrored: the hidden position is past whichever edge is the start.
   const hiddenOffset = theme.direction === 'rtl' ? width : -width;
 
@@ -163,7 +165,7 @@ export const Drawer = ({
       statusBarTranslucent
       supportedOrientations={['portrait', 'landscape']}
     >
-      <View style={[styles.fill, { direction: theme.direction }]}>
+      <View {...direction.webProps} style={[styles.fill, direction.directionStyle]}>
         <Animated.View style={[StyleSheet.absoluteFill, { opacity: progress }]}>
           <Pressable
             testID="drawer-backdrop"

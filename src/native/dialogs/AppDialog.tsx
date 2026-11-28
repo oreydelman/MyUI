@@ -23,6 +23,7 @@ import { Icon, type IconSource } from '../primitives/Icon';
 import { IconButton } from '../primitives/IconButton';
 import { useTheme } from '../theme/AppThemeProvider';
 import type { ThemeColor } from '../theme/createNativeTheme';
+import { getDirectionProps } from '../theme/directionProps';
 
 export interface BaseDialogProps {
   isOpen: boolean;
@@ -152,6 +153,7 @@ export const AppDialog = ({
   const insets = useInsets();
   const reduceMotion = useReducedMotion();
   const isSheet = useIsSmallScreen() && !forceDialog;
+  const direction = getDirectionProps(theme.direction);
   const surface = {
     backgroundColor: theme.colors.background.paper,
     borderColor: theme.colors.divider,
@@ -168,10 +170,11 @@ export const AppDialog = ({
       statusBarTranslucent
     >
       <KeyboardAvoidingView
+        {...direction.webProps}
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         style={[
           styles.fill,
-          { direction: theme.direction },
+          direction.directionStyle,
           isSheet ? styles.sheetPosition : [styles.dialogPosition, { padding: theme.spacing(2) }],
         ]}
       >

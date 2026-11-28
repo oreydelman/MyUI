@@ -4,6 +4,7 @@ import { I18nManager, StyleSheet, View } from 'react-native';
 import type { ColorMode, CoreBrandPalette } from '../../core/theme/brand';
 import { defaultBrand } from '../../core/theme/defaultBrand';
 import { createNativeTheme, type NativeTheme, type NativeThemeFonts } from './createNativeTheme';
+import { getDirectionProps } from './directionProps';
 
 export interface ColorModeStorage {
   getItem: (key: string) => string | null | Promise<string | null>;
@@ -13,7 +14,10 @@ export interface ColorModeStorage {
 export interface AppThemeProviderProps {
   children: ReactNode;
   brand?: CoreBrandPalette;
-  /** Defaults to the platform's layout direction. */
+  /**
+   * Defaults to the platform's layout direction. On iOS and Android set that with
+   * `I18nManager.forceRTL`; passing a different value here is only reliable on the web.
+   */
   direction?: 'ltr' | 'rtl';
   fonts?: NativeThemeFonts;
   defaultMode?: ColorMode;
@@ -97,11 +101,18 @@ export const AppThemeProvider = ({
     [brand, mode, direction, fonts]
   );
 
+  const { directionStyle, webProps } = getDirectionProps(direction);
+
   return (
     <ColorModeContext.Provider value={colorMode}>
       <ThemeContext.Provider value={theme}>
         <View
-          style={[styles.root, { backgroundColor: theme.colors.background.default, direction }]}
+          {...webProps}
+          style={[
+            styles.root,
+            { backgroundColor: theme.colors.background.default },
+            directionStyle,
+          ]}
         >
           {children}
         </View>
