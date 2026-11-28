@@ -23,6 +23,7 @@ const ROOT_SAFE = [
   'dialogs/index',
   'inputs/index',
   'ui/index',
+  'core/index',
 ];
 
 const failures = [];
@@ -60,6 +61,37 @@ for (const entry of ROOT_SAFE) {
     }
   }
 }
+
+const WEB_ONLY = [
+  '@mui',
+  '@emotion',
+  'react-dom',
+  'react-router-dom',
+  'framer-motion',
+  'stylis',
+  'stylis-plugin-rtl',
+];
+const NATIVE_ONLY = ['react-native', 'react-native-safe-area-context', '@expo'];
+const WEB_ENTRIES = [...ROOT_SAFE, 'theme/index', 'shell/index', 'date/index', 'motion/index'];
+
+const forbid = (entries, packages, reason) => {
+  for (const entry of entries) {
+    for (const extension of ['js', 'cjs']) {
+      const found = [...collectImports(resolve('dist', `${entry}.${extension}`))].filter(
+        specifier => packages.some(name => specifier === name || specifier.startsWith(`${name}/`))
+      );
+
+      if (found.length > 0) {
+        failures.push(`${entry}.${extension} ${reason}: ${found.join(', ')}`);
+      }
+    }
+  }
+};
+
+forbid(WEB_ENTRIES, NATIVE_ONLY, 'reaches native packages');
+forbid(['native/index', 'native/forms/index'], WEB_ONLY, 'reaches web packages');
+forbid(['native/index'], ['react-hook-form/'], 'reaches react-hook-form');
+forbid(['core/index'], [...WEB_ONLY, ...NATIVE_ONLY], 'reaches a platform package');
 
 const render = ({ root, theme, shell }, direction) =>
   renderToString(
@@ -106,4 +138,4 @@ if (failures.length > 0) {
   process.exit(1);
 }
 
-console.log('dist verified: optional peers isolated, contexts shared in ESM and CJS');
+console.log('dist verified: peers and platforms isolated, web contexts shared in ESM and CJS');

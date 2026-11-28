@@ -1,7 +1,14 @@
 import { Card, CardContent, Typography } from '@mui/material';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { Center, Column, PageLayout, ResponsiveRow, Row, ScrollableColumn } from '../src/web/layout';
+import {
+  Center,
+  Column,
+  PageLayout,
+  ResponsiveRow,
+  Row,
+  ScrollableColumn,
+} from '../src/web/layout';
 
 const meta: Meta = { title: 'Layout/Primitives' };
 
