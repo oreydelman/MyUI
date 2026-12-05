@@ -8,6 +8,7 @@ import {
   useState,
 } from 'react';
 import {
+  Platform,
   Pressable,
   StyleSheet,
   TextInput,
@@ -129,6 +130,8 @@ Input.displayName = 'Input';
 
 const styles = StyleSheet.create({
   body: { flex: 1, minWidth: 0 },
-  input: { padding: 0 },
+  // The field box already shows focus (border and label colour); on web the browser's own
+  // outline would draw a second box inside it.
+  input: { padding: 0, ...(Platform.OS === 'web' ? ({ outlineStyle: 'none' } as object) : {}) },
   multiline: { minHeight: 72, textAlignVertical: 'top' },
 });
