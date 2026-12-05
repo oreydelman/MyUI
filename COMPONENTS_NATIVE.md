@@ -125,18 +125,18 @@ Render dialogs only while open. Dialogs draw above toasts.
 
 Fields take `label`, `error`, `helperText`, `containerStyle`.
 
-| Name                                   | Use when                  | Key props                                                                    |
-| -------------------------------------- | ------------------------- | ---------------------------------------------------------------------------- |
-| `Input`                                | free text                 | RN `TextInput` props, `startAdornment`, `endAdornment`                       |
-| `NumberInput`                          | numbers, up to 2 decimals | `value: number \| null`, `onChange`, `thousandSeparators`                    |
-| `SelectInput`                          | one of a list             | `value`, `onChange`, `options` or `groups`                                   |
-| `SwitchInput`                          | on/off                    | `label`, `helper`, `value`, `onChange`                                       |
-| `ToggleGroup`                          | 2–4 form choices          | `options`, `value`, `onChange`                                               |
-| `SegmentedToggle`                      | view switch               | `options`, `value`, `onChange`                                               |
-| `MultiSelectChip`, `buildGroupedItems` | multi-value filter        | `items`, `selectedIds`, `onChange`                                           |
-| `IconPickerInput`                      | storing an icon name      | `icons`, `value`, `onChange`                                                 |
-| `DateInput`                            | date or month             | `value` (`YYYY-MM-DD`), `monthYearOnly`, `minDate`, `maxDate`, `formatValue` |
-| `MonthSelector`, `DaySelector`         | stepping through periods  | `value`, `onChange`, `formatLabel`                                           |
+| Name                                   | Use when                  | Key props                                                                         |
+| -------------------------------------- | ------------------------- | --------------------------------------------------------------------------------- |
+| `Input`                                | free text                 | RN `TextInput` props, `startAdornment`, `endAdornment`                            |
+| `NumberInput`                          | numbers, up to 2 decimals | `value: number \| null`, `onChange`, `thousandSeparators`                         |
+| `SelectInput`                          | one of a list             | `value`, `onChange`, `options` or `groups`, `presentation` (`sheet` / `dropdown`) |
+| `SwitchInput`                          | on/off                    | `label`, `helper`, `value`, `onChange`                                            |
+| `ToggleGroup`                          | 2–4 form choices          | `options`, `value`, `onChange`                                                    |
+| `SegmentedToggle`                      | view switch               | `options`, `value`, `onChange`                                                    |
+| `MultiSelectChip`, `buildGroupedItems` | multi-value filter        | `items`, `selectedIds`, `onChange`                                                |
+| `IconPickerInput`                      | storing an icon name      | `icons`, `value`, `onChange`                                                      |
+| `DateInput`                            | date or month             | `value` (`YYYY-MM-DD`), `monthYearOnly`, `minDate`, `maxDate`, `formatValue`      |
+| `MonthSelector`, `DaySelector`         | stepping through periods  | `value`, `onChange`, `formatLabel`                                                |
 
 Month and weekday names follow the device locale; pass the formatters to follow the app's language.
 `NumberInput`'s keyboard has no minus key on iOS: override `keyboardType` for negatives.

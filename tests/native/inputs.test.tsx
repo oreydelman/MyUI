@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { type ComponentRef, createRef, useState } from 'react';
-import { StyleSheet, type TextInput } from 'react-native';
+import { StyleSheet, type TextInput, View } from 'react-native';
 
 import {
   buildGroupedItems,
@@ -122,6 +122,35 @@ describe('SelectInput', () => {
     expect(onChange).toHaveBeenCalledWith('b');
     expect(onBlur).toHaveBeenCalled();
     expect(screen.queryByTestId('bottom-sheet')).not.toBeOnTheScreen();
+  });
+
+  it('opens a dropdown under the field when asked', async () => {
+    const onChange = jest.fn();
+    const measure = jest
+      .spyOn(View.prototype as unknown as { measureInWindow: () => void }, 'measureInWindow')
+      .mockImplementation(((cb: (x: number, y: number, w: number, h: number) => void) =>
+        cb(20, 100, 300, 56)) as never);
+    await renderNative(
+      <SelectInput
+        label="Room"
+        value="a"
+        onChange={onChange}
+        presentation="dropdown"
+        options={[
+          { value: 'a', label: 'Attic' },
+          { value: 'b', label: 'Bathroom' },
+        ]}
+      />
+    );
+
+    await fireEvent.press(button('Room'));
+    expect(screen.getByTestId('dropdown')).toBeOnTheScreen();
+    expect(screen.queryByTestId('bottom-sheet')).not.toBeOnTheScreen();
+
+    await fireEvent.press(button('Bathroom'));
+    expect(onChange).toHaveBeenCalledWith('b');
+    expect(screen.queryByTestId('dropdown')).not.toBeOnTheScreen();
+    measure.mockRestore();
   });
 
   it('lists groups under their headers, with numeric values', async () => {
