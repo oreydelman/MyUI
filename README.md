@@ -16,7 +16,7 @@ Import from `@orharush/myui/native` (and `/native/forms` for react-hook-form). N
 React Native 0.88+, `@expo/vector-icons` and `react-native-safe-area-context`.
 
 ```powershell
-npm i github:OrHarush/MyUI#v0.2.0 @expo/vector-icons react-native-safe-area-context
+npm i github:OrHarush/MyUI#v0.3.0 @expo/vector-icons react-native-safe-area-context
 ```
 
 **pnpm** blocks the build of a git package until you allow it. The first install fails and prints
@@ -46,7 +46,7 @@ rest of this README is about the web version, except brand palettes (shared) and
 ### From git (works today)
 
 ```powershell
-npm i github:OrHarush/MyUI#v0.2.0
+npm i github:OrHarush/MyUI#v0.3.0
 ```
 
 npm clones the tag, installs the dev dependencies and runs `prepare` to build, so the first install
