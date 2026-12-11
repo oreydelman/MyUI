@@ -137,8 +137,10 @@ export const FileDropZone = ({
       ref={ref}
       onPress={onPick}
       disabled={isDisabled}
-      accessibilityRole="button"
-      accessibilityLabel={title ?? labels.dropFiles}
+      // The zone is a big tap target, but not a button itself: the "choose" button inside is the
+      // one control screen readers and the keyboard reach (a button in a button is invalid on web).
+      accessible={false}
+      focusable={false}
       style={({ pressed }) => [
         {
           borderWidth: 2,
