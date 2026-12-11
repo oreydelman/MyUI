@@ -10,9 +10,12 @@ import { Column, Row } from '../src/web/layout';
 import {
   ActionFab,
   ActionMenu,
+  Avatar,
   CardGrid,
   ClickableCard,
+  EditableText,
   ExpandableSection,
+  FileDropZone,
   FilterChips,
   IconFrame,
   InfoTooltip,
@@ -157,6 +160,41 @@ export const ActionFabStory: StoryObj = {
         { label: 'Add item', icon: <AddIcon />, onClick: () => {} },
         { label: 'Add pet', icon: <PetsIcon />, onClick: () => {} },
       ]}
+    />
+  ),
+};
+
+const People = () => {
+  const [title, setTitle] = useState('Life insurance · Migdal');
+
+  return (
+    <Column spacing={3}>
+      <Row spacing={1.5} alignItems="center">
+        <Avatar name="Dana Levi" size="small" />
+        <Avatar name="Dana Levi" />
+        <Avatar name="דנה לוי" size="large" color="secondary" />
+        <Avatar size="large" />
+        <Avatar src="https://example.invalid/broken.png" name="Broken Photo" isHighlighted />
+      </Row>
+      <EditableText value={title} onChange={setTitle} placeholder="Add a title" />
+      <EditableText value="" onChange={() => {}} placeholder="Empty: shows the placeholder" />
+    </Column>
+  );
+};
+
+export const PeopleStory: StoryObj = {
+  name: 'Avatar, EditableText',
+  render: () => <People />,
+};
+
+export const FileDropZoneStory: StoryObj = {
+  name: 'FileDropZone',
+  render: () => (
+    <FileDropZone
+      accept=".pdf"
+      hint="PDF, up to 10 MB"
+      note="Read on this device only. Nothing is uploaded."
+      onFiles={() => {}}
     />
   ),
 };

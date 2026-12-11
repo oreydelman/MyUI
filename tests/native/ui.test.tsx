@@ -14,14 +14,17 @@ import { AppThemeProvider } from '../../src/native/theme';
 import {
   ActionFab,
   ActionMenu,
+  Avatar,
   CardGrid,
   CardGridSkeleton,
   ClickableCard,
+  EditableText,
   EmptyState,
   ErrorBoundary,
   ErrorFallback,
   ErrorState,
   ExpandableSection,
+  FileDropZone,
   FilterChips,
   IconFrame,
   InfoTooltip,
@@ -547,5 +550,33 @@ describe('SwipeToDelete', () => {
     expect(config.onMoveShouldSetPanResponder!(event, gesture(-60))).toBe(false);
     await runDelete(row);
     expect(onDelete).not.toHaveBeenCalled();
+  });
+});
+
+describe('people and files', () => {
+  it('Avatar shows initials without a photo', async () => {
+    await renderNative(<Avatar name="Dana Levi" />);
+
+    expect(screen.getByText('DL')).toBeOnTheScreen();
+  });
+
+  it('EditableText saves the new text when editing ends', async () => {
+    const onChange = jest.fn();
+    await renderNative(<EditableText value="Old" onChange={onChange} />);
+
+    await fireEvent.press(screen.getByText('Old'));
+    const field = screen.getByLabelText('Edit');
+    await fireEvent.changeText(field, 'New');
+    await fireEvent(field, 'submitEditing');
+
+    expect(onChange).toHaveBeenCalledWith('New');
+  });
+
+  it('FileDropZone opens the picker', async () => {
+    const onPick = jest.fn();
+    await renderNative(<FileDropZone onPick={onPick} />);
+
+    await fireEvent.press(screen.getByText('Choose files'));
+    expect(onPick).toHaveBeenCalled();
   });
 });

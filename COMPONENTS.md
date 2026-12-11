@@ -42,6 +42,9 @@ Every component accepts `sx` (or the underlying MUI props) unless noted. Props w
 | a settings screen                                  | `SettingsGroup` + `SettingsRow`, `ExpandableSection`                       |
 | a status or figure badge                           | `MetricChip`                                                               |
 | a one-tap preset                                   | `QuickPickChip`                                                            |
+| a person's photo, initials or icon                 | `Avatar`                                                                   |
+| a title or name edited in place                    | `EditableText`                                                             |
+| to add files (drop or choose)                      | `FileDropZone`                                                             |
 | an inline explanation                              | `InfoTooltip`                                                              |
 | a floating create button on desktop                | `ActionFab`                                                                |
 
@@ -192,6 +195,9 @@ resolver, don't also pass `required` / `rules`.
 | `MetricChip`        | small tinted status / figure                                      | `label`, `color?`, `icon?`, `tooltip?`, `isLtr?`                                                       | actions                                  |
 | `InfoTooltip`       | a "?" explanation                                                 | `content`                                                                                              | essential information                    |
 | `ActionFab`         | desktop floating create button                                    | `onClick` or `actions`                                                                                 | mobile (`usePrimaryAction`)              |
+| `Avatar`            | a person's photo, with initials or an icon when there is none     | `src?`, `name?`, `icon?`, `color?`, `size?`, `isHighlighted?`                                          | logos and icons (`IconFrame`)            |
+| `EditableText`      | text edited in place (click, pencil on hover)                     | `value`, `onChange`, `placeholder?`, `variant?`, `maxLength?`                                          | form fields (`TextInput`)                |
+| `FileDropZone`      | drop or choose files                                              | `onFiles`, `accept?`, `isMultiple?`, `title?`, `hint?`, `note?`, `buttonLabel?`                        | a single "attach" button                 |
 
 ## Motion (`/motion`)
 

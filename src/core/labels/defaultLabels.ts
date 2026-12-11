@@ -21,6 +21,10 @@ export interface MyUILabels {
   errorDescription: string;
   noOptions: string;
   chooseIcon: string;
+  edit: string;
+  chooseFiles: string;
+  dropFiles: string;
+  dropFilesActive: string;
   quickActions: string;
   mainNavigation: string;
   openMenu: string;
@@ -72,6 +76,10 @@ export const defaultLabels: MyUILabels = {
   errorDescription: 'Reload to try again.',
   noOptions: 'No options',
   chooseIcon: 'Choose an icon',
+  edit: 'Edit',
+  chooseFiles: 'Choose files',
+  dropFiles: 'Drop files here, or choose them',
+  dropFilesActive: 'Drop to add',
   quickActions: 'Quick actions',
   mainNavigation: 'Main navigation',
   openMenu: 'Open menu',

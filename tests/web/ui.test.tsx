@@ -7,14 +7,17 @@ import { SwipeToDelete } from '../../src/web/motion';
 import {
   ActionFab,
   ActionMenu,
+  Avatar,
   CardGrid,
   CardGridSkeleton,
   ClickableCard,
+  EditableText,
   EmptyState,
   ErrorBoundary,
   ErrorFallback,
   ErrorState,
   ExpandableSection,
+  FileDropZone,
   FilterChips,
   IconFrame,
   InfoTooltip,
@@ -297,5 +300,38 @@ describe('cards, menus and rows', () => {
     setViewport(390);
     renderUI(<ActionFab onClick={onClick} />);
     expect(screen.queryByRole('button')).not.toBeInTheDocument();
+  });
+});
+
+describe('people and files', () => {
+  it('Avatar shows initials without a photo', () => {
+    renderUI(<Avatar name="Dana Levi" />);
+
+    expect(screen.getByText('DL')).toBeInTheDocument();
+  });
+
+  it('EditableText saves on Enter and throws away on Escape', async () => {
+    const onChange = vi.fn();
+    renderUI(<EditableText value="Old" onChange={onChange} />);
+
+    await userEvent.click(screen.getByRole('button', { name: 'Edit: Old' }));
+    const field = screen.getByRole('textbox', { name: 'Edit' });
+    await userEvent.clear(field);
+    await userEvent.type(field, 'New{Enter}');
+    expect(onChange).toHaveBeenCalledWith('New');
+
+    await userEvent.click(screen.getByRole('button', { name: 'Edit: Old' }));
+    await userEvent.type(screen.getByRole('textbox', { name: 'Edit' }), 'x{Escape}');
+    expect(onChange).toHaveBeenCalledTimes(1);
+  });
+
+  it('FileDropZone hands over dropped files', () => {
+    const onFiles = vi.fn();
+    renderUI(<FileDropZone onFiles={onFiles} />);
+    const file = new File(['x'], 'a.pdf', { type: 'application/pdf' });
+    const zone = screen.getByRole('button', { name: 'Drop files here, or choose them' });
+
+    fireEvent.drop(zone, { dataTransfer: { files: [file], types: ['Files'] } });
+    expect(onFiles).toHaveBeenCalledWith([file]);
   });
 });

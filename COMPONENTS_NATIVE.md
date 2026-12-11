@@ -36,6 +36,7 @@ Never import the root `@orharush/myui` in a native app: that is the web version.
 | app boot / crash                                        | `LoadingScreen` / `ErrorBoundary`                                      |
 | a list row / a section / a card grid                    | `ListRow` + `IconFrame` / `SectionCard` / `CardGrid` + `ClickableCard` |
 | an overflow menu                                        | `MenuTriggerButton` + `ActionMenu`                                     |
+| a person's photo / text edited in place / adding files  | `Avatar` / `EditableText` / `FileDropZone`                             |
 
 A data component renders its states in this order: **loading → error → empty → content**.
 Icons are Ionicons names, or a function `({ color, size }) => node` (`IconSource`).
@@ -157,25 +158,28 @@ All take `name`, `required`, `rules`, inside a `FormProvider`.
 
 ## UI
 
-| Name                                                | Use when               | Key props                                                            |
-| --------------------------------------------------- | ---------------------- | -------------------------------------------------------------------- |
-| `EmptyState`                                        | no data                | `icon`, `title`, `description`, `action`, `isMuted`, `variant`       |
-| `ErrorState`                                        | loading failed         | `message`, `onRetry`                                                 |
-| `ErrorBoundary`, `ErrorFallback`                    | crashes                | `fallback`, `onError`, `onReload`                                    |
-| `ListSkeleton`, `CardGridSkeleton`                  | loading                | `rows` / `count`, `columns`                                          |
-| `LoadingScreen`, `PulseIcon`                        | app boot               | `icon`, `caption`                                                    |
-| `SnackbarProvider`, `useSnackbar`                   | toasts                 | `alertSuccess`, `alertError`, `alertWarning`, `alertInfo`            |
-| `UndoSnackbar`                                      | undo                   | `open`, `actionKey`, `message`, `onUndo`, `onExpire`, `bottomOffset` |
-| `IconFrame`                                         | tinted icon tile       | `icon`, `color`, `size`                                              |
-| `ListRow`                                           | one row                | `title`, `subtitle`, `icon`, `value`, `onPress`, `endAction`         |
-| `SectionCard`, `ViewAllLink`                        | titled section         | `title`, `action` / `onPress`                                        |
-| `CardGrid`, `ClickableCard`                         | entity cards           | `columns` / `onPress`, `action`, `accentColor`                       |
-| `ActionMenu`, `MenuTriggerButton`                   | overflow actions       | `open`, `onClose`, `items`                                           |
-| `SettingsGroup`, `SettingsRow`, `ExpandableSection` | settings               | `title`, `label`, `helper`                                           |
-| `FilterChips`, `QuickPickChip`, `MetricChip`        | chips                  |                                                                      |
-| `InfoTooltip`                                       | "?" explanation        | `content`                                                            |
-| `ActionFab`                                         | floating create button | `onPress` or `actions`                                               |
-| `SwipeToDelete`                                     | swipe shortcut         | `onDelete`                                                           |
+| Name                                                | Use when               | Key props                                                             |
+| --------------------------------------------------- | ---------------------- | --------------------------------------------------------------------- |
+| `EmptyState`                                        | no data                | `icon`, `title`, `description`, `action`, `isMuted`, `variant`        |
+| `ErrorState`                                        | loading failed         | `message`, `onRetry`                                                  |
+| `ErrorBoundary`, `ErrorFallback`                    | crashes                | `fallback`, `onError`, `onReload`                                     |
+| `ListSkeleton`, `CardGridSkeleton`                  | loading                | `rows` / `count`, `columns`                                           |
+| `LoadingScreen`, `PulseIcon`                        | app boot               | `icon`, `caption`                                                     |
+| `SnackbarProvider`, `useSnackbar`                   | toasts                 | `alertSuccess`, `alertError`, `alertWarning`, `alertInfo`             |
+| `UndoSnackbar`                                      | undo                   | `open`, `actionKey`, `message`, `onUndo`, `onExpire`, `bottomOffset`  |
+| `IconFrame`                                         | tinted icon tile       | `icon`, `color`, `size`                                               |
+| `ListRow`                                           | one row                | `title`, `subtitle`, `icon`, `value`, `onPress`, `endAction`          |
+| `SectionCard`, `ViewAllLink`                        | titled section         | `title`, `action` / `onPress`                                         |
+| `CardGrid`, `ClickableCard`                         | entity cards           | `columns` / `onPress`, `action`, `accentColor`                        |
+| `ActionMenu`, `MenuTriggerButton`                   | overflow actions       | `open`, `onClose`, `items`                                            |
+| `SettingsGroup`, `SettingsRow`, `ExpandableSection` | settings               | `title`, `label`, `helper`                                            |
+| `FilterChips`, `QuickPickChip`, `MetricChip`        | chips                  |                                                                       |
+| `InfoTooltip`                                       | "?" explanation        | `content`                                                             |
+| `ActionFab`                                         | floating create button | `onPress` or `actions`                                                |
+| `SwipeToDelete`                                     | swipe shortcut         | `onDelete`                                                            |
+| `Avatar`                                            | a person's photo       | `uri`, `name`, `icon`, `color`, `size`, `isHighlighted`               |
+| `EditableText`                                      | edit text in place     | `value`, `onChange`, `placeholder`, `variant`, `weight`, `maxLength`  |
+| `FileDropZone`                                      | add files              | `onPick`, `onDropFiles` (web), `title`, `hint`, `note`, `buttonLabel` |
 
 `SnackbarProvider`, `UndoSnackbar`, `ActionFab`, `LoadingScreen` and `ErrorFallback` position
 against their parent: place them at the app or screen root, not inside scrolling content.
