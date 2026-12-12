@@ -12,6 +12,7 @@ import { MyUIProvider } from '../../src/core/labels/MyUIProvider';
 import { AppText, Button } from '../../src/native/primitives';
 import { AppThemeProvider } from '../../src/native/theme';
 import {
+  AccountMenu,
   ActionFab,
   ActionMenu,
   Avatar,
@@ -578,5 +579,24 @@ describe('people and files', () => {
 
     await fireEvent.press(screen.getByText('Choose files'));
     expect(onPick).toHaveBeenCalled();
+  });
+});
+
+describe('AccountMenu', () => {
+  it('shows who is signed in and runs the chosen action', async () => {
+    const logout = jest.fn();
+    await renderNative(
+      <AccountMenu
+        name="Dana Levi"
+        email="dana@example.com"
+        items={[{ label: 'Log out', color: 'error', hasDivider: true, onPress: logout }]}
+      />
+    );
+
+    await fireEvent.press(screen.getByRole('button', { name: 'Dana Levi' }));
+    expect(screen.getByText('dana@example.com')).toBeTruthy();
+    await fireEvent.press(screen.getByRole('menuitem', { name: 'Log out' }));
+
+    expect(logout).toHaveBeenCalledTimes(1);
   });
 });

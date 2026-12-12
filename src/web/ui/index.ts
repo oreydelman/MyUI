@@ -1,3 +1,5 @@
+export type { AccountMenuProps } from './AccountMenu';
+export { AccountMenu } from './AccountMenu';
 export type { ActionFabProps, FabAction } from './ActionFab';
 export { ActionFab } from './ActionFab';
 export type { ActionMenuItem, ActionMenuProps } from './ActionMenu';

@@ -35,6 +35,7 @@ Never import the root `@orharush/myui` in a native app: that is the web version.
 | empty / failed / loading region                         | `EmptyState` / `ErrorState` / `ListSkeleton`, `CardGridSkeleton`       |
 | app boot / crash                                        | `LoadingScreen` / `ErrorBoundary`                                      |
 | a list row / a section / a card grid                    | `ListRow` + `IconFrame` / `SectionCard` / `CardGrid` + `ClickableCard` |
+| the signed-in user's avatar, name and actions           | `AccountMenu`                                                          |
 | an overflow menu                                        | `MenuTriggerButton` + `ActionMenu`                                     |
 | a person's photo / text edited in place / adding files  | `Avatar` / `EditableText` / `FileDropZone`                             |
 
@@ -171,6 +172,7 @@ All take `name`, `required`, `rules`, inside a `FormProvider`.
 | `ListRow`                                           | one row                | `title`, `subtitle`, `icon`, `value`, `onPress`, `endAction`          |
 | `SectionCard`, `ViewAllLink`                        | titled section         | `title`, `action` / `onPress`                                         |
 | `CardGrid`, `ClickableCard`                         | entity cards           | `columns` / `onPress`, `action`, `accentColor`                        |
+| `AccountMenu`                                       | the signed-in user     | `name`, `email`, `photoUri`, `items`, `isCompact`                     |
 | `ActionMenu`, `MenuTriggerButton`                   | overflow actions       | `open`, `onClose`, `items`                                            |
 | `SettingsGroup`, `SettingsRow`, `ExpandableSection` | settings               | `title`, `label`, `helper`                                            |
 | `FilterChips`, `QuickPickChip`, `MetricChip`        | chips                  |                                                                       |

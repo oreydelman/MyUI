@@ -11,6 +11,7 @@ export interface MyUILabels {
   back: string;
   clear: string;
   more: string;
+  signedInAs: string;
   undo: string;
   search: string;
   viewAll: string;
@@ -66,6 +67,7 @@ export const defaultLabels: MyUILabels = {
   back: 'Back',
   clear: 'Clear',
   more: 'More actions',
+  signedInAs: 'Signed in as',
   undo: 'Undo',
   search: 'Search',
   viewAll: 'See all',

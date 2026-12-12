@@ -5,6 +5,7 @@ import { useState } from 'react';
 
 import { SwipeToDelete } from '../../src/web/motion';
 import {
+  AccountMenu,
   ActionFab,
   ActionMenu,
   Avatar,
@@ -333,5 +334,31 @@ describe('people and files', () => {
 
     fireEvent.drop(zone, { dataTransfer: { files: [file], types: ['Files'] } });
     expect(onFiles).toHaveBeenCalledWith([file]);
+  });
+});
+
+describe('AccountMenu', () => {
+  it('shows who is signed in and runs the chosen action', async () => {
+    const logout = vi.fn();
+    renderUI(
+      <AccountMenu
+        name="Dana Levi"
+        email="dana@example.com"
+        items={[{ label: 'Log out', color: 'error', hasDivider: true, onClick: logout }]}
+      />
+    );
+
+    await userEvent.click(screen.getByRole('button', { name: 'Dana Levi' }));
+    expect(screen.getByText('dana@example.com')).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('menuitem', { name: 'Log out' }));
+
+    expect(logout).toHaveBeenCalledOnce();
+  });
+
+  it('keeps the name as the accessible label when compact', () => {
+    renderUI(<AccountMenu name="Dana Levi" items={[]} isCompact />);
+
+    expect(screen.queryByText('Dana Levi')).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Dana Levi' })).toBeInTheDocument();
   });
 });

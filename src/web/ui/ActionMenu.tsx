@@ -1,10 +1,12 @@
 import type { SvgIconComponent } from '@mui/icons-material';
+import Divider from '@mui/material/Divider';
 import ListItemIcon from '@mui/material/ListItemIcon';
+import ListSubheader from '@mui/material/ListSubheader';
 import Menu, { type MenuProps } from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import { useTheme } from '@mui/material/styles';
 import Tooltip from '@mui/material/Tooltip';
-import type { MouseEvent } from 'react';
+import { type MouseEvent, type ReactNode } from 'react';
 
 export interface ActionMenuItem {
   label: string;
@@ -15,12 +17,16 @@ export interface ActionMenuItem {
   disabled?: boolean;
   /** Explains why a disabled item can't be used. */
   tooltip?: string;
+  /** Separates this item from the ones above it. */
+  hasDivider?: boolean;
 }
 
 export interface ActionMenuProps extends Omit<MenuProps, 'open' | 'onClose'> {
   open: boolean;
   onClose: (event: MouseEvent<HTMLElement>) => void;
   items: ActionMenuItem[];
+  /** Non-interactive content above the items, e.g. who is signed in. */
+  header?: ReactNode;
 }
 
 /**
@@ -30,7 +36,7 @@ export interface ActionMenuProps extends Omit<MenuProps, 'open' | 'onClose'> {
  * <ActionMenu anchorEl={anchor} open={!!anchor} onClose={() => setAnchor(null)}
  *   items={[{ label: 'Delete', color: 'error', onClick: confirmDelete }]} />
  */
-export const ActionMenu = ({ open, onClose, items, ...menuProps }: ActionMenuProps) => {
+export const ActionMenu = ({ open, onClose, items, header, ...menuProps }: ActionMenuProps) => {
   const theme = useTheme();
 
   return (
@@ -41,8 +47,15 @@ export const ActionMenu = ({ open, onClose, items, ...menuProps }: ActionMenuPro
       onClick={event => event.stopPropagation()}
       {...menuProps}
     >
-      {items.map(({ label, onClick, icon: Icon, color, disabled, tooltip }) => {
-        const menuItem = (
+      {header && (
+        <ListSubheader sx={{ position: 'static', bgcolor: 'transparent', lineHeight: 1.5, py: 1 }}>
+          {header}
+        </ListSubheader>
+      )}
+      {header && <Divider />}
+      {/* Menu rejects fragments, so a divider and its item are siblings in an array. */}
+      {items.flatMap(({ label, onClick, icon: Icon, color, disabled, tooltip, hasDivider }) => {
+        let entry = (
           <MenuItem
             key={label}
             disabled={disabled}
@@ -63,19 +76,19 @@ export const ActionMenu = ({ open, onClose, items, ...menuProps }: ActionMenuPro
 
         // A disabled action explains itself instead of silently doing nothing.
         if (disabled && tooltip) {
-          return (
+          entry = (
             <Tooltip
               key={label}
               title={tooltip}
               placement={theme.direction === 'rtl' ? 'right' : 'left'}
               arrow
             >
-              <span>{menuItem}</span>
+              <span>{entry}</span>
             </Tooltip>
           );
         }
 
-        return menuItem;
+        return hasDivider ? [<Divider key={`${label}-divider`} />, entry] : [entry];
       })}
     </Menu>
   );

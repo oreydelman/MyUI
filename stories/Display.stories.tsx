@@ -1,6 +1,8 @@
 import AddIcon from '@mui/icons-material/Add';
 import EditIcon from '@mui/icons-material/Edit';
+import LogoutIcon from '@mui/icons-material/Logout';
 import PetsIcon from '@mui/icons-material/Pets';
+import SettingsIcon from '@mui/icons-material/Settings';
 import TrendingUpIcon from '@mui/icons-material/TrendingUp';
 import { Switch, Typography } from '@mui/material';
 import type { Meta, StoryObj } from '@storybook/react-vite';
@@ -8,6 +10,7 @@ import { useState } from 'react';
 
 import { Column, Row } from '../src/web/layout';
 import {
+  AccountMenu,
   ActionFab,
   ActionMenu,
   Avatar,
@@ -63,6 +66,32 @@ const EntityCard = () => {
 export const ClickableCardWithActionMenu: StoryObj = {
   name: 'ClickableCard, ActionMenu, MenuTriggerButton, CardGrid',
   render: () => <EntityCard />,
+};
+
+export const AccountMenuStory: StoryObj = {
+  name: 'AccountMenu',
+  render: () => (
+    <Row spacing={4} sx={{ pt: 24 }}>
+      {[false, true].map(isCompact => (
+        <AccountMenu
+          key={String(isCompact)}
+          isCompact={isCompact}
+          name="Dana Levi"
+          email="dana@example.com"
+          items={[
+            { label: 'Settings', icon: SettingsIcon, onClick: () => {} },
+            {
+              label: 'Log out',
+              icon: LogoutIcon,
+              color: 'error',
+              hasDivider: true,
+              onClick: () => {},
+            },
+          ]}
+        />
+      ))}
+    </Row>
+  ),
 };
 
 export const IconFrameStory: StoryObj = {

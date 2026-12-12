@@ -1,8 +1,10 @@
+import { Fragment, type ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { useLabels } from '../../core/labels/MyUIProvider';
 import { AppDialog, DialogContent, useDialogVariant } from '../dialogs/AppDialog';
 import { AppText } from '../primitives/AppText';
+import { Divider } from '../primitives/Divider';
 import { Icon, type IconSource } from '../primitives/Icon';
 import { useTheme } from '../theme/AppThemeProvider';
 
@@ -15,6 +17,8 @@ export interface ActionMenuItem {
   disabled?: boolean;
   /** Explains why a disabled item can't be used. Shown under its label. */
   tooltip?: string;
+  /** Separates this item from the ones above it. */
+  hasDivider?: boolean;
 }
 
 export interface ActionMenuProps {
@@ -23,6 +27,8 @@ export interface ActionMenuProps {
   items: ActionMenuItem[];
   /** Names the menu, e.g. the item it acts on. Defaults to the `more` label. */
   title?: string;
+  /** Non-interactive content above the items, e.g. who is signed in. */
+  header?: ReactNode;
 }
 
 // The centered dialog draws the title itself; the sheet only uses it as its accessible name.
@@ -82,7 +88,7 @@ const MenuRow = ({ item, onClose }: { item: ActionMenuItem; onClose: () => void 
  * <ActionMenu open={isOpen} onClose={close} title="Milk"
  *   items={[{ label: 'Delete', color: 'error', onPress: confirmDelete }]} />
  */
-export const ActionMenu = ({ open, onClose, items, title }: ActionMenuProps) => {
+export const ActionMenu = ({ open, onClose, items, title, header }: ActionMenuProps) => {
   const labels = useLabels();
 
   if (!open) {
@@ -93,8 +99,13 @@ export const ActionMenu = ({ open, onClose, items, title }: ActionMenuProps) => 
     <AppDialog isOpen closeDialog={onClose} title={title ?? labels.more}>
       {title !== undefined && <SheetTitle title={title} />}
       <DialogContent style={styles.list}>
+        {header}
+        {header !== undefined && <Divider />}
         {items.map(item => (
-          <MenuRow key={item.label} item={item} onClose={onClose} />
+          <Fragment key={item.label}>
+            {item.hasDivider && <Divider />}
+            <MenuRow item={item} onClose={onClose} />
+          </Fragment>
         ))}
       </DialogContent>
     </AppDialog>
