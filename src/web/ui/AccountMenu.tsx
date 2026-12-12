@@ -4,7 +4,7 @@ import Typography from '@mui/material/Typography';
 import { type MouseEvent, useState } from 'react';
 
 import { useLabels } from '../../core/labels/MyUIProvider';
-import { duration, radius } from '../theme/tokens';
+import { duration, radius, sizes } from '../theme/tokens';
 import { mergeSx } from '../utils/sx';
 import { ActionMenu, type ActionMenuItem } from './ActionMenu';
 import { Avatar } from './Avatar';
@@ -59,7 +59,12 @@ export const AccountMenu = ({
       >
         {/* The visible name already labels the button, so the photo stays decorative. */}
         <Box component="span" aria-hidden sx={{ display: 'flex' }}>
-          <Avatar src={photoSrc} name={name} isHighlighted />
+          <Avatar
+            src={photoSrc}
+            name={name}
+            isHighlighted
+            sx={{ width: sizes.touchTarget, height: sizes.touchTarget }}
+          />
         </Box>
         {!isCompact && <Typography noWrap>{name}</Typography>}
       </ButtonBase>
@@ -74,8 +79,10 @@ export const AccountMenu = ({
         header={
           email && (
             <>
-              <Typography variant="body2">{labels.signedInAs}</Typography>
-              <Typography variant="body2" fontWeight={600} color="text.primary">
+              <Typography variant="body2" color="text.disabled">
+                {labels.signedInAs}
+              </Typography>
+              <Typography variant="body2" fontWeight={600}>
                 {email}
               </Typography>
             </>

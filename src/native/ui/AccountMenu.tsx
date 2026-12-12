@@ -53,7 +53,12 @@ export const AccountMenu = ({
           },
         ]}
       >
-        <Avatar uri={photoUri} name={name} isHighlighted />
+        <Avatar
+          uri={photoUri}
+          name={name}
+          isHighlighted
+          style={{ width: theme.sizes.touchTarget, height: theme.sizes.touchTarget }}
+        />
         {!isCompact && (
           <AppText numberOfLines={1} style={styles.name}>
             {name}
@@ -68,10 +73,10 @@ export const AccountMenu = ({
         header={
           email !== undefined ? (
             <View>
-              <AppText variant="caption" color="text.secondary">
+              <AppText variant="caption" color="text.disabled">
                 {labels.signedInAs}
               </AppText>
-              <AppText weight="semibold" numberOfLines={1}>
+              <AppText weight="semibold" color="text.secondary" numberOfLines={1}>
                 {email}
               </AppText>
             </View>
