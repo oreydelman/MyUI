@@ -221,10 +221,11 @@ const MenuPopover = ({
               <Divider />
             </>
           )}
-          {items.map(item => (
+          {items.map((item, index) => (
             <Fragment key={item.label}>
               {item.hasDivider && (
-                <View style={{ marginVertical: theme.spacing(1) }}>
+                // Space only between items; under the header's line it sits flush, as on the web.
+                <View style={{ marginVertical: index > 0 ? theme.spacing(1) : 0 }}>
                   <Divider />
                 </View>
               )}
