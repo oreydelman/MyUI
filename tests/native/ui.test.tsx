@@ -6,6 +6,7 @@ import {
   type PanResponderCallbacks,
   type PanResponderGestureState,
   StyleSheet,
+  View,
 } from 'react-native';
 
 import { MyUIProvider } from '../../src/core/labels/MyUIProvider';
@@ -596,6 +597,11 @@ describe('AccountMenu', () => {
 
   it('shows who is signed in and runs the chosen action', async () => {
     const logout = jest.fn();
+    // The menu is placed from where the trigger sits, which only a real screen can measure.
+    const measure = jest
+      .spyOn(View.prototype as unknown as { measureInWindow: () => void }, 'measureInWindow')
+      .mockImplementation(((cb: (x: number, y: number, w: number, h: number) => void) =>
+        cb(20, 700, 200, 56)) as never);
     await renderNative(
       <AccountMenu
         name="Dana Levi"
@@ -605,9 +611,14 @@ describe('AccountMenu', () => {
     );
 
     await fireEvent.press(screen.getByRole('button', { name: 'Dana Levi' }));
-    expect(screen.getByText('dana@example.com')).toBeTruthy();
-    await fireEvent.press(screen.getByRole('menuitem', { name: 'Log out' }));
+    expect(screen.getByTestId('menu-popover', { includeHiddenElements: true })).toBeTruthy();
+    expect(screen.getByText('dana@example.com', { includeHiddenElements: true })).toBeTruthy();
+    await fireEvent.press(
+      screen.getByRole('menuitem', { name: 'Log out', includeHiddenElements: true })
+    );
 
     expect(logout).toHaveBeenCalledTimes(1);
+    expect(screen.queryByTestId('menu-popover')).toBeNull();
+    measure.mockRestore();
   });
 });

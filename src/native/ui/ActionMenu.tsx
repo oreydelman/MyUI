@@ -1,12 +1,15 @@
-import { Fragment, type ReactNode } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Fragment, type ReactNode, useState } from 'react';
+import { Modal, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { useLabels } from '../../core/labels/MyUIProvider';
+import { floatingBorderColor } from '../../core/theme/tokens';
 import { AppDialog, DialogContent, useDialogVariant } from '../dialogs/AppDialog';
+import { useReducedMotion } from '../hooks/useReducedMotion';
 import { AppText } from '../primitives/AppText';
 import { Divider } from '../primitives/Divider';
 import { Icon, type IconSource } from '../primitives/Icon';
 import { useTheme } from '../theme/AppThemeProvider';
+import { getDirectionProps } from '../theme/directionProps';
 
 export interface ActionMenuItem {
   label: string;
@@ -21,6 +24,14 @@ export interface ActionMenuItem {
   hasDivider?: boolean;
 }
 
+/** Where the control that opened the menu sits in the window, from `measureInWindow`. */
+export interface MenuAnchor {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
 export interface ActionMenuProps {
   open: boolean;
   onClose: () => void;
@@ -29,7 +40,13 @@ export interface ActionMenuProps {
   title?: string;
   /** Non-interactive content above the items, e.g. who is signed in. */
   header?: ReactNode;
+  /** Opens as a small menu above this spot, like the web's, instead of a sheet or dialog. */
+  anchor?: MenuAnchor | null;
 }
+
+/** The distance a floating menu keeps from the window's edges, as on the web. */
+const WINDOW_MARGIN = 16;
+const POPOVER_MIN_WIDTH = 200;
 
 // The centered dialog draws the title itself; the sheet only uses it as its accessible name.
 const SheetTitle = ({ title }: { title: string }) =>
@@ -39,7 +56,16 @@ const SheetTitle = ({ title }: { title: string }) =>
     </AppText>
   ) : null;
 
-const MenuRow = ({ item, onClose }: { item: ActionMenuItem; onClose: () => void }) => {
+const MenuRow = ({
+  item,
+  onClose,
+  isCompact = false,
+}: {
+  item: ActionMenuItem;
+  onClose: () => void;
+  /** The floating menu's rows: the web menu's height and spacing. */
+  isCompact?: boolean;
+}) => {
   const theme = useTheme();
   const { label, onPress, icon, color, disabled = false, tooltip } = item;
   const tone = disabled ? 'action.disabled' : color === 'error' ? 'error' : 'text.primary';
@@ -59,16 +85,16 @@ const MenuRow = ({ item, onClose }: { item: ActionMenuItem; onClose: () => void 
       style={({ pressed }) => [
         styles.row,
         {
-          minHeight: theme.sizes.buttonHeightLarge,
-          gap: theme.spacing(1.5),
-          paddingHorizontal: theme.spacing(1),
-          paddingVertical: theme.spacing(1),
-          borderRadius: theme.radius.row,
+          minHeight: isCompact ? theme.sizes.touchTarget : theme.sizes.buttonHeightLarge,
+          gap: theme.spacing(isCompact ? 2 : 1.5),
+          paddingHorizontal: theme.spacing(isCompact ? 2 : 1),
+          paddingVertical: theme.spacing(isCompact ? 0.75 : 1),
+          borderRadius: isCompact ? 0 : theme.radius.row,
           backgroundColor: pressed ? theme.colors.action.selected : 'transparent',
         },
       ]}
     >
-      {icon && <Icon icon={icon} color={tone} />}
+      {icon && <Icon icon={icon} color={tone} size={isCompact ? 20 : undefined} />}
       <View style={styles.text}>
         <AppText color={tone}>{label}</AppText>
         {reason !== undefined && (
@@ -82,17 +108,30 @@ const MenuRow = ({ item, onClose }: { item: ActionMenuItem; onClose: () => void 
 };
 
 /**
- * The overflow menu of a card or row: a bottom sheet below 900 points, centered above.
+ * The overflow menu of a card or row: a bottom sheet below 900 points, centered above. With an
+ * `anchor` it is a small menu over that spot instead.
  *
  * @example
  * <ActionMenu open={isOpen} onClose={close} title="Milk"
  *   items={[{ label: 'Delete', color: 'error', onPress: confirmDelete }]} />
  */
-export const ActionMenu = ({ open, onClose, items, title, header }: ActionMenuProps) => {
+export const ActionMenu = ({ open, onClose, items, title, header, anchor }: ActionMenuProps) => {
   const labels = useLabels();
 
   if (!open) {
     return null;
+  }
+
+  if (anchor) {
+    return (
+      <MenuPopover
+        anchor={anchor}
+        onClose={onClose}
+        items={items}
+        header={header}
+        label={title ?? labels.more}
+      />
+    );
   }
 
   return (
@@ -112,8 +151,97 @@ export const ActionMenu = ({ open, onClose, items, title, header }: ActionMenuPr
   );
 };
 
+const MenuPopover = ({
+  anchor,
+  onClose,
+  items,
+  header,
+  label,
+}: Pick<ActionMenuProps, 'onClose' | 'items' | 'header'> & {
+  anchor: MenuAnchor;
+  label: string;
+}) => {
+  const theme = useTheme();
+  const labels = useLabels();
+  const reduced = useReducedMotion();
+  const window = useWindowDimensions();
+  const [width, setWidth] = useState<number | null>(null);
+  const direction = getDirectionProps(theme.direction);
+  // Centered over the anchor, kept inside the window.
+  const centered = anchor.x + anchor.width / 2 - (width ?? POPOVER_MIN_WIDTH) / 2;
+  const maxLeft = window.width - WINDOW_MARGIN - (width ?? POPOVER_MIN_WIDTH);
+  const left = Math.max(WINDOW_MARGIN, Math.min(centered, maxLeft));
+
+  return (
+    <Modal
+      visible
+      transparent
+      animationType={reduced ? 'none' : 'fade'}
+      onRequestClose={onClose}
+      statusBarTranslucent
+    >
+      <View {...direction.webProps} style={[styles.fill, direction.directionStyle]}>
+        <Pressable
+          testID="menu-backdrop"
+          accessibilityLabel={labels.close}
+          onPress={onClose}
+          style={StyleSheet.absoluteFill}
+        />
+        <View
+          testID="menu-popover"
+          accessibilityRole="menu"
+          accessibilityLabel={label}
+          accessibilityViewIsModal
+          onLayout={event => setWidth(event.nativeEvent.layout.width)}
+          style={[
+            styles.popover,
+            {
+              bottom: window.height - anchor.y,
+              // Window coordinates are physical, so this is `left` on purpose, not `start`.
+              left,
+              minWidth: POPOVER_MIN_WIDTH,
+              maxWidth: window.width - WINDOW_MARGIN * 2,
+              // Hidden until measured, so it does not jump sideways on the first frame.
+              opacity: width === null ? 0 : 1,
+              paddingVertical: theme.spacing(1),
+              backgroundColor: theme.colors.background.paper,
+              borderColor: floatingBorderColor,
+              borderRadius: theme.radius.row,
+              boxShadow: '0 8px 32px rgba(0, 0, 0, 0.12)',
+            },
+          ]}
+        >
+          {header !== undefined && (
+            <>
+              <View
+                style={{ paddingHorizontal: theme.spacing(2), paddingVertical: theme.spacing(1) }}
+              >
+                {header}
+              </View>
+              <Divider />
+            </>
+          )}
+          {items.map(item => (
+            <Fragment key={item.label}>
+              {item.hasDivider && (
+                <View style={{ marginVertical: theme.spacing(1) }}>
+                  <Divider />
+                </View>
+              )}
+              <MenuRow item={item} onClose={onClose} isCompact />
+            </Fragment>
+          ))}
+        </View>
+      </View>
+    </Modal>
+  );
+};
+
 const styles = StyleSheet.create({
+  fill: { flex: 1 },
+  popover: { position: 'absolute', borderWidth: 1, overflow: 'hidden' },
   list: { gap: 0 },
   row: { flexDirection: 'row', alignItems: 'center' },
-  text: { flex: 1 },
+  // Grows to fill the row without collapsing to nothing when the menu sizes itself to its text.
+  text: { flexGrow: 1, flexShrink: 1 },
 });

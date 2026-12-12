@@ -2,7 +2,7 @@ import { alpha, createTheme, type Theme, type ThemeOptions } from '@mui/material
 
 import { surfaces } from '../../core/theme/surfaces';
 import type { BrandPalette, ColorMode } from './brand';
-import { duration, easing, media, radius, sizes } from './tokens';
+import { duration, easing, floatingBorderColor, media, radius, sizes } from './tokens';
 
 export interface ThemeFonts {
   /** Font stack used when the direction is left-to-right. */
@@ -41,7 +41,7 @@ export const defaultFonts: Required<ThemeFonts> = {
 const TOOLTIP_BG = 'rgba(12, 18, 28, 0.94)';
 const TOOLTIP_TEXT = '#ffffff';
 const TOOLTIP_BORDER = '1px solid rgba(148, 163, 184, 0.12)';
-const FLOATING_BORDER = '1px solid rgba(148, 163, 184, 0.08)';
+const FLOATING_BORDER = `1px solid ${floatingBorderColor}`;
 
 const buttonTransition = ['background-color', 'border-color', 'color', 'box-shadow', 'transform']
   .map(property => `${property} ${duration.base}ms ${easing.standard}`)

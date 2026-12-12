@@ -11,6 +11,9 @@ export const radiusValues = {
   pill: 999,
 } as const;
 
+/** The faint edge of menus and other floating surfaces, in both color modes. */
+export const floatingBorderColor = 'rgba(148, 163, 184, 0.08)';
+
 /** Motion durations in ms. */
 export const duration = { fast: 150, base: 200, slow: 300 } as const;
 

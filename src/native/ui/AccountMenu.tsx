@@ -1,10 +1,10 @@
-import { useState } from 'react';
+import { type ComponentRef, useRef, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { useLabels } from '../../core/labels/MyUIProvider';
 import { AppText } from '../primitives/AppText';
 import { useTheme } from '../theme/AppThemeProvider';
-import { ActionMenu, type ActionMenuItem } from './ActionMenu';
+import { ActionMenu, type ActionMenuItem, type MenuAnchor } from './ActionMenu';
 import { Avatar } from './Avatar';
 
 export interface AccountMenuProps {
@@ -20,7 +20,7 @@ export interface AccountMenuProps {
 }
 
 /**
- * The signed-in user's avatar and name. Opens a menu of account actions.
+ * The signed-in user's avatar and name. Opens a menu of account actions above itself.
  *
  * @example
  * <AccountMenu name={user.name} email={user.email} photoUri={user.picture}
@@ -36,15 +36,22 @@ export const AccountMenu = ({
 }: AccountMenuProps) => {
   const theme = useTheme();
   const labels = useLabels();
-  const [isOpen, setIsOpen] = useState(false);
+  const trigger = useRef<ComponentRef<typeof View>>(null);
+  const [anchor, setAnchor] = useState<MenuAnchor | null>(null);
+  const isOpen = anchor !== null;
+
+  // The menu is placed from the trigger's position, so it is measured before it opens.
+  const open = () =>
+    trigger.current?.measureInWindow((x, y, width, height) => setAnchor({ x, y, width, height }));
 
   return (
     <>
       <Pressable
+        ref={trigger}
         accessibilityRole="button"
         accessibilityLabel={badge === undefined ? name : `${name}, ${badge}`}
         accessibilityState={{ expanded: isOpen }}
-        onPress={() => setIsOpen(true)}
+        onPress={open}
         style={({ pressed }) => [
           styles.trigger,
           {
@@ -89,16 +96,17 @@ export const AccountMenu = ({
       </Pressable>
       <ActionMenu
         open={isOpen}
-        onClose={() => setIsOpen(false)}
+        anchor={anchor}
+        onClose={() => setAnchor(null)}
         items={items}
         title={name}
         header={
           email !== undefined ? (
             <View>
-              <AppText variant="caption" color="text.disabled">
+              <AppText variant="body2" color="text.disabled">
                 {labels.signedInAs}
               </AppText>
-              <AppText weight="semibold" color="text.secondary" numberOfLines={1}>
+              <AppText variant="body2" weight="semibold" color="text.secondary" numberOfLines={1}>
                 {email}
               </AppText>
             </View>
