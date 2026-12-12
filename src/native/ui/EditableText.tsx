@@ -64,43 +64,63 @@ export const EditableText = ({
 
   if (isEditing) {
     return (
-      <TextInput
-        value={draft}
-        onChangeText={setDraft}
-        placeholder={placeholder}
-        placeholderTextColor={theme.colors.text.disabled}
-        maxLength={maxLength}
-        // The user just asked to edit this text: the field takes focus where the text was.
-        // eslint-disable-next-line jsx-a11y/no-autofocus
-        autoFocus
-        selectTextOnFocus
-        onBlur={finish}
-        onSubmitEditing={finish}
-        onKeyPress={event => {
-          if (event.nativeEvent.key === 'Escape') {
-            isCancelled.current = true;
-            setDraft(value);
-            setIsEditing(false);
-          }
-        }}
-        accessibilityLabel={editLabel ?? labels.edit}
-        style={[
-          type,
-          theme.font(weight),
-          {
-            flexGrow: 1,
-            flexShrink: 1,
-            minWidth: 120,
-            padding: 0,
-            margin: 0,
-            color: theme.colors.text.primary,
-            // Only a line under the text marks the field: no box, so the layout does not jump.
-            borderBottomWidth: 1,
-            borderBottomColor: theme.colors.primary.main,
-            ...(isWeb ? ({ outlineStyle: 'none' } as object) : null),
-          },
-        ]}
-      />
+      // The hidden copy of the text sizes the field, so it stays exactly where the text was instead
+      // of stretching across the row (where text in the other direction would jump to the far end).
+      <View style={{ flexShrink: 1, minWidth: 48 }}>
+        <AppText
+          variant={variant}
+          weight={weight}
+          accessibilityElementsHidden
+          importantForAccessibility="no-hide-descendants"
+          aria-hidden
+          numberOfLines={1}
+          // Room for the cursor after the last letter.
+          style={{ opacity: 0, paddingEnd: theme.spacing(1) }}
+        >
+          {draft || placeholder || ' '}
+        </AppText>
+        <TextInput
+          value={draft}
+          onChangeText={setDraft}
+          placeholder={placeholder}
+          placeholderTextColor={theme.colors.text.disabled}
+          maxLength={maxLength}
+          // The user just asked to edit this text: the field takes focus where the text was.
+          // eslint-disable-next-line jsx-a11y/no-autofocus
+          autoFocus
+          selectTextOnFocus
+          onBlur={finish}
+          onSubmitEditing={finish}
+          onKeyPress={event => {
+            if (event.nativeEvent.key === 'Escape') {
+              isCancelled.current = true;
+              setDraft(value);
+              setIsEditing(false);
+            }
+          }}
+          accessibilityLabel={editLabel ?? labels.edit}
+          style={[
+            type,
+            theme.font(weight),
+            {
+              position: 'absolute',
+              top: 0,
+              bottom: 0,
+              start: 0,
+              end: 0,
+              width: '100%',
+              textAlign: 'center',
+              padding: 0,
+              margin: 0,
+              color: theme.colors.text.primary,
+              // Only a line under the text marks the field: no box, so the layout does not jump.
+              borderBottomWidth: 1,
+              borderBottomColor: theme.colors.primary.main,
+              ...(isWeb ? ({ outlineStyle: 'none' } as object) : null),
+            },
+          ]}
+        />
+      </View>
     );
   }
 

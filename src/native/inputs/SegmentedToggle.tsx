@@ -1,5 +1,16 @@
-import { Pressable, StyleSheet, View, type ViewProps } from 'react-native';
+import { useEffect, useRef, useState } from 'react';
+import {
+  Animated,
+  Easing,
+  type LayoutRectangle,
+  Pressable,
+  StyleSheet,
+  View,
+  type ViewProps,
+} from 'react-native';
 
+import { duration } from '../../core/theme/tokens';
+import { useReducedMotion } from '../hooks/useReducedMotion';
 import { AppText } from '../primitives/AppText';
 import { useTheme } from '../theme/AppThemeProvider';
 import { alpha } from '../theme/color';
@@ -32,6 +43,40 @@ export const SegmentedToggle = <TValue extends string>({
   ...props
 }: SegmentedToggleProps<TValue>) => {
   const theme = useTheme();
+  const reduced = useReducedMotion();
+  const [layouts, setLayouts] = useState<Partial<Record<string, LayoutRectangle>>>({});
+  const target = layouts[value];
+  const left = useRef(new Animated.Value(0)).current;
+  const width = useRef(new Animated.Value(0)).current;
+  // The first placement is where the highlight starts: it does not slide in from the edge.
+  const isPlaced = useRef(false);
+
+  useEffect(() => {
+    if (!target) {
+      return;
+    }
+
+    if (!isPlaced.current || reduced) {
+      isPlaced.current = true;
+      left.setValue(target.x);
+      width.setValue(target.width);
+
+      return;
+    }
+
+    const slide = (node: Animated.Value, toValue: number) =>
+      Animated.timing(node, {
+        toValue,
+        duration: duration.base,
+        easing: Easing.inOut(Easing.ease),
+        // Width cannot run on the native driver, and both have to move together.
+        useNativeDriver: false,
+      });
+
+    Animated.parallel([slide(left, target.x), slide(width, target.width)]).start();
+  }, [target, reduced, left, width]);
+
+  const highlight = alpha(theme.colors.primary.main, 0.16);
 
   return (
     <View
@@ -48,6 +93,21 @@ export const SegmentedToggle = <TValue extends string>({
         style,
       ]}
     >
+      {target ? (
+        <Animated.View
+          pointerEvents="none"
+          style={{
+            position: 'absolute',
+            // Measured positions are physical, so this is `left` in both directions.
+            left,
+            width,
+            top: target.y,
+            height: target.height,
+            borderRadius: theme.radius.control,
+            backgroundColor: highlight,
+          }}
+        />
+      ) : null}
       {options.map(option => {
         const isSelected = value === option.value;
 
@@ -58,6 +118,9 @@ export const SegmentedToggle = <TValue extends string>({
             accessibilityLabel={option.label}
             accessibilityState={{ selected: isSelected }}
             onPress={() => onChange(option.value)}
+            onLayout={({ nativeEvent: { layout } }) =>
+              setLayouts(current => ({ ...current, [option.value]: layout }))
+            }
             style={[
               styles.segment,
               {
@@ -65,9 +128,8 @@ export const SegmentedToggle = <TValue extends string>({
                 minWidth: theme.sizes.touchTarget,
                 paddingHorizontal: theme.spacing(1.5),
                 borderRadius: theme.radius.control,
-                backgroundColor: isSelected
-                  ? alpha(theme.colors.primary.main, 0.16)
-                  : 'transparent',
+                // Until the segments are measured, the selected one carries the highlight itself.
+                backgroundColor: isSelected && !target ? highlight : 'transparent',
               },
             ]}
           >

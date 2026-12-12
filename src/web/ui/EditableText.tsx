@@ -61,37 +61,56 @@ export const EditableText = ({
 
   if (isEditing) {
     return (
-      <InputBase
-        value={draft}
-        onChange={event => setDraft(event.target.value)}
-        placeholder={placeholder}
-        // The user just asked to edit this text: the field takes focus where the text was.
-        // eslint-disable-next-line jsx-a11y/no-autofocus
-        autoFocus
-        onFocus={event => event.target.select()}
-        onBlur={finish}
-        onKeyDown={event => {
-          if (event.key === 'Enter') {
-            finish();
-          }
-
-          if (event.key === 'Escape') {
-            isCancelled.current = true;
-            setDraft(value);
-            setIsEditing(false);
-          }
+      // The hidden copy of the text sizes the field, so it stays exactly where the text was instead
+      // of stretching across the row (where text in the other direction would jump to the far end).
+      <Box
+        sx={{
+          display: 'inline-grid',
+          minWidth: 48,
+          maxWidth: '100%',
+          '& > *': { gridArea: '1 / 1' },
         }}
-        inputProps={{ maxLength, 'aria-label': editLabel ?? labels.edit }}
-        sx={theme => ({
-          ...theme.typography[variant],
-          fontWeight,
-          flexGrow: 1,
-          minWidth: 120,
-          // Only a line under the text marks the field: no box, so the layout does not jump.
-          borderBottom: `1px solid ${theme.palette.primary.main}`,
-          '& input': { p: 0 },
-        })}
-      />
+      >
+        <Typography
+          component="span"
+          variant={variant}
+          aria-hidden
+          sx={{ fontWeight, visibility: 'hidden', whiteSpace: 'pre', overflow: 'hidden', pe: 1 }}
+        >
+          {draft || placeholder || ' '}
+        </Typography>
+        <InputBase
+          value={draft}
+          onChange={event => setDraft(event.target.value)}
+          placeholder={placeholder}
+          // The user just asked to edit this text: the field takes focus where the text was.
+          // eslint-disable-next-line jsx-a11y/no-autofocus
+          autoFocus
+          onFocus={event => event.target.select()}
+          onBlur={finish}
+          onKeyDown={event => {
+            if (event.key === 'Enter') {
+              finish();
+            }
+
+            if (event.key === 'Escape') {
+              isCancelled.current = true;
+              setDraft(value);
+              setIsEditing(false);
+            }
+          }}
+          inputProps={{ maxLength, 'aria-label': editLabel ?? labels.edit }}
+          sx={theme => ({
+            ...theme.typography[variant],
+            fontWeight,
+            minWidth: 0,
+            width: '100%',
+            // Only a line under the text marks the field: no box, so the layout does not jump.
+            borderBottom: `1px solid ${theme.palette.primary.main}`,
+            '& input': { p: 0, height: '100%', textAlign: 'center' },
+          })}
+        />
+      </Box>
     );
   }
 
