@@ -3,12 +3,12 @@
 Read this before building any UI in a React Native or Expo app. For web apps read `COMPONENTS.md`.
 If a row fits, use that component; don't recreate it.
 
-| Import from                   | Holds                                    |
-| ----------------------------- | ---------------------------------------- |
-| `@orharush/myui/native`       | everything except react-hook-form fields |
-| `@orharush/myui/native/forms` | react-hook-form fields and `FormDialog`  |
+| Import from                     | Holds                                    |
+| ------------------------------- | ---------------------------------------- |
+| `@oreydelman/myui/native`       | everything except react-hook-form fields |
+| `@oreydelman/myui/native/forms` | react-hook-form fields and `FormDialog`  |
 
-Never import the root `@orharush/myui` in a native app: that is the web version.
+Never import the root `@oreydelman/myui` in a native app: that is the web version.
 
 ## Decision guide
 

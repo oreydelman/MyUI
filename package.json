@@ -1,11 +1,11 @@
 {
-  "name": "@orharush/myui",
-  "version": "0.5.2",
+  "name": "@oreydelman/myui",
+  "version": "0.6.0",
   "description": "Private React and React Native component library for the Lyra product family.",
   "license": "UNLICENSED",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/OrHarush/MyUI.git"
+    "url": "git+https://github.com/oreydelman/MyUI.git"
   },
   "type": "module",
   "sideEffects": false,
@@ -160,6 +160,7 @@
     "COMPONENTS.md",
     "COMPONENTS_NATIVE.md",
     "DECISIONS.md",
+    "CHANGELOG.md",
     "docs/USING_MYUI.md"
   ],
   "publishConfig": {

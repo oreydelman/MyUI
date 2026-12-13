@@ -1,4 +1,4 @@
-# @orharush/myui
+# @oreydelman/myui
 
 Private component library for the Lyra product family, in two versions with matching names:
 **web** (React + MUI) and **native** (React Native / Expo). Theme, layout, app shell, dialogs,
@@ -12,11 +12,11 @@ form inputs and UI building blocks. Dark first, RTL ready, no business logic.
 
 ## React Native / Expo
 
-Import from `@orharush/myui/native` (and `/native/forms` for react-hook-form). Needs React 19,
+Import from `@oreydelman/myui/native` (and `/native/forms` for react-hook-form). Needs React 19,
 React Native 0.88+, `@expo/vector-icons` and `react-native-safe-area-context`.
 
 ```powershell
-npm i github:OrHarush/MyUI#v0.3.0 @expo/vector-icons react-native-safe-area-context
+npm i github:oreydelman/MyUI#v0.6.0 @expo/vector-icons react-native-safe-area-context
 ```
 
 **pnpm** blocks the build of a git package until you allow it. The first install fails and prints
@@ -25,7 +25,7 @@ new version needs a new entry.
 
 ```yaml
 allowBuilds:
-  '@orharush/myui@git+https://github.com/OrHarush/MyUI.git#<commit>': true
+  '@oreydelman/myui@git+https://github.com/oreydelman/MyUI.git#<commit>': true
 ```
 
 ```tsx
@@ -46,7 +46,7 @@ rest of this README is about the web version, except brand palettes (shared) and
 ### From git (works today)
 
 ```powershell
-npm i github:OrHarush/MyUI#v0.3.0
+npm i github:oreydelman/MyUI#v0.6.0
 ```
 
 npm clones the tag, installs the dev dependencies and runs `prepare` to build, so the first install
@@ -58,7 +58,7 @@ needs a token with read access to it; the registry install below is usually easi
 Add `.npmrc` next to the app's `package.json`:
 
 ```ini
-@orharush:registry=https://npm.pkg.github.com
+@oreydelman:registry=https://npm.pkg.github.com
 //npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
 ```
 
@@ -66,7 +66,7 @@ Set `NODE_AUTH_TOKEN` to a GitHub personal access token (classic) with `read:pac
 the token. Then:
 
 ```powershell
-npm i @orharush/myui@0.2.0
+npm i @oreydelman/myui@0.6.0
 ```
 
 ## Peer dependencies (web)
@@ -86,7 +86,7 @@ Optional, per feature:
 | `/motion` (`SwipeToDelete`)                               | `framer-motion@12`                        |
 | `/date` (`RHFDatePicker`, `MonthSelector`, `DaySelector`) | `@mui/x-date-pickers@8 dayjs`             |
 
-Everything else (`@orharush/myui`, `/layout`, `/hooks`, `/dialogs`, `/inputs`, `/ui`) needs only the
+Everything else (`@oreydelman/myui`, `/layout`, `/hooks`, `/dialogs`, `/inputs`, `/ui`) needs only the
 required peers. MUI 7 and React 19 are the supported majors.
 
 ## Quick start
@@ -94,9 +94,9 @@ required peers. MUI 7 and React 19 are the supported majors.
 ```tsx
 import ChecklistIcon from '@mui/icons-material/Checklist';
 import HomeIcon from '@mui/icons-material/Home';
-import { SnackbarProvider } from '@orharush/myui';
-import { AppLayout, type AppNavigation, BrandLogo, usePageHeader } from '@orharush/myui/shell';
-import { AppThemeProvider } from '@orharush/myui/theme';
+import { SnackbarProvider } from '@oreydelman/myui';
+import { AppLayout, type AppNavigation, BrandLogo, usePageHeader } from '@oreydelman/myui/shell';
+import { AppThemeProvider } from '@oreydelman/myui/theme';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 
 import { brand } from './theme/brand';
@@ -137,7 +137,7 @@ from `primary`.
 
 ```ts
 // src/theme/brand.ts
-import { type BrandPalette, defaultBrand } from '@orharush/myui';
+import { type BrandPalette, defaultBrand } from '@oreydelman/myui';
 
 export const brand: BrandPalette = {
   dark: {
@@ -208,8 +208,9 @@ npm run check
    npm version patch --no-git-tag-version
    ```
 
-2. Run `npm run check`, commit, and merge to `main`.
-3. Tag the commit and push the tag:
+2. In `CHANGELOG.md`, move the "Unreleased" lines under the new version and date.
+3. Run `npm run check`, commit, and merge to `main`.
+4. Tag the commit and push the tag:
 
    ```powershell
    git tag -a v0.2.1 -m "v0.2.1"
@@ -219,7 +220,7 @@ npm run check
    git push origin main v0.2.1
    ```
 
-4. [The publish workflow](.github/workflows/publish.yml) checks that the tag matches
+5. [The publish workflow](.github/workflows/publish.yml) checks that the tag matches
    `package.json`, runs `check` and publishes to GitHub Packages. It uses only the built-in
    `GITHUB_TOKEN`; no secrets to configure. A published version cannot be overwritten: bump again.
-5. Update consumers: change the `#v…` tag (git) or the version (registry).
+6. Update consumers: change the `#v…` tag (git) or the version (registry).

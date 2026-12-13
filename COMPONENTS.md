@@ -53,17 +53,17 @@ A data component renders its states in this order: **loading → error → empty
 
 ## Import paths
 
-`@orharush/myui` (root) re-exports `/layout`, `/hooks`, `/dialogs`, `/inputs`, `/ui`, labels and the
+`@oreydelman/myui` (root) re-exports `/layout`, `/hooks`, `/dialogs`, `/inputs`, `/ui`, labels and the
 theme functions. These need an extra optional peer, so they are **only** on their subpath:
 
-| Subpath                                     | Extra peers                                     |
-| ------------------------------------------- | ----------------------------------------------- |
-| `@orharush/myui/theme` (`AppThemeProvider`) | `@emotion/cache`, `stylis`, `stylis-plugin-rtl` |
-| `@orharush/myui/shell`                      | `framer-motion`                                 |
-| `@orharush/myui/date`                       | `@mui/x-date-pickers`, `dayjs`                  |
-| `@orharush/myui/motion`                     | `framer-motion`                                 |
+| Subpath                                       | Extra peers                                     |
+| --------------------------------------------- | ----------------------------------------------- |
+| `@oreydelman/myui/theme` (`AppThemeProvider`) | `@emotion/cache`, `stylis`, `stylis-plugin-rtl` |
+| `@oreydelman/myui/shell`                      | `framer-motion`                                 |
+| `@oreydelman/myui/date`                       | `@mui/x-date-pickers`, `dayjs`                  |
+| `@oreydelman/myui/motion`                     | `framer-motion`                                 |
 
-In the tables, "root" means `@orharush/myui` or the named subpath; other values are the only path.
+In the tables, "root" means `@oreydelman/myui` or the named subpath; other values are the only path.
 
 ## Theme and labels
 

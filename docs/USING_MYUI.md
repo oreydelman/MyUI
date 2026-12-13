@@ -7,12 +7,12 @@ For the `CLAUDE.md` of a consuming app. Paste the block for its platform.
 ```markdown
 ## UI
 
-UI comes from `@orharush/myui/native` (react-hook-form fields: `@orharush/myui/native/forms`). Read
-`node_modules/@orharush/myui/COMPONENTS_NATIVE.md` before building any UI. Never recreate a
+UI comes from `@oreydelman/myui/native` (react-hook-form fields: `@oreydelman/myui/native/forms`). Read
+`node_modules/@oreydelman/myui/COMPONENTS_NATIVE.md` before building any UI. Never recreate a
 component that exists there. If something is missing, say so: it is either app-specific (build it
 here from MyUI primitives) or belongs in MyUI itself.
 
-- Never import the root `@orharush/myui`, MUI or react-dom.
+- Never import the root `@oreydelman/myui`, MUI or react-dom.
 - Layout with `Row` / `Column`; every screen starts with `PageLayout`; text is `AppText`.
 - Screens register `usePageHeader` and, if they create something, `usePrimaryAction`.
 - Confirmations are `ConfirmDialog`. Every data region handles loading, error and empty.
@@ -30,7 +30,7 @@ Wiring, outermost first: `SafeAreaProvider` → `AppThemeProvider` → `MyUIProv
 ```markdown
 ## UI
 
-UI comes from `@orharush/myui`. Read `node_modules/@orharush/myui/COMPONENTS.md` before building any
+UI comes from `@oreydelman/myui`. Read `node_modules/@oreydelman/myui/COMPONENTS.md` before building any
 UI. Never recreate a component that exists there. If something is missing, say so: it is either an
 app-specific component (build it here from MyUI primitives) or belongs in MyUI itself.
 
