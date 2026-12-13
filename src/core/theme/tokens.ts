@@ -17,6 +17,8 @@ export const duration = { fast: 150, base: 200, slow: 300 } as const;
 /** Control and shell sizes. */
 export const sizes = {
   touchTarget: 40,
+  /** Icon buttons on touch screens, where a 40 target is easy to miss next to a tappable card. */
+  touchTargetComfortable: 44,
   buttonHeight: 40,
   buttonHeightLarge: 48,
   inputHeight: 56,

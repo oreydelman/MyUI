@@ -10,6 +10,7 @@ import {
 
 import { useIsMobile } from '../hooks/breakpoints';
 import { useTheme } from '../theme/AppThemeProvider';
+import { alpha } from '../theme/color';
 import { resolveThemeColor, type ThemeColor } from '../theme/createNativeTheme';
 
 export interface ClickableCardProps extends Omit<PressableProps, 'children' | 'style'> {
@@ -17,6 +18,8 @@ export interface ClickableCardProps extends Omit<PressableProps, 'children' | 's
   onPress: NonNullable<PressableProps['onPress']>;
   /** Border color while pressed, e.g. the entity's own color. */
   accentColor?: ThemeColor;
+  /** Marks the card as the main one: a tinted surface and a colored border, not a bigger card. */
+  isHighlighted?: boolean;
   /**
    * A control at the top end, usually a `MenuTriggerButton`. It sits outside the pressable area,
    * so screen readers can reach it.
@@ -35,7 +38,7 @@ export interface ClickableCardProps extends Omit<PressableProps, 'children' | 's
  * </ClickableCard>
  */
 export const ClickableCard = forwardRef<ComponentRef<typeof View>, ClickableCardProps>(
-  ({ accentColor = 'primary', action, children, style, ...props }, ref) => {
+  ({ accentColor = 'primary', isHighlighted = false, action, children, style, ...props }, ref) => {
     const theme = useTheme();
     const isMobile = useIsMobile();
     const padding = theme.spacing(isMobile ? 2 : 2.5);
@@ -47,8 +50,8 @@ export const ClickableCard = forwardRef<ComponentRef<typeof View>, ClickableCard
           styles.card,
           {
             borderRadius: theme.radius.card,
-            borderColor: theme.colors.divider,
-            backgroundColor: theme.colors.background.paper,
+            borderColor: isHighlighted ? alpha(accent, 0.42) : theme.colors.divider,
+            backgroundColor: isHighlighted ? alpha(accent, 0.1) : theme.colors.background.paper,
             boxShadow: theme.shadows[1],
           },
           style,

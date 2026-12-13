@@ -15,9 +15,11 @@ import {
   AccountMenu,
   ActionFab,
   ActionMenu,
+  AddTile,
   Avatar,
   CardGrid,
   CardGridSkeleton,
+  CardStack,
   ClickableCard,
   EditableText,
   EmptyState,
@@ -598,5 +600,31 @@ describe('AccountMenu', () => {
     await fireEvent.press(screen.getByRole('menuitem', { name: 'Log out' }));
 
     expect(logout).toHaveBeenCalledTimes(1);
+  });
+
+  it('AddTile presses through', async () => {
+    const onPress = jest.fn();
+    await renderNative(<AddTile label="New account" onPress={onPress} />);
+    await fireEvent.press(screen.getByRole('button', { name: 'New account' }));
+
+    expect(onPress).toHaveBeenCalledTimes(1);
+  });
+
+  it('CardStack renders every card and presses the right one', async () => {
+    const onPress = jest.fn();
+    await renderNative(
+      <CardStack
+        items={[
+          { id: 'a', title: 'Visa', badge: 'Primary', onPress },
+          { id: 'b', title: 'Amex' },
+        ]}
+      />
+    );
+
+    expect(screen.getByText('Amex')).toBeTruthy();
+    expect(screen.getByText('Primary')).toBeTruthy();
+    await fireEvent.press(screen.getByText('Visa'));
+
+    expect(onPress).toHaveBeenCalledTimes(1);
   });
 });

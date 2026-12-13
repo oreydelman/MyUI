@@ -22,6 +22,7 @@ export const MenuTriggerButton = forwardRef<ComponentRef<typeof View>, MenuTrigg
   ({ icon = 'ellipsis-vertical', label, onPress, style, ...props }, ref) => {
     const theme = useTheme();
     const labels = useLabels();
+    const size = theme.sizes.touchTargetComfortable;
 
     return (
       <IconButton
@@ -37,6 +38,8 @@ export const MenuTriggerButton = forwardRef<ComponentRef<typeof View>, MenuTrigg
         style={[
           {
             flexShrink: 0,
+            width: size,
+            height: size,
             borderWidth: 2,
             borderColor: theme.colors.divider,
             borderRadius: theme.radius.row,

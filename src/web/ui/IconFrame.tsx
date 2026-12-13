@@ -18,6 +18,8 @@ export type IconFrameProps = Omit<BoxProps, 'color' | 'children'> & {
   /** Theme color, or a CSS color from app data. Defaults to a neutral tint. */
   color?: ThemeColor;
   size?: keyof typeof FRAME_SIZES;
+  /** `tint` is flat; `raised` lifts the tile off the surface with a gradient and a shadow. */
+  variant?: 'tint' | 'raised';
 };
 
 /**
@@ -27,7 +29,17 @@ export type IconFrameProps = Omit<BoxProps, 'color' | 'children'> & {
  * <IconFrame icon={PetsIcon} color="success" />
  */
 export const IconFrame = forwardRef<HTMLDivElement, IconFrameProps>(
-  ({ icon: Icon = CategoryIcon, color = 'text.secondary', size = 'medium', sx, ...props }, ref) => {
+  (
+    {
+      icon: Icon = CategoryIcon,
+      color = 'text.secondary',
+      size = 'medium',
+      variant = 'tint',
+      sx,
+      ...props
+    },
+    ref
+  ) => {
     const theme = useTheme();
     const resolved = resolveThemeColor(theme, color);
     const dimensions = FRAME_SIZES[size];
@@ -41,7 +53,13 @@ export const IconFrame = forwardRef<HTMLDivElement, IconFrameProps>(
             width: dimensions.frame,
             height: dimensions.frame,
             borderRadius: dimensions.radius,
-            backgroundColor: alpha(resolved, 0.125),
+            ...(variant === 'raised'
+              ? {
+                  backgroundColor: theme.palette.background.paper,
+                  backgroundImage: `linear-gradient(145deg, ${alpha(resolved, 0.32)}, ${alpha(resolved, 0.12)})`,
+                  boxShadow: `0 4px 10px ${alpha(theme.palette.common.black, 0.3)}, inset 0 1px 0 ${alpha(theme.palette.common.white, 0.2)}`,
+                }
+              : { backgroundColor: alpha(resolved, 0.125) }),
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',

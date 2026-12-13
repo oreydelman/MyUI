@@ -3,7 +3,7 @@ import IconButton, { type IconButtonProps } from '@mui/material/IconButton';
 import { forwardRef } from 'react';
 
 import { useLabels } from '../../core/labels/MyUIProvider';
-import { radius, sizes } from '../theme/tokens';
+import { media, radius, sizes } from '../theme/tokens';
 import { mergeSx } from '../utils/sx';
 
 export type MenuTriggerButtonProps = IconButtonProps;
@@ -37,6 +37,10 @@ export const MenuTriggerButton = forwardRef<HTMLButtonElement, MenuTriggerButton
             border: '2px solid',
             borderColor: 'divider',
             borderRadius: radius.row,
+            [media.coarsePointer]: {
+              width: sizes.touchTargetComfortable,
+              height: sizes.touchTargetComfortable,
+            },
           },
           sx
         )}

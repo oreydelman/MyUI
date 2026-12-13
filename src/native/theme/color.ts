@@ -40,3 +40,24 @@ export const contrastText = (background: string) => {
 
   return luminance > 0.3 ? 'rgba(0, 0, 0, 0.87)' : '#ffffff';
 };
+
+const mix = (color: string, target: number, amount: number) => {
+  const channels = parse(color);
+
+  if (!channels) {
+    return color;
+  }
+
+  const [r, g, b] = channels.map(channel => Math.round(channel + (target - channel) * amount));
+
+  return `rgb(${r}, ${g}, ${b})`;
+};
+
+/** Mixes `color` toward black. `amount` is 0 (unchanged) to 1 (black). */
+export const darken = (color: string, amount: number) => mix(color, 0, amount);
+
+/** Mixes `color` toward white. `amount` is 0 (unchanged) to 1 (white). */
+export const lighten = (color: string, amount: number) => mix(color, 255, amount);
+
+/** For surfaces that stay dark or light in every color mode, such as a bank card. */
+export const fixedColors = { white: '#ffffff', black: '#000000' } as const;

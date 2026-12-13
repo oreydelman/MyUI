@@ -8,9 +8,11 @@ import {
   AccountMenu,
   ActionFab,
   ActionMenu,
+  AddTile,
   Avatar,
   CardGrid,
   CardGridSkeleton,
+  CardStack,
   ClickableCard,
   EditableText,
   EmptyState,
@@ -360,5 +362,38 @@ describe('AccountMenu', () => {
 
     expect(screen.queryByText('Dana Levi')).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Dana Levi' })).toBeInTheDocument();
+  });
+
+  it('AddTile calls back and shows its label', async () => {
+    const onClick = vi.fn();
+    renderUI(<AddTile label="New account" onClick={onClick} />);
+
+    await userEvent.click(screen.getByRole('button', { name: 'New account' }));
+
+    expect(onClick).toHaveBeenCalledOnce();
+  });
+
+  it('CardStack lists the front card first and keeps card actions apart', async () => {
+    const onClick = vi.fn();
+    const onMenu = vi.fn();
+    renderUI(
+      <CardStack
+        items={[
+          { id: 'a', title: 'Visa', badge: 'Primary', caption: '•••• 4242', onClick },
+          { id: 'b', title: 'Amex', action: <button onClick={onMenu}>Menu</button> },
+        ]}
+      />
+    );
+
+    expect(screen.getAllByText(/Visa|Amex/).map(node => node.textContent)).toEqual([
+      'Visa',
+      'Amex',
+    ]);
+    expect(screen.getByText('Primary')).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Visa Primary •••• 4242' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Menu' }));
+
+    expect(onClick).toHaveBeenCalledOnce();
+    expect(onMenu).toHaveBeenCalledOnce();
   });
 });

@@ -1,6 +1,6 @@
 import Card, { type CardProps } from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
-import { useTheme } from '@mui/material/styles';
+import { alpha, useTheme } from '@mui/material/styles';
 import { forwardRef, type ReactNode } from 'react';
 
 import { duration, easing, media } from '../theme/tokens';
@@ -12,6 +12,8 @@ export type ClickableCardProps = Omit<CardProps, 'onClick'> & {
   onClick: () => void;
   /** Border color on hover, e.g. the entity's own color. */
   accentColor?: ThemeColor;
+  /** Marks the card as the main one: a tinted surface and a colored border, not a bigger card. */
+  isHighlighted?: boolean;
   children: ReactNode;
 };
 
@@ -26,7 +28,7 @@ const transition = ['transform', 'border-color']
  * <ClickableCard onClick={edit}><Row><IconFrame />…<MenuTriggerButton /></Row></ClickableCard>
  */
 export const ClickableCard = forwardRef<HTMLDivElement, ClickableCardProps>(
-  ({ onClick, accentColor = 'primary', children, sx, ...props }, ref) => {
+  ({ onClick, accentColor = 'primary', isHighlighted = false, children, sx, ...props }, ref) => {
     const theme = useTheme();
     const accent = resolveThemeColor(theme, accentColor);
 
@@ -51,7 +53,8 @@ export const ClickableCard = forwardRef<HTMLDivElement, ClickableCardProps>(
         sx={mergeSx(
           {
             border: '1px solid',
-            borderColor: 'divider',
+            borderColor: isHighlighted ? alpha(accent, 0.42) : 'divider',
+            backgroundColor: isHighlighted ? alpha(accent, 0.1) : undefined,
             cursor: 'pointer',
             transition,
             '&:focus-visible': { outline: `2px solid ${accent}`, outlineOffset: 2 },

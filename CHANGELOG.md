@@ -6,6 +6,22 @@ history; where no reason was recorded, none is given.
 
 ## Unreleased
 
+- Added: `AddTile` (web and native), a dashed "add one" tile or full-width bar that sits inside the
+  list or grid it adds to. Why: management screens need one consistent add affordance that is not a
+  page-level button.
+- Added: `CardStack` (web and native), cards stacked like a wallet with the first in full and the
+  rest as strips. Why: a few payment cards should all be visible without scrolling or swiping.
+  Native draws its gradients with `backgroundImage`, which React Native 0.88 supports, so the old
+  "no gradients on native" note in DECISIONS.md no longer holds for this component.
+- Added: web `ToggleGroup`, the controlled sliding toggle (native already had it). `RHFToggleGroup`
+  now wraps it. Why: switching a view needs the same slide without a form.
+- Added: `IconFrame` `variant="raised"`, `ClickableCard` `isHighlighted`, `EmptyState` `align="start"`
+  and an optional `icon`. Why: mark the primary entity without enlarging it, a compact invitation
+  panel, and raised tiles for flat lists.
+- Changed: `MenuTriggerButton` is 44px on touch devices (web) and always on native, from the new
+  `sizes.touchTargetComfortable`. Why: the 40px target was hard to hit on cards. Added `darken`,
+  `lighten` and `fixedColors` to the native theme helpers.
+
 ## 0.6.0 (2026-12-13)
 
 - **Breaking:** the package is now `@oreydelman/myui` (was `@orharush/myui`). Update the dependency

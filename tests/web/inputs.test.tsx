@@ -18,6 +18,7 @@ import {
   RHFToggleGroup,
   SegmentedToggle,
   TextInput,
+  ToggleGroup,
 } from '../../src/web/inputs';
 import { renderInForm, renderUI, setViewport } from './utils';
 
@@ -116,6 +117,17 @@ describe('selects and toggles', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Banana' }));
 
     expect(form().getValues('fruit')).toBe('b');
+  });
+
+  it('ToggleGroup reports the chosen option and keeps one selected', async () => {
+    const onChange = vi.fn();
+    renderUI(<ToggleGroup options={options} value="a" onChange={onChange} />);
+
+    await userEvent.click(screen.getByRole('button', { name: 'Banana' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Apple' }));
+
+    expect(onChange).toHaveBeenCalledTimes(1);
+    expect(onChange).toHaveBeenCalledWith('b');
   });
 
   it('SegmentedToggle reports the choice', async () => {

@@ -4,7 +4,7 @@ export type {
   ColorModeStorage,
 } from './AppThemeProvider';
 export { AppThemeProvider, useAppTheme, useTheme } from './AppThemeProvider';
-export { alpha, contrastText } from './color';
+export { alpha, contrastText, darken, fixedColors, lighten } from './color';
 export type {
   CreateNativeThemeOptions,
   FontWeightName,

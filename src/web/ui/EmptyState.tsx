@@ -18,7 +18,8 @@ export interface EmptyStateAction {
 }
 
 export interface EmptyStateProps extends Omit<CardProps, 'title' | 'variant'> {
-  icon: SvgIconComponent;
+  /** Left out for a compact panel that is only words and a button. */
+  icon?: SvgIconComponent;
   /** Say what is missing. */
   title: string;
   /** Say what the thing is for and what to do next. */
@@ -28,6 +29,8 @@ export interface EmptyStateProps extends Omit<CardProps, 'title' | 'variant'> {
   isMuted?: boolean;
   /** `page` is a dashed card; `inline` sits inside an existing card. */
   variant?: 'page' | 'inline';
+  /** `start` left-aligns a compact invitation, such as one that sits beside a card. */
+  align?: 'center' | 'start';
   /** Extra content under the action, or a custom action instead of `action`. */
   children?: ReactNode;
 }
@@ -47,15 +50,21 @@ export const EmptyState = ({
   action,
   isMuted = false,
   variant = 'page',
+  align = 'center',
   children,
   sx,
   ...props
 }: EmptyStateProps) => {
   const isPage = variant === 'page';
+  const isStart = align === 'start';
 
   const content = (
-    <Column spacing={isPage ? 2 : 1.5} alignItems="center" sx={{ textAlign: 'center' }}>
-      {isPage ? (
+    <Column
+      spacing={isPage ? 2 : 1.5}
+      alignItems={isStart ? 'flex-start' : 'center'}
+      sx={{ textAlign: isStart ? 'start' : 'center' }}
+    >
+      {!Icon ? null : isPage ? (
         <Row
           alignItems="center"
           justifyContent="center"
@@ -103,7 +112,11 @@ export const EmptyState = ({
         sx
       )}
     >
-      <CardContent sx={{ py: { xs: 5, sm: 7 }, px: 3 }}>{content}</CardContent>
+      <CardContent
+        sx={isStart ? { py: 3, px: { xs: 2.5, sm: 4 } } : { py: { xs: 5, sm: 7 }, px: 3 }}
+      >
+        {content}
+      </CardContent>
     </Card>
   );
 };
