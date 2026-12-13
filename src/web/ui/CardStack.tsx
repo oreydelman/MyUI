@@ -152,12 +152,17 @@ export const CardStack = forwardRef<HTMLDivElement, CardStackProps>(
               </Box>
               {/* The control is taller than the row and centered on it, so it can't change the strip height. */}
               <Box
-                sx={{
+                sx={theme => ({
                   display: 'flex',
                   alignItems: 'center',
                   height: CARD_HEADER_HEIGHT,
                   flexShrink: 0,
-                }}
+                  // The surface is dark in every color mode, so controls on it must be light.
+                  '& .MuiIconButton-root': {
+                    color: alpha(theme.palette.common.white, 0.85),
+                    borderColor: alpha(theme.palette.common.white, 0.22),
+                  },
+                })}
               >
                 {item.action}
               </Box>

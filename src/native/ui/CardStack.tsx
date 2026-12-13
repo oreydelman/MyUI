@@ -1,4 +1,12 @@
-import { type ComponentRef, forwardRef, type ReactNode, useState } from 'react';
+import {
+  cloneElement,
+  type ComponentRef,
+  forwardRef,
+  isValidElement,
+  type ReactElement,
+  type ReactNode,
+  useState,
+} from 'react';
 import { type LayoutChangeEvent, Pressable, View, type ViewProps } from 'react-native';
 
 import {
@@ -34,6 +42,12 @@ export interface CardStackProps extends Omit<ViewProps, 'children'> {
 }
 
 const { white: WHITE, black: BLACK } = fixedColors;
+
+// The surface is dark in every color mode, so controls on it must be light.
+const lightenAction = (action: ReactNode) =>
+  isValidElement<{ color?: string }>(action)
+    ? cloneElement(action as ReactElement<{ color?: string }>, { color: alpha(WHITE, 0.85) })
+    : action;
 
 /**
  * Cards stacked like a wallet: the first is in front and fully visible, the others peek out above it
@@ -140,7 +154,7 @@ export const CardStack = forwardRef<ComponentRef<typeof View>, CardStackProps>(
                   )}
                 </View>
                 <View style={{ height: CARD_HEADER_HEIGHT, justifyContent: 'center' }}>
-                  {item.action}
+                  {lightenAction(item.action)}
                 </View>
               </View>
               {item.caption !== undefined && (
