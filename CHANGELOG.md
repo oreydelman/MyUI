@@ -6,6 +6,12 @@ history; where no reason was recorded, none is given.
 
 ## Unreleased
 
+## 0.7.1 (2026-12-14)
+
+- Changed: the `AccountMenu` badge (web and native) sits under the name, filled in the primary
+  color. On web, hovering a cut-off name shows it in full. Why: beside the name it shortened the
+  name, and the grey outline was too quiet.
+
 ## 0.7.0 (2026-12-14)
 
 - Added: `AccountMenu` (web and native) takes `badge`, a short tag shown beside the name, such as

@@ -9,7 +9,7 @@ import { Avatar } from './Avatar';
 
 export interface AccountMenuProps {
   name: string;
-  /** A short tag beside the name, such as a plan. Hidden when compact. */
+  /** A short tag under the name, such as a plan. Hidden when compact. */
   badge?: string;
   /** Shown at the top of the menu, under "Signed in as". */
   email?: string;
@@ -63,24 +63,27 @@ export const AccountMenu = ({
           style={{ width: theme.sizes.touchTarget, height: theme.sizes.touchTarget }}
         />
         {!isCompact && (
-          <AppText numberOfLines={1} style={styles.name}>
-            {name}
-          </AppText>
-        )}
-        {!isCompact && badge !== undefined && (
-          <View
-            style={[
-              styles.badge,
-              {
-                borderColor: theme.colors.divider,
-                borderRadius: theme.radius.pill,
-                paddingHorizontal: theme.spacing(1),
-              },
-            ]}
-          >
-            <AppText variant="caption" color="text.secondary" numberOfLines={1}>
-              {badge}
-            </AppText>
+          // The badge sits under the name, so it never takes width the name needs.
+          <View style={styles.text}>
+            <AppText numberOfLines={1}>{name}</AppText>
+            {badge !== undefined && (
+              <View
+                style={{
+                  backgroundColor: theme.colors.primary.main,
+                  borderRadius: theme.radius.pill,
+                  paddingHorizontal: theme.spacing(1),
+                }}
+              >
+                <AppText
+                  variant="caption"
+                  weight="semibold"
+                  color="primary.contrastText"
+                  numberOfLines={1}
+                >
+                  {badge}
+                </AppText>
+              </View>
+            )}
           </View>
         )}
       </Pressable>
@@ -108,6 +111,5 @@ export const AccountMenu = ({
 
 const styles = StyleSheet.create({
   trigger: { flexDirection: 'row', alignItems: 'center' },
-  name: { flexShrink: 1 },
-  badge: { flexShrink: 0, borderWidth: StyleSheet.hairlineWidth },
+  text: { flexShrink: 1, alignItems: 'flex-start' },
 });

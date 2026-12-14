@@ -11,7 +11,7 @@ import { Avatar } from './Avatar';
 
 export interface AccountMenuProps {
   name: string;
-  /** A short tag beside the name, such as a plan. Hidden when compact. */
+  /** A short tag under the name, such as a plan. Hidden when compact. */
   badge?: string;
   /** Shown at the top of the menu, under "Signed in as". */
   email?: string;
@@ -70,26 +70,32 @@ export const AccountMenu = ({
           />
         </Box>
         {!isCompact && (
-          <Typography noWrap sx={{ minWidth: 0 }}>
-            {name}
-          </Typography>
-        )}
-        {!isCompact && badge && (
-          <Typography
+          // The badge sits under the name, so it never takes width the name needs.
+          <Box
             component="span"
-            variant="caption"
-            color="text.secondary"
-            noWrap
-            sx={{
-              flexShrink: 0,
-              px: 1,
-              border: 1,
-              borderColor: 'divider',
-              borderRadius: radius.pill,
-            }}
+            sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', minWidth: 0 }}
           >
-            {badge}
-          </Typography>
+            <Typography noWrap title={name} sx={{ maxWidth: '100%' }}>
+              {name}
+            </Typography>
+            {badge && (
+              <Typography
+                component="span"
+                variant="caption"
+                noWrap
+                sx={{
+                  px: 1,
+                  fontWeight: 600,
+                  lineHeight: 1.6,
+                  color: 'primary.contrastText',
+                  bgcolor: 'primary.main',
+                  borderRadius: radius.pill,
+                }}
+              >
+                {badge}
+              </Typography>
+            )}
+          </Box>
         )}
       </ButtonBase>
       <ActionMenu
