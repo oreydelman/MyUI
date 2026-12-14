@@ -74,6 +74,7 @@ export const AccountMenuStory: StoryObj = {
     <Row spacing={4} sx={{ pt: 24 }}>
       {[false, true].map(isCompact => (
         <AccountMenu
+          badge="Premium"
           key={String(isCompact)}
           isCompact={isCompact}
           name="Dana Levi"

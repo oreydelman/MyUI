@@ -355,6 +355,14 @@ describe('AccountMenu', () => {
     expect(logout).toHaveBeenCalledOnce();
   });
 
+  it('shows the badge beside the name, and hides it when compact', () => {
+    const { rerender } = renderUI(<AccountMenu name="Dana Levi" badge="Premium" items={[]} />);
+
+    expect(screen.getByText('Premium')).toBeInTheDocument();
+    rerender(<AccountMenu name="Dana Levi" badge="Premium" items={[]} isCompact />);
+    expect(screen.queryByText('Premium')).not.toBeInTheDocument();
+  });
+
   it('keeps the name as the accessible label when compact', () => {
     renderUI(<AccountMenu name="Dana Levi" items={[]} isCompact />);
 

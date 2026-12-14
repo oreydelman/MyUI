@@ -11,6 +11,8 @@ import { Avatar } from './Avatar';
 
 export interface AccountMenuProps {
   name: string;
+  /** A short tag beside the name, such as a plan. Hidden when compact. */
+  badge?: string;
   /** Shown at the top of the menu, under "Signed in as". */
   email?: string;
   photoSrc?: string | null;
@@ -28,6 +30,7 @@ export interface AccountMenuProps {
  */
 export const AccountMenu = ({
   name,
+  badge,
   email,
   photoSrc,
   items,
@@ -66,7 +69,28 @@ export const AccountMenu = ({
             sx={{ width: sizes.touchTarget, height: sizes.touchTarget }}
           />
         </Box>
-        {!isCompact && <Typography noWrap>{name}</Typography>}
+        {!isCompact && (
+          <Typography noWrap sx={{ minWidth: 0 }}>
+            {name}
+          </Typography>
+        )}
+        {!isCompact && badge && (
+          <Typography
+            component="span"
+            variant="caption"
+            color="text.secondary"
+            noWrap
+            sx={{
+              flexShrink: 0,
+              px: 1,
+              border: 1,
+              borderColor: 'divider',
+              borderRadius: radius.pill,
+            }}
+          >
+            {badge}
+          </Typography>
+        )}
       </ButtonBase>
       <ActionMenu
         anchorEl={anchor}

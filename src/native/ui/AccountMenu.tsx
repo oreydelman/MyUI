@@ -9,6 +9,8 @@ import { Avatar } from './Avatar';
 
 export interface AccountMenuProps {
   name: string;
+  /** A short tag beside the name, such as a plan. Hidden when compact. */
+  badge?: string;
   /** Shown at the top of the menu, under "Signed in as". */
   email?: string;
   photoUri?: string | null;
@@ -26,6 +28,7 @@ export interface AccountMenuProps {
  */
 export const AccountMenu = ({
   name,
+  badge,
   email,
   photoUri,
   items,
@@ -39,7 +42,7 @@ export const AccountMenu = ({
     <>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={name}
+        accessibilityLabel={badge === undefined ? name : `${name}, ${badge}`}
         accessibilityState={{ expanded: isOpen }}
         onPress={() => setIsOpen(true)}
         style={({ pressed }) => [
@@ -63,6 +66,22 @@ export const AccountMenu = ({
           <AppText numberOfLines={1} style={styles.name}>
             {name}
           </AppText>
+        )}
+        {!isCompact && badge !== undefined && (
+          <View
+            style={[
+              styles.badge,
+              {
+                borderColor: theme.colors.divider,
+                borderRadius: theme.radius.pill,
+                paddingHorizontal: theme.spacing(1),
+              },
+            ]}
+          >
+            <AppText variant="caption" color="text.secondary" numberOfLines={1}>
+              {badge}
+            </AppText>
+          </View>
         )}
       </Pressable>
       <ActionMenu
@@ -90,4 +109,5 @@ export const AccountMenu = ({
 const styles = StyleSheet.create({
   trigger: { flexDirection: 'row', alignItems: 'center' },
   name: { flexShrink: 1 },
+  badge: { flexShrink: 0, borderWidth: StyleSheet.hairlineWidth },
 });

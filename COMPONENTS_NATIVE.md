@@ -172,7 +172,7 @@ All take `name`, `required`, `rules`, inside a `FormProvider`.
 | `ListRow`                                           | one row                | `title`, `subtitle`, `icon`, `value`, `onPress`, `endAction`          |
 | `SectionCard`, `ViewAllLink`                        | titled section         | `title`, `action` / `onPress`                                         |
 | `CardGrid`, `ClickableCard`                         | entity cards           | `columns` / `onPress`, `action`, `accentColor`                        |
-| `AccountMenu`                                       | the signed-in user     | `name`, `email`, `photoUri`, `items`, `isCompact`                     |
+| `AccountMenu`                                       | the signed-in user     | `name`, `email`, `photoUri`, `badge`, `items`, `isCompact`            |
 | `ActionMenu`, `MenuTriggerButton`                   | overflow actions       | `open`, `onClose`, `items`                                            |
 | `SettingsGroup`, `SettingsRow`, `ExpandableSection` | settings               | `title`, `label`, `helper`                                            |
 | `FilterChips`, `QuickPickChip`, `MetricChip`        | chips                  |                                                                       |

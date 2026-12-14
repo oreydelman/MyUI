@@ -6,6 +6,12 @@ history; where no reason was recorded, none is given.
 
 ## Unreleased
 
+## 0.7.0 (2026-12-14)
+
+- Added: `AccountMenu` (web and native) takes `badge`, a short tag shown beside the name, such as
+  a plan. It is hidden when compact, and native screen readers hear it after the name. Why: Lyra
+  shows "Premium" next to the signed-in user.
+
 ## 0.6.0 (2026-12-13)
 
 - **Breaking:** the package is now `@oreydelman/myui` (was `@orharush/myui`). Update the dependency

@@ -583,6 +583,17 @@ describe('people and files', () => {
 });
 
 describe('AccountMenu', () => {
+  it('shows the badge beside the name and reads it out, and hides it when compact', async () => {
+    const { rerender } = await renderNative(
+      <AccountMenu name="Dana Levi" badge="Premium" items={[]} />
+    );
+
+    expect(screen.getByText('Premium')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Dana Levi, Premium' })).toBeTruthy();
+    await rerender(<AccountMenu name="Dana Levi" badge="Premium" items={[]} isCompact />);
+    expect(screen.queryByText('Premium')).toBeNull();
+  });
+
   it('shows who is signed in and runs the chosen action', async () => {
     const logout = jest.fn();
     await renderNative(
