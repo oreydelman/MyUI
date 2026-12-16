@@ -7,12 +7,12 @@ import { useIsSmallScreen } from '../hooks/breakpoints';
 import { useInsets } from '../hooks/useInsets';
 import { Row } from '../layout';
 import { AppText } from '../primitives/AppText';
-import { Icon, type IoniconName } from '../primitives/Icon';
 import { IconButton } from '../primitives/IconButton';
 import { useTheme } from '../theme/AppThemeProvider';
 import { alpha } from '../theme/color';
 import { useCurrentBackAction } from './BackAction';
 import { getCompactControlProps } from './compactControl';
+import { BackIcon, CollapseSidebarIcon, ExpandSidebarIcon, MenuIcon } from './shellIcons';
 import { ThemeToggleButton } from './ThemeToggleButton';
 import { useSideInsets } from './useSideInsets';
 
@@ -32,24 +32,6 @@ export interface AppHeaderProps extends Omit<ViewProps, 'children'> {
   end?: ReactNode;
   showThemeToggle?: boolean;
 }
-
-interface ChevronProps {
-  color: string;
-  size: number;
-}
-
-// Two overlapping chevrons, written for left-to-right; the button mirrors them.
-const DoubleChevron = ({ name, color, size }: ChevronProps & { name: IoniconName }) => (
-  <View style={styles.chevrons}>
-    <Icon icon={name} size={size} color={color} />
-    <View style={{ marginStart: -size * 0.6 }}>
-      <Icon icon={name} size={size} color={color} />
-    </View>
-  </View>
-);
-
-const CollapseIcon = (props: ChevronProps) => <DoubleChevron name="chevron-back" {...props} />;
-const ExpandIcon = (props: ChevronProps) => <DoubleChevron name="chevron-forward" {...props} />;
 
 /**
  * The 54 point top bar, plus the top safe-area inset. Title, actions and center content come from
@@ -108,7 +90,7 @@ export const AppHeader = forwardRef<ComponentRef<typeof View>, AppHeaderProps>(
         {isSmallScreen
           ? onMenuPress && (
               <IconButton
-                icon="menu"
+                icon={MenuIcon}
                 iconSize={24}
                 color="action.active"
                 label={labels.openMenu}
@@ -118,8 +100,8 @@ export const AppHeader = forwardRef<ComponentRef<typeof View>, AppHeaderProps>(
             )
           : onToggleSidebar && (
               <IconButton
-                icon={sidebarExpanded ? CollapseIcon : ExpandIcon}
-                iconSize={18}
+                icon={sidebarExpanded ? CollapseSidebarIcon : ExpandSidebarIcon}
+                iconSize={20}
                 color="action.active"
                 mirrorInRtl
                 label={sidebarExpanded ? labels.collapseSidebar : labels.expandSidebar}
@@ -131,7 +113,7 @@ export const AppHeader = forwardRef<ComponentRef<typeof View>, AppHeaderProps>(
             )}
         {back && (
           <IconButton
-            icon="chevron-back"
+            icon={BackIcon}
             iconSize={24}
             mirrorInRtl
             label={backLabel ?? labels.back}
@@ -184,5 +166,4 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   end: { marginStart: 'auto', zIndex: 1 },
-  chevrons: { flexDirection: 'row' },
 });

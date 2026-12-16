@@ -5,6 +5,7 @@ import { useLabels } from '../../core/labels/MyUIProvider';
 import { IconButton, type IconButtonProps } from '../primitives/IconButton';
 import { ColorModeContext, useTheme } from '../theme/AppThemeProvider';
 import { getCompactControlProps } from './compactControl';
+import { DarkModeIcon, LightModeIcon } from './shellIcons';
 
 export type ThemeToggleButtonProps = Omit<IconButtonProps, 'icon' | 'label' | 'onPress'>;
 
@@ -33,7 +34,7 @@ export const ThemeToggleButton = forwardRef<ComponentRef<typeof View>, ThemeTogg
         hitSlop={compact.hitSlop}
         {...props}
         style={[compact.style, style]}
-        icon={colorMode.mode === 'dark' ? 'sunny' : 'moon'}
+        icon={colorMode.mode === 'dark' ? LightModeIcon : DarkModeIcon}
         label={labels.toggleTheme}
         onPress={colorMode.toggleColorMode}
       />

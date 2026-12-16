@@ -14,6 +14,7 @@ import {
   type NavItem,
   type NavSection,
 } from './navigation';
+import { SectionClosedIcon, SectionOpenIcon } from './shellIcons';
 import { useSidebar } from './SidebarContext';
 import { useRevealBottom } from './useRevealOnScroll';
 import { useSlidingValue } from './useSlidingValue';
@@ -166,7 +167,11 @@ const SectionHeader = ({
           <Icon icon={section.icon} size={24} color={hasActiveItem ? 'primary' : 'action.active'} />
         )}
         {title}
-        <Icon icon={isOpen ? 'chevron-up' : 'chevron-down'} size={isRow ? 20 : 16} color={color} />
+        <Icon
+          icon={isOpen ? SectionOpenIcon : SectionClosedIcon}
+          size={isRow ? 24 : 18}
+          color={color}
+        />
       </Pressable>
     </View>
   );
