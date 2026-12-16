@@ -5,6 +5,7 @@ import { AppText } from '../primitives/AppText';
 import { Button } from '../primitives/Button';
 import { Icon } from '../primitives/Icon';
 import { useTheme } from '../theme/AppThemeProvider';
+import { alpha } from '../theme/color';
 import { PulseIcon, type PulseIconSource } from './PulseIcon';
 import { screenStyles } from './screenStyles';
 
@@ -54,7 +55,13 @@ export const ErrorFallback = ({
         weight="bold"
         align="center"
         accessibilityRole="header"
-        style={{ marginTop: theme.spacing(4) }}
+        style={{
+          marginTop: theme.spacing(4),
+          fontSize: 32,
+          letterSpacing: -0.64,
+          textShadowColor: alpha(theme.colors.primary.main, 0.35),
+          textShadowRadius: 24,
+        }}
       >
         {title ?? labels.errorTitle}
       </AppText>
@@ -62,13 +69,12 @@ export const ErrorFallback = ({
         color="text.secondary"
         align="center"
         accessibilityRole="alert"
-        style={{ marginTop: theme.spacing(2), maxWidth: 440 }}
+        style={{ marginTop: theme.spacing(2), maxWidth: 440, fontSize: 17, lineHeight: 29 }}
       >
         {description ?? labels.errorDescription}
       </AppText>
       {onReload && (
         <Button
-          size="large"
           icon="refresh"
           label={reloadLabel ?? labels.reload}
           onPress={onReload}
@@ -76,6 +82,8 @@ export const ErrorFallback = ({
             marginTop: theme.spacing(4),
             paddingHorizontal: theme.spacing(4),
             borderRadius: theme.radius.pill,
+            backgroundColor: theme.colors.primary.dark,
+            boxShadow: `0 8px 24px ${alpha(theme.colors.primary.main, 0.4)}`,
           }}
         />
       )}

@@ -163,6 +163,22 @@ describe('states', () => {
     expect(onPress).toHaveBeenCalled();
   });
 
+  it('ActionFab and the EmptyState action pass buttonProps to their buttons', async () => {
+    await renderNative(
+      <>
+        <ActionFab onPress={jest.fn()} buttonProps={{ testID: 'fab' }} />
+        <EmptyState
+          icon="list"
+          title="No tasks"
+          action={{ label: 'Add task', onPress: jest.fn(), buttonProps: { testID: 'add' } }}
+        />
+      </>
+    );
+
+    expect(screen.getByTestId('fab')).toBeOnTheScreen();
+    expect(screen.getByTestId('add')).toBeOnTheScreen();
+  });
+
   it('ErrorState retries', async () => {
     const onRetry = jest.fn();
     await renderNative(<ErrorState onRetry={onRetry} />);

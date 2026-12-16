@@ -7,6 +7,7 @@ import type { ReactNode } from 'react';
 
 import { Column } from '../layout/Column';
 import { Row } from '../layout/Row';
+import { radius } from '../theme/tokens';
 import { mergeSx } from '../utils/sx';
 
 export interface EmptyStateAction {
@@ -15,6 +16,9 @@ export interface EmptyStateAction {
   /** Defaults to `contained`. Use `outlined` to go back from a filtered view. */
   variant?: ButtonProps['variant'];
   icon?: ReactNode;
+  /** Extra attributes of the button, e.g. a `data-*` hook for a guided tour. */
+  buttonProps?: Omit<ButtonProps, 'onClick' | 'variant' | 'children' | 'startIcon'> &
+    Record<`data-${string}`, string>;
 }
 
 export interface EmptyStateProps extends Omit<CardProps, 'title' | 'variant'> {
@@ -76,6 +80,7 @@ export const EmptyState = ({
       )}
       {action && (
         <Button
+          {...action.buttonProps}
           variant={action.variant ?? 'contained'}
           startIcon={action.icon}
           onClick={action.onClick}
@@ -99,7 +104,13 @@ export const EmptyState = ({
     <Card
       {...props}
       sx={mergeSx(
-        { border: '1px dashed', borderColor: 'divider', boxShadow: 'none', flexShrink: 0 },
+        {
+          border: '1px dashed',
+          borderColor: 'divider',
+          borderRadius: radius.control,
+          boxShadow: 'none',
+          flexShrink: 0,
+        },
         sx
       )}
     >

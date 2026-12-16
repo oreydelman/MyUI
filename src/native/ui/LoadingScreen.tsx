@@ -42,7 +42,7 @@ export const LoadingScreen = ({ icon, caption, style, ...props }: LoadingScreenP
       ) : (
         <ActivityIndicator size="large" color={theme.colors.primary.main} />
       )}
-      <AppText variant="body2" color="text.secondary" align="center">
+      <AppText variant="body2" color="primary.light" align="center" style={{ opacity: 0.65 }}>
         {text}
       </AppText>
     </View>

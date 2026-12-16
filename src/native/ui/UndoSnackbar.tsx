@@ -111,7 +111,7 @@ export const UndoSnackbar = ({
             {
               gap: theme.spacing(2),
               paddingHorizontal: theme.spacing(2),
-              paddingVertical: theme.spacing(1),
+              paddingVertical: theme.spacing(1.5),
             },
           ]}
         >

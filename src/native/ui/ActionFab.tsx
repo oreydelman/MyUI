@@ -1,5 +1,11 @@
 import { useState } from 'react';
-import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
+import {
+  Pressable,
+  type PressableProps,
+  StyleSheet,
+  useWindowDimensions,
+  View,
+} from 'react-native';
 
 import { useLabels } from '../../core/labels/MyUIProvider';
 import { breakpoints } from '../../core/theme/tokens';
@@ -30,6 +36,8 @@ export interface ActionFabProps {
    * points) and the safe area. Set it when the parent already ends above them.
    */
   bottomOffset?: number;
+  /** Extra props of the single-action button, e.g. a `testID` for a guided tour. */
+  buttonProps?: Omit<PressableProps, 'onPress' | 'children' | 'style'>;
 }
 
 /**
@@ -45,6 +53,7 @@ export const ActionFab = ({
   icon,
   hideBelow,
   bottomOffset,
+  buttonProps,
 }: ActionFabProps) => {
   const theme = useTheme();
   const labels = useLabels();
@@ -138,6 +147,7 @@ export const ActionFab = ({
             </Pressable>
           ))}
         <Pressable
+          {...(!isDial && buttonProps)}
           accessibilityRole="button"
           accessibilityLabel={name}
           accessibilityState={isDial ? { expanded: isExpanded } : undefined}

@@ -162,7 +162,7 @@ All take `name`, `required`, `rules`, inside a `FormProvider`.
 
 | Name                                                | Use when               | Key props                                                                          |
 | --------------------------------------------------- | ---------------------- | ---------------------------------------------------------------------------------- |
-| `EmptyState`                                        | no data                | `icon`, `title`, `description`, `action`, `isMuted`, `variant`                     |
+| `EmptyState`                                        | no data                | `icon`, `title`, `description`, `action` (`buttonProps`), `isMuted`, `variant`     |
 | `ErrorState`                                        | loading failed         | `message`, `onRetry`                                                               |
 | `ErrorBoundary`, `ErrorFallback`                    | crashes                | `fallback`, `onError`, `onReload`                                                  |
 | `Skeleton`                                          | one loading shape      | `width`, `height`, `radius` (theme name or number; `pill` on a square: circle)     |
@@ -179,7 +179,7 @@ All take `name`, `required`, `rules`, inside a `FormProvider`.
 | `SettingsGroup`, `SettingsRow`, `ExpandableSection` | settings               | `title`, `label`, `helper`                                                         |
 | `FilterChips`, `QuickPickChip`, `MetricChip`        | chips                  |                                                                                    |
 | `InfoTooltip`                                       | "?" explanation        | `content`                                                                          |
-| `ActionFab`                                         | floating create button | `onPress` or `actions`                                                             |
+| `ActionFab`                                         | floating create button | `onPress` or `actions`, `buttonProps`                                              |
 | `SwipeToDelete`                                     | swipe shortcut         | `onDelete`                                                                         |
 | `Avatar`                                            | a person's photo       | `uri`, `name`, `icon`, `color`, `size`, `isHighlighted`                            |
 | `EditableText`                                      | edit text in place     | `value`, `onChange`, `placeholder`, `variant`, `weight`, `maxLength`, `showPencil` |

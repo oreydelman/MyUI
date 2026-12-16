@@ -1,6 +1,6 @@
 import AddIcon from '@mui/icons-material/Add';
 import type { Breakpoint } from '@mui/material';
-import Fab from '@mui/material/Fab';
+import Fab, { type FabProps } from '@mui/material/Fab';
 import SpeedDial from '@mui/material/SpeedDial';
 import SpeedDialAction from '@mui/material/SpeedDialAction';
 import SpeedDialIcon from '@mui/material/SpeedDialIcon';
@@ -26,6 +26,8 @@ export interface ActionFabProps {
   icon?: ReactNode;
   /** Hidden below this breakpoint, where the bottom navigation holds the create action. */
   hideBelow?: Breakpoint;
+  /** Extra attributes of the single-action button, e.g. a `data-*` hook for a guided tour. */
+  buttonProps?: Omit<FabProps, 'onClick' | 'children' | 'sx'> & Record<`data-${string}`, string>;
 }
 
 const POSITION = { position: 'fixed', bottom: 24, right: 24, zIndex: 'drawer' } as const;
@@ -36,7 +38,14 @@ const POSITION = { position: 'fixed', bottom: 24, right: 24, zIndex: 'drawer' } 
  * @example
  * <ActionFab onClick={openCreate} />
  */
-export const ActionFab = ({ onClick, actions, label, icon, hideBelow = 'md' }: ActionFabProps) => {
+export const ActionFab = ({
+  onClick,
+  actions,
+  label,
+  icon,
+  hideBelow = 'md',
+  buttonProps,
+}: ActionFabProps) => {
   const theme = useTheme();
   const labels = useLabels();
   const isHidden = useMediaQuery(theme.breakpoints.down(hideBelow));
@@ -74,6 +83,7 @@ export const ActionFab = ({ onClick, actions, label, icon, hideBelow = 'md' }: A
 
   return (
     <Fab
+      {...buttonProps}
       color="primary"
       aria-label={label ?? actions?.[0]?.label ?? labels.create}
       onClick={onClick ?? actions?.[0]?.onClick}

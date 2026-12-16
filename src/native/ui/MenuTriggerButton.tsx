@@ -28,6 +28,8 @@ export const MenuTriggerButton = forwardRef<ComponentRef<typeof View>, MenuTrigg
         ref={ref}
         icon={icon}
         label={label ?? labels.more}
+        // Presses land on a 40 point target without the button taking that room in a dense card.
+        hitSlop={(theme.sizes.touchTarget - theme.sizes.menuTrigger) / 2}
         {...props}
         onPress={event => {
           // On React Native Web the press would otherwise reach a clickable parent.
@@ -36,6 +38,8 @@ export const MenuTriggerButton = forwardRef<ComponentRef<typeof View>, MenuTrigg
         }}
         style={[
           {
+            width: theme.sizes.menuTrigger,
+            height: theme.sizes.menuTrigger,
             flexShrink: 0,
             borderWidth: 2,
             borderColor: theme.colors.divider,

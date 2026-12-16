@@ -69,7 +69,7 @@ export const UndoSnackbar = ({
           alignItems="center"
           justifyContent="space-between"
           spacing={2}
-          sx={{ px: 2, py: 1 }}
+          sx={{ px: 2, py: 1.5 }}
         >
           <Typography variant="body2" color="text.primary" sx={{ minWidth: 0 }}>
             {message}

@@ -14,6 +14,8 @@ export interface EmptyStateAction {
   /** Defaults to `contained`. Use `outlined` to go back from a filtered view. */
   variant?: ButtonProps['variant'];
   icon?: IconSource;
+  /** Extra props of the button, e.g. a `testID` for a guided tour. */
+  buttonProps?: Omit<ButtonProps, 'onPress' | 'variant' | 'icon' | 'label'>;
 }
 
 export interface EmptyStateProps extends Omit<ViewProps, 'children'> {
@@ -72,6 +74,7 @@ export const EmptyState = ({
       )}
       {action && (
         <Button
+          {...action.buttonProps}
           variant={action.variant ?? 'contained'}
           icon={action.icon}
           label={action.label}
@@ -95,7 +98,11 @@ export const EmptyState = ({
       {...props}
       style={[
         styles.page,
-        { paddingVertical: theme.spacing(5), paddingHorizontal: theme.spacing(3) },
+        {
+          borderRadius: theme.radius.control,
+          paddingVertical: theme.spacing(5),
+          paddingHorizontal: theme.spacing(3),
+        },
         style,
       ]}
     >

@@ -311,6 +311,22 @@ describe('cards, menus and rows', () => {
     renderUI(<ActionFab onClick={onClick} />);
     expect(screen.queryByRole('button')).not.toBeInTheDocument();
   });
+
+  it('ActionFab and the EmptyState action pass buttonProps to their buttons', () => {
+    renderUI(
+      <>
+        <ActionFab onClick={vi.fn()} buttonProps={{ 'data-tour': 'fab' }} />
+        <EmptyState
+          icon={PetsIcon}
+          title="No pets"
+          action={{ label: 'Add pet', onClick: vi.fn(), buttonProps: { 'data-tour': 'add' } }}
+        />
+      </>
+    );
+
+    expect(screen.getByRole('button', { name: 'Create' })).toHaveAttribute('data-tour', 'fab');
+    expect(screen.getByRole('button', { name: 'Add pet' })).toHaveAttribute('data-tour', 'add');
+  });
 });
 
 describe('people and files', () => {

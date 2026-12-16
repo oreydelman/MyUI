@@ -31,9 +31,17 @@ export const MenuTriggerButton = forwardRef<HTMLButtonElement, MenuTriggerButton
         }}
         sx={mergeSx(
           {
-            width: sizes.touchTarget,
-            height: sizes.touchTarget,
+            width: sizes.menuTrigger,
+            height: sizes.menuTrigger,
+            minWidth: 0,
+            minHeight: 0,
             flexShrink: 0,
+            // Presses land on a 40px target without the button taking that room in a dense card.
+            '&::after': {
+              content: '""',
+              position: 'absolute',
+              inset: (sizes.menuTrigger - sizes.touchTarget) / 2,
+            },
             border: '2px solid',
             borderColor: 'divider',
             borderRadius: radius.row,

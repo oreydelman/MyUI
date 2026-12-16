@@ -1,6 +1,6 @@
 import { radiusValues } from '../../core/theme/tokens';
 
-export { duration, floatingBorderColor, sizes } from '../../core/theme/tokens';
+export { duration, floatingBorderColor, infoTooltipColors, sizes } from '../../core/theme/tokens';
 
 /** Corner radii as CSS values. Keep them as strings in `sx`: a bare number is multiplied by 4. */
 export const radius = Object.fromEntries(

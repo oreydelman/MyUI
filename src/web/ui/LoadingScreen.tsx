@@ -11,9 +11,11 @@ import { mergeSx } from '../utils/sx';
 import { PulseIcon } from './PulseIcon';
 import { getGridBackdropStyle, getScreenStyle } from './screenStyles';
 
+const CAPTION_OPACITY = 0.65;
+
 const fadeUp = keyframes`
   from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: translateY(0); }
+  to { opacity: ${CAPTION_OPACITY}; transform: translateY(0); }
 `;
 
 export type LoadingScreenProps = Omit<BoxProps, 'children'> & {
@@ -41,7 +43,8 @@ export const LoadingScreen = ({ icon, caption, sx, ...props }: LoadingScreenProp
           variant="body2"
           sx={{
             mt: 5,
-            color: 'text.secondary',
+            color: 'primary.light',
+            opacity: CAPTION_OPACITY,
             animation: `${fadeUp} 0.5s ease-out 0.55s backwards`,
             [media.reducedMotion]: { animation: 'none' },
           }}

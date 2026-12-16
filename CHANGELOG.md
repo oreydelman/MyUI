@@ -6,6 +6,27 @@ history; where no reason was recorded, none is given.
 
 ## Unreleased
 
+## 0.10.0 (2026-12-17)
+
+Lyra is moving its own copies of these components to MyUI. Where MyUI had drifted from Lyra's look,
+it now matches Lyra again. Why: Lyra is the design baseline.
+
+- Changed: `ErrorFallback` (web and native) uses Lyra's crash page styling: a larger title with a
+  soft glow in the brand color, a larger description, and a reload button of normal height with a
+  glow shadow. On web the button is a gradient from `primary.dark` to `primary.main` and lifts on
+  hover; native uses `primary.dark`, because React Native has no gradient without an extra package.
+- Changed: `LoadingScreen` (web and native) shows its caption in `primary.light` at 65%, as Lyra
+  does, instead of `text.secondary`.
+- Changed: web `InfoTooltip` opens a slate bubble (12 corners, faint border) instead of the regular
+  near-black tooltip, as Lyra does. Native still explains in a small dialog.
+- Changed: `MenuTriggerButton` (web and native) is 32 instead of 40, as in Lyra's cards, and still
+  reacts to presses across 40.
+- Changed: `UndoSnackbar` (web and native) has Lyra's 12 vertical padding instead of 8.
+- Changed: the `page` `EmptyState` (web and native) has 8 corners, as in Lyra, instead of the card's 16.
+- Added: `EmptyState`'s `action` and `ActionFab` (web and native) take `buttonProps`, extra props of
+  the button. Why: Lyra's guided tour finds those buttons by a `data-*` attribute.
+- Added: tokens `sizes.menuTrigger` (32) and `infoTooltipColors`.
+
 ## 0.9.0 (2026-12-17)
 
 - Added: `Skeleton` (web and native), one loading shape with `width`, `height` and `radius` (a

@@ -14,6 +14,12 @@ export const radiusValues = {
 /** The faint edge of menus and other floating surfaces, in both color modes. */
 export const floatingBorderColor = 'rgba(148, 163, 184, 0.08)';
 
+/** The help bubble of `InfoTooltip`: a slate card, lighter than the near-black regular tooltip. */
+export const infoTooltipColors = {
+  background: '#1e293b',
+  border: 'rgba(255, 255, 255, 0.08)',
+} as const;
+
 /** Motion durations in ms. */
 export const duration = { fast: 150, base: 200, slow: 300 } as const;
 
@@ -31,6 +37,7 @@ export const sizes = {
   sidebarHeaderHeight: 56,
   topBarControl: 36,
   compactControl: 30,
+  menuTrigger: 32,
   sidebarWidth: 255,
   sidebarCollapsedWidth: 64,
   bottomNavHeight: 60,

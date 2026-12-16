@@ -7,7 +7,7 @@ import { type ReactNode, useState } from 'react';
 
 import { useLabels } from '../../core/labels/MyUIProvider';
 import { useIsMobile } from '../hooks/breakpoints';
-import { duration, sizes } from '../theme/tokens';
+import { duration, infoTooltipColors, radius, sizes } from '../theme/tokens';
 
 const ICON_SIZES = { small: 20, medium: 24 } as const;
 
@@ -43,7 +43,19 @@ export const InfoTooltip = ({
       placement="top"
       arrow
       describeChild
-      slotProps={{ tooltip: { sx: { maxWidth } } }}
+      slotProps={{
+        tooltip: {
+          sx: {
+            maxWidth,
+            px: 1.5,
+            py: 1,
+            bgcolor: infoTooltipColors.background,
+            borderRadius: radius.row,
+            border: `1px solid ${infoTooltipColors.border}`,
+          },
+        },
+        arrow: { sx: { color: infoTooltipColors.background } },
+      }}
       {...(isMobile && {
         open: isOpen,
         disableFocusListener: true,
