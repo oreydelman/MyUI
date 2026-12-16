@@ -151,7 +151,7 @@ resolver, don't also pass `required` / `rules`.
 | `RHFSwitch`         | boolean setting in a form                  | `name`, `label`, `helper?`                                                                                           | immediate settings (`SettingsRow` + `Switch`) |
 | `RHFToggleGroup`    | 2–4 short options                          | `name`, `options: { value, label, icon?, color? }[]`                                                                 | view switching                                |
 | `RHFIconPicker`     | storing an icon name                       | `name`, `icons: Record<string, Icon>`                                                                                |                                               |
-| `SegmentedToggle`   | view options (not form data)               | `options`, `value`, `onChange`, `ariaLabel`                                                                          | form values, status filters                   |
+| `SegmentedToggle`   | view options (not form data)               | `options`, `value`, `onChange`, `ariaLabel`, `equalWidth`                                                            | form values, status filters                   |
 | `MultiSelectChip`   | filtering by several values                | `label`, `items`, `selectedIds`, `onChange`                                                                          | form fields                                   |
 | `buildGroupedItems` | headers and dividers for `MultiSelectChip` | `(groups)`                                                                                                           |                                               |
 

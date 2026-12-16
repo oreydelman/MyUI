@@ -25,6 +25,8 @@ export interface SegmentedToggleProps<TValue extends string> extends Omit<ViewPr
   value: TValue;
   onChange: (value: TValue) => void;
   ariaLabel?: string;
+  /** Give every option the width of the longest one. */
+  equalWidth?: boolean;
 }
 
 /**
@@ -39,6 +41,7 @@ export const SegmentedToggle = <TValue extends string>({
   value,
   onChange,
   ariaLabel,
+  equalWidth = false,
   style,
   ...props
 }: SegmentedToggleProps<TValue>) => {
@@ -87,7 +90,7 @@ export const SegmentedToggle = <TValue extends string>({
         {
           gap: theme.spacing(0.5),
           padding: theme.spacing(0.5),
-          borderRadius: theme.radius.row,
+          borderRadius: theme.radius.pill,
           backgroundColor: alpha(theme.colors.text.secondary, 0.08),
         },
         style,
@@ -103,7 +106,7 @@ export const SegmentedToggle = <TValue extends string>({
             width,
             top: target.y,
             height: target.height,
-            borderRadius: theme.radius.control,
+            borderRadius: theme.radius.pill,
             backgroundColor: highlight,
           }}
         />
@@ -127,12 +130,22 @@ export const SegmentedToggle = <TValue extends string>({
                 minHeight: theme.sizes.touchTarget,
                 minWidth: theme.sizes.touchTarget,
                 paddingHorizontal: theme.spacing(1.5),
-                borderRadius: theme.radius.control,
+                borderRadius: theme.radius.pill,
                 // Until the segments are measured, the selected one carries the highlight itself.
                 backgroundColor: isSelected && !target ? highlight : 'transparent',
               },
             ]}
           >
+            {/* Every label, with no height: each segment is then as wide as the longest. */}
+            {equalWidth ? (
+              <View aria-hidden style={styles.sizer}>
+                {options.map(other => (
+                  <AppText key={other.value} variant="body2" weight="semibold" numberOfLines={1}>
+                    {other.label}
+                  </AppText>
+                ))}
+              </View>
+            ) : null}
             <AppText
               variant="body2"
               weight="semibold"
@@ -151,4 +164,5 @@ export const SegmentedToggle = <TValue extends string>({
 const styles = StyleSheet.create({
   track: { flexDirection: 'row', alignSelf: 'flex-start' },
   segment: { alignItems: 'center', justifyContent: 'center' },
+  sizer: { height: 0, overflow: 'hidden', opacity: 0, alignItems: 'center' },
 });

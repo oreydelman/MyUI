@@ -135,7 +135,7 @@ Fields take `label`, `error`, `helperText`, `containerStyle`.
 | `SelectInput`                          | one of a list             | `value`, `onChange`, `options` or `groups`, `presentation` (`sheet` / `dropdown`) |
 | `SwitchInput`                          | on/off                    | `label`, `helper`, `value`, `onChange`                                            |
 | `ToggleGroup`                          | 2–4 form choices          | `options`, `value`, `onChange`                                                    |
-| `SegmentedToggle`                      | view switch               | `options`, `value`, `onChange`                                                    |
+| `SegmentedToggle`                      | view switch               | `options`, `value`, `onChange`, `equalWidth`                                      |
 | `MultiSelectChip`, `buildGroupedItems` | multi-value filter        | `items`, `selectedIds`, `onChange`                                                |
 | `IconPickerInput`                      | storing an icon name      | `icons`, `value`, `onChange`                                                      |
 | `DateInput`                            | date or month             | `value` (`YYYY-MM-DD`), `monthYearOnly`, `minDate`, `maxDate`, `formatValue`      |

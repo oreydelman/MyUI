@@ -20,6 +20,8 @@ export interface SegmentedToggleProps<TValue extends string> extends Omit<
   value: TValue;
   onChange: (value: TValue) => void;
   ariaLabel?: string;
+  /** Give every option the width of the longest one. */
+  equalWidth?: boolean;
 }
 
 const transition = `color ${duration.fast}ms ${easing.standard}`;
@@ -40,6 +42,7 @@ export const SegmentedToggle = <TValue extends string>({
   value,
   onChange,
   ariaLabel,
+  equalWidth = false,
   sx,
   ...props
 }: SegmentedToggleProps<TValue>) => {
@@ -92,8 +95,14 @@ export const SegmentedToggle = <TValue extends string>({
           p: '4px',
           width: 'fit-content',
           position: 'relative',
-          borderRadius: radius.row,
+          borderRadius: radius.pill,
           bgcolor: theme => alpha(theme.palette.text.secondary, 0.08),
+          // Equal columns in a box that fits its content are all as wide as the widest one.
+          ...(equalWidth && {
+            display: 'grid',
+            gridAutoFlow: 'column',
+            gridAutoColumns: '1fr',
+          }),
         },
         sx
       )}
@@ -105,7 +114,7 @@ export const SegmentedToggle = <TValue extends string>({
           style={box}
           sx={{
             position: 'absolute',
-            borderRadius: radius.control,
+            borderRadius: radius.pill,
             bgcolor: theme => alpha(theme.palette.primary.main, 0.16),
             transition: slide,
             [media.reducedMotion]: { transition: 'none' },
@@ -130,7 +139,7 @@ export const SegmentedToggle = <TValue extends string>({
             sx={{
               px: 1.5,
               py: 0.5,
-              borderRadius: radius.control,
+              borderRadius: radius.pill,
               typography: 'body2',
               fontSize: '0.8125rem',
               fontWeight: 600,

@@ -150,6 +150,22 @@ const Segmented = () => {
   );
 };
 
+export const SegmentedToggleEqualWidthStory: StoryObj = {
+  name: 'SegmentedToggle equal width',
+  render: () => (
+    <SegmentedToggle
+      equalWidth
+      ariaLabel="Person"
+      value="short"
+      onChange={() => undefined}
+      options={[
+        { value: 'long', label: 'Elisabeth' },
+        { value: 'short', label: 'Or' },
+      ]}
+    />
+  ),
+};
+
 export const SegmentedToggleStory: StoryObj = {
   name: 'SegmentedToggle',
   render: () => <Segmented />,
