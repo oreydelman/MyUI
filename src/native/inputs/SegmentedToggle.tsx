@@ -15,6 +15,8 @@ import { AppText } from '../primitives/AppText';
 import { useTheme } from '../theme/AppThemeProvider';
 import { alpha } from '../theme/color';
 
+const MIN_OPTION_WIDTH = 72;
+
 export interface SegmentedOption<TValue extends string> {
   value: TValue;
   label: string;
@@ -128,7 +130,8 @@ export const SegmentedToggle = <TValue extends string>({
               styles.segment,
               {
                 minHeight: theme.sizes.touchTarget,
-                minWidth: theme.sizes.touchTarget,
+                // A very short label ("Or") still gets an option that looks like the others.
+                minWidth: MIN_OPTION_WIDTH,
                 paddingHorizontal: theme.spacing(1.5),
                 borderRadius: theme.radius.pill,
                 // Until the segments are measured, the selected one carries the highlight itself.

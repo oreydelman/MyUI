@@ -138,6 +138,8 @@ export const SegmentedToggle = <TValue extends string>({
             onClick={() => onChange(option.value)}
             sx={{
               px: 1.5,
+              // A very short label ("Or") still gets an option that looks like the others.
+              minWidth: 72,
               py: 0.5,
               borderRadius: radius.pill,
               typography: 'body2',
