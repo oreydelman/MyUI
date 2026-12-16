@@ -6,6 +6,25 @@ history; where no reason was recorded, none is given.
 
 ## Unreleased
 
+## 0.8.2 (2026-12-17)
+
+- Changed: `SegmentedToggle` options (web and native) are at least 72 wide. Why: a two-letter label
+  made a small round option beside long ones.
+- Added: native `DateInput` takes `presentation="dropdown"`: the calendar opens as a menu under the
+  field, like the web date picker. The default stays a dialog. Why: apps want one look on the web.
+- Added: `EditableText` (web and native) takes `showPencil`; `false` leaves no gap for the pencil and
+  underlines on hover. Why: in dense tables the reserved space looked like a hole.
+- Added: native `SelectInput` takes `variant="text"`, showing the value as plain text until pressed.
+  Why: editing in place without boxes. Web selects have MUI's own variants and are unchanged.
+- Added: native fields (`Input`, `SelectInput`, `DateInput` and what builds on them) take
+  `size="small"`: a 38 point box, smaller text and the label above. Why: web fields already had it,
+  and dense forms need it. Web is unchanged.
+- Added: `usePageHeader` (web and native) takes `breadcrumbs`, shown in the top bar as quiet links
+  before the bold title. Why: add and upload screens need a way back to their section.
+- Added: `SegmentedToggle` (web and native) takes `equalWidth`, making every option as wide as the
+  longest. Why: a two-name switch looked lopsided.
+- Changed: `SegmentedToggle` (web and native) is pill-shaped. Why: the corners looked too square.
+
 ## 0.8.1 (2026-12-17)
 
 - Changed: the native app frame's own controls (menu, close, back, collapse, section arrows, theme,
