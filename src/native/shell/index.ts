@@ -1,4 +1,4 @@
-export type { PageHeaderState } from '../../core/pageHeader/PageHeaderContext';
+export type { Breadcrumb, PageHeaderState } from '../../core/pageHeader/PageHeaderContext';
 export {
   PageHeaderProvider,
   useNavBarActions,

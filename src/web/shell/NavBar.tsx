@@ -13,6 +13,7 @@ import { useIsSmallScreen } from '../hooks/breakpoints';
 import { Row, type RowProps } from '../layout/Row';
 import { sizes } from '../theme/tokens';
 import { mergeSx } from '../utils/sx';
+import { BreadcrumbTitle } from './BreadcrumbTitle';
 import { ThemeToggleButton } from './ThemeToggleButton';
 import { getCompactButtonStyle, getTopBarStyle } from './topBarStyle';
 
@@ -43,7 +44,7 @@ export const NavBar = ({
   const theme = useTheme();
   const labels = useLabels();
   const isSmallScreen = useIsSmallScreen();
-  const { title, navBarActions, navBarCenter } = usePageHeaderState();
+  const { title, breadcrumbs, navBarActions, navBarCenter } = usePageHeaderState();
 
   // The chevrons point toward the reading start when they collapse the sidebar.
   const pointsLeft = sidebarExpanded !== (theme.direction === 'rtl');
@@ -82,7 +83,10 @@ export const NavBar = ({
       >
         <SidebarToggleIcon fontSize="small" />
       </IconButton>
-      {title && (
+      {title && breadcrumbs.length > 0 && (
+        <BreadcrumbTitle title={title} breadcrumbs={breadcrumbs} />
+      )}
+      {title && breadcrumbs.length === 0 && (
         <Typography
           variant="h6"
           component="h1"

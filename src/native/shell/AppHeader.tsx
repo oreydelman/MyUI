@@ -11,6 +11,7 @@ import { IconButton } from '../primitives/IconButton';
 import { useTheme } from '../theme/AppThemeProvider';
 import { alpha } from '../theme/color';
 import { useCurrentBackAction } from './BackAction';
+import { BreadcrumbTitle } from './BreadcrumbTitle';
 import { getCompactControlProps } from './compactControl';
 import { BackIcon, CollapseSidebarIcon, ExpandSidebarIcon, MenuIcon } from './shellIcons';
 import { ThemeToggleButton } from './ThemeToggleButton';
@@ -61,7 +62,7 @@ export const AppHeader = forwardRef<ComponentRef<typeof View>, AppHeaderProps>(
     const insets = useInsets();
     const sideInsets = useSideInsets();
     const isSmallScreen = useIsSmallScreen();
-    const { title, navBarActions, navBarCenter } = usePageHeaderState();
+    const { title, breadcrumbs, navBarActions, navBarCenter } = usePageHeaderState();
     const registeredBack = useCurrentBackAction();
     const back = onBack ?? registeredBack;
     const compact = getCompactControlProps(theme, theme.sizes.compactControl);
@@ -121,7 +122,10 @@ export const AppHeader = forwardRef<ComponentRef<typeof View>, AppHeaderProps>(
             style={styles.control}
           />
         )}
-        {showTitle && (
+        {showTitle && breadcrumbs.length > 0 && (
+          <BreadcrumbTitle title={title} breadcrumbs={breadcrumbs} />
+        )}
+        {showTitle && breadcrumbs.length === 0 && (
           <AppText
             variant="h6"
             weight="bold"

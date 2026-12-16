@@ -13,7 +13,7 @@ export { useUndoableAction } from './hooks/useUndoableAction';
 export * from './labels';
 export type { NavItemBase } from './navigation';
 export { findActiveItem, isNavItemActive } from './navigation';
-export type { PageHeaderState } from './pageHeader/PageHeaderContext';
+export type { Breadcrumb, PageHeaderState } from './pageHeader/PageHeaderContext';
 export {
   PageHeaderProvider,
   useNavBarActions,

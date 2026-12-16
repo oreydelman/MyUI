@@ -10,8 +10,17 @@ import {
 
 import { type SlotWriter, useSlotStack, useSlotValue } from './useSlotStack';
 
+/** A page above the current one, shown before its title. */
+export interface Breadcrumb {
+  label: string;
+  onPress: () => void;
+}
+
+const noBreadcrumbs: readonly Breadcrumb[] = [];
+
 export interface PageHeaderState {
   title: string;
+  breadcrumbs: readonly Breadcrumb[];
   navBarActions: ReactNode;
   navBarCenter: ReactNode;
   primaryAction: (() => void) | null;
@@ -19,6 +28,7 @@ export interface PageHeaderState {
 
 interface PageHeaderSlots {
   title: SlotWriter<string>;
+  breadcrumbs: SlotWriter<readonly Breadcrumb[]>;
   navBarActions: SlotWriter<ReactNode>;
   navBarCenter: SlotWriter<ReactNode>;
   primaryAction: SlotWriter<(() => void) | null>;
@@ -30,6 +40,7 @@ const noopWriter = { set: () => {}, remove: () => {} };
 // page that filled it. That is what makes inline values safe here.
 const StateContext = createContext<PageHeaderState>({
   title: '',
+  breadcrumbs: noBreadcrumbs,
   navBarActions: null,
   navBarCenter: null,
   primaryAction: null,
@@ -37,6 +48,7 @@ const StateContext = createContext<PageHeaderState>({
 
 const SlotsContext = createContext<PageHeaderSlots>({
   title: noopWriter,
+  breadcrumbs: noopWriter,
   navBarActions: noopWriter,
   navBarCenter: noopWriter,
   primaryAction: noopWriter,
@@ -50,6 +62,7 @@ const SlotsContext = createContext<PageHeaderSlots>({
  */
 export const PageHeaderProvider = ({ children }: { children: ReactNode }) => {
   const [title, titleSlot] = useSlotStack('');
+  const [breadcrumbs, breadcrumbsSlot] = useSlotStack(noBreadcrumbs);
   const [navBarActions, actionsSlot] = useSlotStack<ReactNode>(null);
   const [navBarCenter, centerSlot] = useSlotStack<ReactNode>(null);
   const [primaryAction, primarySlot] = useSlotStack<(() => void) | null>(null);
@@ -57,15 +70,16 @@ export const PageHeaderProvider = ({ children }: { children: ReactNode }) => {
   const slots = useMemo(
     () => ({
       title: titleSlot,
+      breadcrumbs: breadcrumbsSlot,
       navBarActions: actionsSlot,
       navBarCenter: centerSlot,
       primaryAction: primarySlot,
     }),
-    [titleSlot, actionsSlot, centerSlot, primarySlot]
+    [titleSlot, breadcrumbsSlot, actionsSlot, centerSlot, primarySlot]
   );
   const state = useMemo(
-    () => ({ title, navBarActions, navBarCenter, primaryAction }),
-    [title, navBarActions, navBarCenter, primaryAction]
+    () => ({ title, breadcrumbs, navBarActions, navBarCenter, primaryAction }),
+    [title, breadcrumbs, navBarActions, navBarCenter, primaryAction]
   );
 
   return (
@@ -84,13 +98,15 @@ export const PageHeaderProvider = ({ children }: { children: ReactNode }) => {
 export const usePageHeaderState = () => useContext(StateContext);
 
 /**
- * Sets the page title shown in the top bar.
+ * Sets the page title shown in the top bar, optionally after the pages above it.
  *
  * @example
- * usePageHeader(t('tasks.title'));
+ * usePageHeader(t('tasks.new'), [{ label: t('tasks.title'), onPress: openTasks }]);
  */
-export const usePageHeader = (title: string) => {
-  useSlotValue(useContext(SlotsContext).title, title);
+export const usePageHeader = (title: string, breadcrumbs = noBreadcrumbs) => {
+  const slots = useContext(SlotsContext);
+  useSlotValue(slots.title, title);
+  useSlotValue(slots.breadcrumbs, breadcrumbs);
 };
 
 /**
