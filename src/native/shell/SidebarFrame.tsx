@@ -2,15 +2,18 @@ import type { ReactNode } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { useLabels } from '../../core/labels/MyUIProvider';
+import { useIsMobile } from '../hooks/breakpoints';
 import { useInsets } from '../hooks/useInsets';
 import { IconButton } from '../primitives/IconButton';
 import { useTheme } from '../theme/AppThemeProvider';
+import { getCompactControlProps } from './compactControl';
 import { useSidebar } from './SidebarContext';
+import { RevealBottomContext, useRevealOnScroll } from './useRevealOnScroll';
 
 export interface SidebarBrand {
   /** Shown in the expanded panel and the drawer, usually a `BrandLogo`. */
   logo: ReactNode;
-  /** Shown in the collapsed panel, usually the icon alone. */
+  /** Shown in the collapsed panel, usually the icon alone at 40 points. */
   collapsedLogo?: ReactNode;
   /** Makes the logo navigate there. */
   homeRoute?: string;
@@ -44,6 +47,9 @@ export const SidebarFrame = ({
   const { expanded, isDrawer, closeDrawer } = useSidebar();
   const logo = expanded ? brand?.logo : brand?.collapsedLogo;
   const homeRoute = brand?.homeRoute;
+  const isMobile = useIsMobile();
+  const { revealBottom, scrollProps } = useRevealOnScroll();
+  const compact = getCompactControlProps(theme, theme.sizes.compactControl);
 
   return (
     <View style={[styles.fill, { paddingBottom: insets.bottom }]}>
@@ -51,14 +57,21 @@ export const SidebarFrame = ({
         <View
           style={[
             styles.header,
-            {
-              height: theme.sizes.headerHeight + insets.top,
-              paddingTop: insets.top,
-              paddingHorizontal: expanded ? theme.spacing(2) : 0,
-              gap: theme.spacing(1),
-              borderBottomColor: theme.colors.divider,
-              justifyContent: expanded ? 'space-between' : 'center',
-            },
+            expanded
+              ? {
+                  height: theme.sizes.sidebarHeaderHeight + insets.top,
+                  paddingTop: insets.top,
+                  paddingHorizontal: theme.spacing(2),
+                  gap: theme.spacing(1),
+                  borderBottomWidth: 1,
+                  borderBottomColor: theme.colors.divider,
+                  justifyContent: 'space-between',
+                }
+              : {
+                  paddingTop: insets.top + theme.spacing(2),
+                  paddingBottom: theme.spacing(2),
+                  justifyContent: 'center',
+                },
           ]}
         >
           {homeRoute ? (
@@ -72,14 +85,29 @@ export const SidebarFrame = ({
           ) : (
             <View style={styles.logo}>{logo}</View>
           )}
-          {isDrawer && <IconButton icon="close" label={labels.closeMenu} onPress={closeDrawer} />}
+          {isDrawer && isMobile && (
+            <IconButton
+              icon="close"
+              iconSize={20}
+              color="action.active"
+              label={labels.closeMenu}
+              onPress={closeDrawer}
+              hitSlop={compact.hitSlop}
+              style={compact.style}
+            />
+          )}
         </View>
       ) : (
         <View style={{ height: insets.top }} />
       )}
       {headerContent}
-      <ScrollView style={styles.fill} contentContainerStyle={styles.content}>
-        {children}
+      <ScrollView
+        testID="sidebar-scroll"
+        {...scrollProps}
+        style={styles.fill}
+        contentContainerStyle={styles.content}
+      >
+        <RevealBottomContext.Provider value={revealBottom}>{children}</RevealBottomContext.Provider>
       </ScrollView>
       {footer}
     </View>
@@ -88,7 +116,7 @@ export const SidebarFrame = ({
 
 const styles = StyleSheet.create({
   fill: { flex: 1 },
-  header: { flexDirection: 'row', alignItems: 'center', borderBottomWidth: 1 },
+  header: { flexDirection: 'row', alignItems: 'center' },
   logo: { flexDirection: 'row', flexShrink: 1, alignItems: 'center', justifyContent: 'center' },
   content: { flexGrow: 1 },
 });

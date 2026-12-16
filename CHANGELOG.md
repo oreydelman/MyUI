@@ -6,6 +6,22 @@ history; where no reason was recorded, none is given.
 
 ## Unreleased
 
+## 0.8.0 (2026-12-16)
+
+- Changed: the app frame (`AppLayout` on web, `AppShell` on native) matches Lyra's current design.
+  The top bar is 54px, the theme button 36px, the collapsed sidebar shows a 40px logo without a line
+  under it, the drawer's close button appears on phones only, and native menu rows use Lyra's icon
+  and text sizes. Why: Lyra is the design baseline, and Lyra itself now uses this frame.
+- Changed: the bottom bar's "+" grows in and out, and its slot closes when the page has nothing to
+  create. Why: Lyra's bar never shows an empty gap.
+- Changed: a sidebar group that is already open on the first paint is scrolled into view, and native
+  scrolls opened groups into view too. Why: on a short window the active item was hidden.
+- Added: `createButtonProps` (web and native), and `createLabel` / `createIcon` on web `AppLayout`.
+  Why: Lyra's guided tour has to find the "+" button.
+- Added: native `SidebarFooterButton`. Why: it existed on web only.
+- **Breaking:** the token `sizes.headerHeight` is now `topBarHeight` (54) and `sidebarHeaderHeight`
+  (56). Why: the two bars have different heights.
+
 ## 0.7.2 (2026-12-16)
 
 - Changed: the native `AccountMenu` opens a small menu above itself, like the web one, instead of a

@@ -8,6 +8,7 @@ import ListItemButton from '@mui/material/ListItemButton';
 import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemText from '@mui/material/ListItemText';
 import Typography from '@mui/material/Typography';
+import { useReducedMotion } from 'framer-motion';
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 
@@ -35,23 +36,25 @@ const CollapsibleGroup = ({
 }: CollapsibleGroupProps) => {
   const { expanded } = useSidebar();
   const lastItemRef = useRef<HTMLDivElement>(null);
-  const hasMounted = useRef(false);
+  const shouldReduceMotion = useReducedMotion();
   const Icon = section.icon!;
 
   useEffect(() => {
-    // Only follow groups the user opens, not the one already open on first paint.
-    if (!hasMounted.current || !isOpen) {
-      hasMounted.current = true;
-
+    if (!isOpen) {
       return;
     }
 
+    // Also on first paint: the active item can be below the fold of a short window.
+
     const timer = window.setTimeout(() => {
-      lastItemRef.current?.scrollIntoView?.({ behavior: 'smooth', block: 'nearest' });
+      lastItemRef.current?.scrollIntoView?.({
+        behavior: shouldReduceMotion ? 'auto' : 'smooth',
+        block: 'nearest',
+      });
     }, duration.slow + 20);
 
     return () => window.clearTimeout(timer);
-  }, [isOpen]);
+  }, [isOpen, shouldReduceMotion]);
 
   return (
     <li>

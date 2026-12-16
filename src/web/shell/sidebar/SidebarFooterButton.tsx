@@ -37,7 +37,7 @@ export const SidebarFooterButton = ({
         sx={mergeSx(
           {
             flexGrow: 0,
-            mx: 1,
+            mx: expanded ? 2 : 1,
             minHeight: sizes.touchTarget,
             borderRadius: radius.row,
             color: 'text.secondary',

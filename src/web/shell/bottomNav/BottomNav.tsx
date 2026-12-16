@@ -1,7 +1,7 @@
 import AddIcon from '@mui/icons-material/Add';
-import Fab from '@mui/material/Fab';
+import Fab, { type FabProps } from '@mui/material/Fab';
 import { alpha, useTheme } from '@mui/material/styles';
-import { motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 
@@ -14,8 +14,8 @@ import { radius, sizes } from '../../theme/tokens';
 import { findActiveItem, type NavItem } from '../navigation';
 import { BottomNavItem } from './BottomNavItem';
 import {
+  centerSlotStyle,
   getBarStyle,
-  getCenterSlotStyle,
   getContainerStyle,
   getCreateButtonStyle,
   INDICATOR_INSET_BLOCK,
@@ -23,6 +23,7 @@ import {
 } from './styles';
 
 const INDICATOR_SPRING = { type: 'spring', stiffness: 460, damping: 34, mass: 0.9 } as const;
+const CENTER_SLOT_SPRING = { type: 'spring', stiffness: 420, damping: 36 } as const;
 
 export interface BottomNavProps {
   /** Up to four destinations; the create button sits in the middle of them. */
@@ -30,6 +31,9 @@ export interface BottomNavProps {
   /** Accessible name of the create button. Defaults to the `create` label. */
   createLabel?: string;
   createIcon?: ReactNode;
+  /** Extra attributes of the create button, e.g. a `data-*` hook for a guided tour. */
+  createButtonProps?: Omit<FabProps, 'onClick' | 'children' | 'sx'> &
+    Record<`data-${string}`, string>;
 }
 
 /**
@@ -39,7 +43,12 @@ export interface BottomNavProps {
  * @example
  * <BottomNav items={bottomItems} />
  */
-export const BottomNav = ({ items, createLabel, createIcon = <AddIcon /> }: BottomNavProps) => {
+export const BottomNav = ({
+  items,
+  createLabel,
+  createIcon = <AddIcon />,
+  createButtonProps,
+}: BottomNavProps) => {
   const isSmallScreen = useIsSmallScreen();
   const { pathname } = useLocation();
   const theme = useTheme();
@@ -79,8 +88,14 @@ export const BottomNav = ({ items, createLabel, createIcon = <AddIcon /> }: Bott
 
     measure();
     window.addEventListener('resize', measure);
+    // The items resize while the center slot opens or closes, so the indicator follows them.
+    const observer = new ResizeObserver(measure);
+    itemRefs.current.forEach(element => element && observer.observe(element));
 
-    return () => window.removeEventListener('resize', measure);
+    return () => {
+      window.removeEventListener('resize', measure);
+      observer.disconnect();
+    };
   }, [activeIndex, isSmallScreen, theme.direction, titles]);
 
   // The first position is applied without animation so the pill doesn't fly in on load.
@@ -92,6 +107,7 @@ export const BottomNav = ({ items, createLabel, createIcon = <AddIcon /> }: Bott
     return null;
   }
 
+  const slotTransition = shouldReduceMotion ? { duration: 0 } : CENTER_SLOT_SPRING;
   const half = Math.ceil(items.length / 2);
   const renderItem = (item: NavItem, index: number) => (
     <BottomNavItem
@@ -124,19 +140,34 @@ export const BottomNav = ({ items, createLabel, createIcon = <AddIcon /> }: Bott
           }}
         />
         {items.slice(0, half).map(renderItem)}
-        {/* The slot keeps its width when a page has no create action. */}
-        <Row sx={getCenterSlotStyle()}>
-          {primaryAction && (
-            <Fab
-              color="primary"
-              aria-label={createLabel ?? labels.create}
-              onClick={primaryAction}
-              sx={getCreateButtonStyle()}
-            >
-              {createIcon}
-            </Fab>
-          )}
-        </Row>
+        <motion.div
+          initial={false}
+          animate={{ flexGrow: primaryAction ? 1 : 0 }}
+          transition={slotTransition}
+          style={centerSlotStyle}
+        >
+          <AnimatePresence>
+            {primaryAction && (
+              <motion.div
+                key="create"
+                initial={{ scale: 0, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                exit={{ scale: 0, opacity: 0 }}
+                transition={slotTransition}
+              >
+                <Fab
+                  color="primary"
+                  aria-label={createLabel ?? labels.create}
+                  {...createButtonProps}
+                  onClick={primaryAction}
+                  sx={getCreateButtonStyle()}
+                >
+                  {createIcon}
+                </Fab>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </motion.div>
         {items.slice(half).map((item, index) => renderItem(item, index + half))}
       </Row>
     </Column>

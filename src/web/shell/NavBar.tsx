@@ -11,9 +11,10 @@ import { useLabels } from '../../core/labels/MyUIProvider';
 import { usePageHeaderState } from '../../core/pageHeader/PageHeaderContext';
 import { useIsSmallScreen } from '../hooks/breakpoints';
 import { Row, type RowProps } from '../layout/Row';
+import { sizes } from '../theme/tokens';
 import { mergeSx } from '../utils/sx';
 import { ThemeToggleButton } from './ThemeToggleButton';
-import { getTopBarButtonStyle, getTopBarStyle } from './topBarStyle';
+import { getCompactButtonStyle, getTopBarStyle } from './topBarStyle';
 
 export interface NavBarProps extends Omit<RowProps, 'children'> {
   onMobileOpen: () => void;
@@ -25,7 +26,7 @@ export interface NavBarProps extends Omit<RowProps, 'children'> {
 }
 
 /**
- * The 56px top bar. Title, actions and center content come from the page header hooks.
+ * The 54px top bar. Title, actions and center content come from the page header hooks.
  *
  * @example
  * <NavBar onMobileOpen={open} sidebarExpanded={expanded} onToggleSidebar={toggle} />
@@ -48,28 +49,40 @@ export const NavBar = ({
   const pointsLeft = sidebarExpanded !== (theme.direction === 'rtl');
   const SidebarToggleIcon = pointsLeft ? KeyboardDoubleArrowLeftIcon : KeyboardDoubleArrowRightIcon;
 
+  if (isSmallScreen) {
+    return (
+      <Row component="header" {...props} sx={mergeSx(getTopBarStyle, sx)}>
+        <Row spacing={1} alignItems="center" sx={{ position: 'relative', zIndex: 1 }}>
+          <IconButton onClick={onMobileOpen} aria-label={labels.openMenu}>
+            <MenuIcon />
+          </IconButton>
+          {navBarActions}
+        </Row>
+        {navBarCenter && (
+          <Box sx={{ position: 'absolute', left: '50%', transform: 'translateX(-50%)' }}>
+            {navBarCenter}
+          </Box>
+        )}
+        <Row spacing={1} alignItems="center" sx={{ marginInlineStart: 'auto' }}>
+          {end}
+          {showThemeToggle && <ThemeToggleButton />}
+        </Row>
+      </Row>
+    );
+  }
+
   return (
     <Row component="header" {...props} sx={mergeSx(getTopBarStyle, sx)}>
-      {isSmallScreen ? (
-        <IconButton
-          onClick={onMobileOpen}
-          aria-label={labels.openMenu}
-          sx={mergeSx(getTopBarButtonStyle, { position: 'relative', zIndex: 1 })}
-        >
-          <MenuIcon />
-        </IconButton>
-      ) : (
-        <IconButton
-          onClick={onToggleSidebar}
-          size="small"
-          aria-label={sidebarExpanded ? labels.collapseSidebar : labels.expandSidebar}
-          aria-expanded={sidebarExpanded}
-          sx={getTopBarButtonStyle}
-        >
-          <SidebarToggleIcon fontSize="small" />
-        </IconButton>
-      )}
-      {!isSmallScreen && title && (
+      <IconButton
+        onClick={onToggleSidebar}
+        size="small"
+        aria-label={sidebarExpanded ? labels.collapseSidebar : labels.expandSidebar}
+        aria-expanded={sidebarExpanded}
+        sx={getCompactButtonStyle(sizes.compactControl)}
+      >
+        <SidebarToggleIcon fontSize="small" />
+      </IconButton>
+      {title && (
         <Typography
           variant="h6"
           component="h1"
@@ -80,15 +93,12 @@ export const NavBar = ({
         </Typography>
       )}
       {navBarActions}
-      {isSmallScreen && navBarCenter && (
-        <Box sx={{ position: 'absolute', left: '50%', transform: 'translateX(-50%)' }}>
-          {navBarCenter}
-        </Box>
-      )}
-      <Row spacing={1} alignItems="center" sx={{ marginInlineStart: 'auto' }}>
-        {!isSmallScreen && navBarCenter}
-        {end}
-        {showThemeToggle && <ThemeToggleButton />}
+      <Row spacing={2} alignItems="center" sx={{ marginInlineStart: 'auto' }}>
+        {navBarCenter}
+        <Row spacing={1} alignItems="center">
+          {end}
+          {showThemeToggle && <ThemeToggleButton />}
+        </Row>
       </Row>
     </Row>
   );

@@ -6,7 +6,7 @@ import { useContext } from 'react';
 import { useLabels } from '../../core/labels/MyUIProvider';
 import { ColorModeContext } from '../theme/colorModeContext';
 import { mergeSx } from '../utils/sx';
-import { getTopBarButtonStyle } from './topBarStyle';
+import { getThemeToggleStyle } from './topBarStyle';
 
 export type ThemeToggleButtonProps = Omit<IconButtonProps, 'onClick' | 'children'>;
 
@@ -30,7 +30,7 @@ export const ThemeToggleButton = ({ sx, ...props }: ThemeToggleButtonProps) => {
       aria-label={labels.toggleTheme}
       {...props}
       onClick={colorMode.toggleColorMode}
-      sx={mergeSx(getTopBarButtonStyle, sx)}
+      sx={mergeSx(getThemeToggleStyle, sx)}
     >
       {colorMode.mode === 'dark' ? (
         <LightModeIcon fontSize="small" />

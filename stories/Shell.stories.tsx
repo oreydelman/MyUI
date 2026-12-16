@@ -47,7 +47,12 @@ const navigation: AppNavigation = {
 const brand = {
   logo: <BrandLogo icon={<HomeIcon color="primary" />} name="Household" />,
   collapsedLogo: (
-    <BrandLogo icon={<HomeIcon color="primary" />} name="Household" showWordmark={false} />
+    <BrandLogo
+      icon={<HomeIcon color="primary" />}
+      iconSize={40}
+      name="Household"
+      showWordmark={false}
+    />
   ),
   homeRoute: '/home',
 };

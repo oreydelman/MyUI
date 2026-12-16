@@ -1,6 +1,6 @@
 import HomeIcon from '@mui/icons-material/Home';
 import SettingsIcon from '@mui/icons-material/Settings';
-import { render, screen, within } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { Route, Routes } from 'react-router-dom';
@@ -155,6 +155,49 @@ describe('shell parts', () => {
     setViewport(1280);
     renderUI(<BottomNav items={navigation.bottom} />);
     expect(screen.queryByRole('navigation')).not.toBeInTheDocument();
+  });
+
+  it('BottomNav shows the create button only while the page has an action', async () => {
+    setViewport(390);
+    const Creating = () => {
+      usePrimaryAction(() => {});
+
+      return null;
+    };
+    const ui = (hasAction: boolean) => (
+      <PageHeaderProvider>
+        {hasAction && <Creating />}
+        <BottomNav items={navigation.bottom} createButtonProps={{ 'data-tour': 'create' }} />
+      </PageHeaderProvider>
+    );
+    const { rerender } = renderUI(ui(true));
+
+    expect(screen.getByRole('button', { name: 'Create' })).toHaveAttribute('data-tour', 'create');
+
+    rerender(ui(false));
+
+    await waitFor(() =>
+      expect(screen.queryByRole('button', { name: 'Create' })).not.toBeInTheDocument()
+    );
+  });
+
+  it('shows the drawer close button on phones only', () => {
+    const ui = (
+      <Sidebar
+        sections={navigation.sidebar}
+        mobileOpen
+        onMobileOpen={() => {}}
+        onMobileClose={() => {}}
+      />
+    );
+    setViewport(390);
+    const { unmount } = renderUI(ui);
+    expect(screen.getByRole('button', { name: 'Close menu' })).toBeInTheDocument();
+    unmount();
+
+    setViewport(720);
+    renderUI(ui);
+    expect(screen.queryByRole('button', { name: 'Close menu' })).not.toBeInTheDocument();
   });
 
   it('NavBar offers the drawer on mobile', async () => {

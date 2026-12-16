@@ -12,6 +12,7 @@ import { IconButton } from '../primitives/IconButton';
 import { useTheme } from '../theme/AppThemeProvider';
 import { alpha } from '../theme/color';
 import { useCurrentBackAction } from './BackAction';
+import { getCompactControlProps } from './compactControl';
 import { ThemeToggleButton } from './ThemeToggleButton';
 import { useSideInsets } from './useSideInsets';
 
@@ -51,7 +52,7 @@ const CollapseIcon = (props: ChevronProps) => <DoubleChevron name="chevron-back"
 const ExpandIcon = (props: ChevronProps) => <DoubleChevron name="chevron-forward" {...props} />;
 
 /**
- * The 56 point top bar, plus the top safe-area inset. Title, actions and center content come from
+ * The 54 point top bar, plus the top safe-area inset. Title, actions and center content come from
  * the page header hooks.
  *
  * @example
@@ -81,6 +82,7 @@ export const AppHeader = forwardRef<ComponentRef<typeof View>, AppHeaderProps>(
     const { title, navBarActions, navBarCenter } = usePageHeaderState();
     const registeredBack = useCurrentBackAction();
     const back = onBack ?? registeredBack;
+    const compact = getCompactControlProps(theme, theme.sizes.compactControl);
     const showTitle = Boolean(title) && (!isSmallScreen || showTitleOnMobile);
 
     return (
@@ -91,12 +93,12 @@ export const AppHeader = forwardRef<ComponentRef<typeof View>, AppHeaderProps>(
         style={[
           styles.bar,
           {
-            height: theme.sizes.headerHeight + insets.top,
+            height: theme.sizes.topBarHeight + insets.top,
             paddingTop: insets.top,
             // The side panel already covers the start inset on wide screens.
             paddingStart: theme.spacing(2) + (isSmallScreen ? sideInsets.start : 0),
             paddingEnd: theme.spacing(2) + sideInsets.end,
-            gap: theme.spacing(0.5),
+            gap: theme.spacing(isSmallScreen ? 1 : 0),
             backgroundColor: theme.colors.background.default,
             borderBottomColor: alpha(theme.colors.divider, 0.08),
           },
@@ -108,6 +110,7 @@ export const AppHeader = forwardRef<ComponentRef<typeof View>, AppHeaderProps>(
               <IconButton
                 icon="menu"
                 iconSize={24}
+                color="action.active"
                 label={labels.openMenu}
                 onPress={onMenuPress}
                 style={styles.control}
@@ -117,11 +120,13 @@ export const AppHeader = forwardRef<ComponentRef<typeof View>, AppHeaderProps>(
               <IconButton
                 icon={sidebarExpanded ? CollapseIcon : ExpandIcon}
                 iconSize={18}
+                color="action.active"
                 mirrorInRtl
                 label={sidebarExpanded ? labels.collapseSidebar : labels.expandSidebar}
                 aria-expanded={sidebarExpanded}
                 onPress={onToggleSidebar}
-                style={styles.control}
+                hitSlop={compact.hitSlop}
+                style={[compact.style, styles.control]}
               />
             )}
         {back && (
@@ -140,7 +145,7 @@ export const AppHeader = forwardRef<ComponentRef<typeof View>, AppHeaderProps>(
             weight="bold"
             accessibilityRole="header"
             numberOfLines={1}
-            style={[styles.title, { marginHorizontal: theme.spacing(1) }]}
+            style={[styles.title, { marginHorizontal: theme.spacing(isSmallScreen ? 0 : 1.5) }]}
           >
             {title}
           </AppText>
@@ -151,10 +156,12 @@ export const AppHeader = forwardRef<ComponentRef<typeof View>, AppHeaderProps>(
             {navBarCenter}
           </View>
         ) : null}
-        <Row spacing={1} alignItems="center" style={styles.end}>
+        <Row spacing={2} alignItems="center" style={styles.end}>
           {!isSmallScreen && navBarCenter}
-          {end}
-          {showThemeToggle && <ThemeToggleButton />}
+          <Row spacing={1} alignItems="center">
+            {end}
+            {showThemeToggle && <ThemeToggleButton />}
+          </Row>
         </Row>
       </View>
     );

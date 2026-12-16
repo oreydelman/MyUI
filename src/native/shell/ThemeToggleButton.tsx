@@ -3,7 +3,8 @@ import type { View } from 'react-native';
 
 import { useLabels } from '../../core/labels/MyUIProvider';
 import { IconButton, type IconButtonProps } from '../primitives/IconButton';
-import { ColorModeContext } from '../theme/AppThemeProvider';
+import { ColorModeContext, useTheme } from '../theme/AppThemeProvider';
+import { getCompactControlProps } from './compactControl';
 
 export type ThemeToggleButtonProps = Omit<IconButtonProps, 'icon' | 'label' | 'onPress'>;
 
@@ -14,7 +15,8 @@ export type ThemeToggleButtonProps = Omit<IconButtonProps, 'icon' | 'label' | 'o
  * <ThemeToggleButton />
  */
 export const ThemeToggleButton = forwardRef<ComponentRef<typeof View>, ThemeToggleButtonProps>(
-  (props, ref) => {
+  ({ style, ...props }, ref) => {
+    const theme = useTheme();
     const colorMode = useContext(ColorModeContext);
     const labels = useLabels();
 
@@ -22,11 +24,15 @@ export const ThemeToggleButton = forwardRef<ComponentRef<typeof View>, ThemeTogg
       return null;
     }
 
+    const compact = getCompactControlProps(theme, theme.sizes.topBarControl);
+
     return (
       <IconButton
         ref={ref}
         iconSize={20}
+        hitSlop={compact.hitSlop}
         {...props}
+        style={[compact.style, style]}
         icon={colorMode.mode === 'dark' ? 'sunny' : 'moon'}
         label={labels.toggleTheme}
         onPress={colorMode.toggleColorMode}

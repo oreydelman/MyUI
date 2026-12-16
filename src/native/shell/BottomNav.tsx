@@ -3,6 +3,7 @@ import {
   Animated,
   type LayoutChangeEvent,
   Pressable,
+  type PressableProps,
   StyleSheet,
   View,
   type ViewProps,
@@ -17,6 +18,7 @@ import { useTheme } from '../theme/AppThemeProvider';
 import { alpha } from '../theme/color';
 import { BottomNavItem } from './BottomNavItem';
 import { findShellItem, type NavItem } from './navigation';
+import { useCreateButtonTransition } from './useCreateButtonTransition';
 import { useSideInsets } from './useSideInsets';
 import { useSlidingValue } from './useSlidingValue';
 
@@ -34,6 +36,8 @@ export interface BottomNavProps extends Omit<ViewProps, 'children'> {
   /** Accessible name of the create button. Defaults to the `create` label. */
   createLabel?: string;
   createIcon?: IconSource;
+  /** Extra props of the create button, e.g. a `testID` for a guided tour. */
+  createButtonProps?: Omit<PressableProps, 'onPress' | 'children' | 'style'>;
 }
 
 interface ItemFrame {
@@ -57,6 +61,7 @@ export const BottomNav = forwardRef<ComponentRef<typeof View>, BottomNavProps>(
       showCreateButton = true,
       createLabel,
       createIcon = 'add',
+      createButtonProps,
       style,
       ...props
     },
@@ -69,6 +74,8 @@ export const BottomNav = forwardRef<ComponentRef<typeof View>, BottomNavProps>(
     const isSmallScreen = useIsSmallScreen();
     const { primaryAction } = usePageHeaderState();
     const [frames, setFrames] = useState<Record<string, ItemFrame>>({});
+    const action = showCreateButton ? primaryAction : null;
+    const { isPresent, share } = useCreateButtonTransition(action !== null);
     const [anchor, setAnchor] = useState<number | null>(null);
 
     const activeItem = findShellItem(items, pathname);
@@ -82,10 +89,6 @@ export const BottomNav = forwardRef<ComponentRef<typeof View>, BottomNavProps>(
       return null;
     }
 
-    const action = showCreateButton ? primaryAction : null;
-    // An even bar keeps the empty slot so the tabs don't jump between screens; an odd one has a
-    // middle tab and only makes room while there is something to create.
-    const hasCenterSlot = showCreateButton && (action !== null || items.length % 2 === 0);
     const half = Math.ceil(items.length / 2);
     // Items share one width, so any measured one sizes the pill before an item is active.
     const itemWidth = (frame ?? Object.values(frames)[0])?.width ?? 0;
@@ -150,13 +153,19 @@ export const BottomNav = forwardRef<ComponentRef<typeof View>, BottomNavProps>(
             ]}
           />
           {items.slice(0, half).map(renderItem)}
-          {hasCenterSlot && (
-            <View testID="bottom-nav-center" style={styles.centerSlot}>
-              {action && (
+          {/* Grows from nothing to a full column, so the tabs share the bar evenly without it. */}
+          {isPresent && (
+            <Animated.View
+              testID="bottom-nav-center"
+              style={[styles.centerSlot, { flexGrow: share }]}
+            >
+              <Animated.View style={{ opacity: share, transform: [{ scale: share }] }}>
                 <Pressable
                   accessibilityRole="button"
                   accessibilityLabel={createLabel ?? labels.create}
-                  onPress={action}
+                  {...createButtonProps}
+                  disabled={action === null}
+                  onPress={action ?? undefined}
                   style={({ pressed }) => [
                     styles.fab,
                     {
@@ -169,10 +178,10 @@ export const BottomNav = forwardRef<ComponentRef<typeof View>, BottomNavProps>(
                     },
                   ]}
                 >
-                  <Icon icon={createIcon} size={28} color={theme.colors.primary.contrastText} />
+                  <Icon icon={createIcon} size={24} color={theme.colors.primary.contrastText} />
                 </Pressable>
-              )}
-            </View>
+              </Animated.View>
+            </Animated.View>
           )}
           {items.slice(half).map(renderItem)}
         </View>
@@ -187,6 +196,12 @@ const styles = StyleSheet.create({
   container: { borderTopWidth: 1, overflow: 'visible' },
   bar: { flexDirection: 'row', alignItems: 'stretch', overflow: 'visible' },
   indicator: { position: 'absolute', top: INDICATOR_INSET_BLOCK, start: 0 },
-  centerSlot: { flex: 1, minWidth: 0, alignItems: 'center', justifyContent: 'center' },
+  centerSlot: {
+    flexShrink: 1,
+    flexBasis: 0,
+    minWidth: 0,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   fab: { alignItems: 'center', justifyContent: 'center' },
 });

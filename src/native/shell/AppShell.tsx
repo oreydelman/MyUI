@@ -26,7 +26,7 @@ export interface AppShellSidebarOptions extends SidebarSlots {
 export interface AppShellProps
   extends
     Pick<AppHeaderProps, 'showThemeToggle' | 'showTitleOnMobile' | 'backLabel'>,
-    Pick<BottomNavProps, 'showCreateButton' | 'createLabel' | 'createIcon'> {
+    Pick<BottomNavProps, 'showCreateButton' | 'createLabel' | 'createIcon' | 'createButtonProps'> {
   navigation: AppNavigation;
   /** The current path, from the app's router. */
   pathname: string;
@@ -92,6 +92,7 @@ export const AppShell = ({
   showCreateButton,
   createLabel,
   createIcon,
+  createButtonProps,
   defaultSidebarExpanded = true,
   children,
 }: AppShellProps) => {
@@ -138,6 +139,7 @@ export const AppShell = ({
                 showCreateButton={showCreateButton}
                 createLabel={createLabel}
                 createIcon={createIcon}
+                createButtonProps={createButtonProps}
               />
             </View>
             {drawer.isAvailable && (

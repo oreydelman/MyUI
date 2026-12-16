@@ -65,6 +65,7 @@ export const SidebarNavButton = ({ item, isActive, isNested = false }: SidebarNa
               sx={{
                 height: 20,
                 fontSize: '0.65rem',
+                fontWeight: 500,
                 ml: 1,
                 flexShrink: 0,
                 backgroundColor: 'primary.main',

@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { type ReactNode, useState } from 'react';
-import { AccessibilityInfo, Animated, StyleSheet, type ViewStyle } from 'react-native';
+import { AccessibilityInfo, Animated, ScrollView, StyleSheet, type ViewStyle } from 'react-native';
 
 import { AppText, IconButton } from '../../src/native/primitives';
 import {
@@ -12,6 +12,7 @@ import {
   type NavSection,
   PageHeaderProvider,
   Sidebar,
+  SidebarFooterButton,
   ThemeToggleButton,
   useBackAction,
   useDrawer,
@@ -331,6 +332,39 @@ describe('side panel sections', () => {
   });
 });
 
+describe('side panel scrolling and footer', () => {
+  it('scrolls an open group into view once', async () => {
+    setViewport(1200);
+    const scrollTo = jest.spyOn(ScrollView.prototype, 'scrollTo').mockImplementation(() => {});
+    const sections = [{ id: 'group', title: 'Group', icon: 'folder' as const, items: [beta] }];
+    await renderNative(<Sidebar sections={sections} pathname="/beta" onNavigate={() => {}} />);
+
+    await fireEvent(screen.getByTestId('nav-section-group'), 'layout', layout(0, 400, 255, 88));
+    expect(scrollTo).not.toHaveBeenCalled();
+
+    await fireEvent(screen.getByTestId('sidebar-scroll'), 'layout', layout(0, 0, 255, 300));
+    expect(scrollTo).toHaveBeenCalledWith({ y: 188, animated: true });
+
+    await fireEvent(screen.getByTestId('nav-section-group'), 'layout', layout(0, 400, 64, 88));
+    expect(scrollTo).toHaveBeenCalledTimes(1);
+  });
+
+  it('SidebarFooterButton keeps its name when only the icon shows', async () => {
+    setViewport(1200);
+    const onPress = jest.fn();
+    const footer = (
+      <SidebarFooterButton icon="chatbox-outline" label="Feedback" onPress={onPress} />
+    );
+    await renderNative(<Harness sidebar={{ footer }} />);
+    expect(screen.getByText('Feedback')).toBeOnTheScreen();
+
+    await press('button', 'Collapse sidebar');
+    expect(screen.queryByText('Feedback')).toBeNull();
+    await press('button', 'Feedback');
+    expect(onPress).toHaveBeenCalled();
+  });
+});
+
 describe('drawer', () => {
   it('opens from the header, navigates and closes', async () => {
     const onNavigate = jest.fn();
@@ -363,6 +397,15 @@ describe('drawer', () => {
       await close();
       await waitFor(() => expect(screen.queryByTestId('drawer')).toBeNull());
     }
+  });
+
+  it('shows the close button on phones only', async () => {
+    setViewport(720);
+    await renderNative(<Harness />);
+    await press('button', 'Open menu');
+
+    expect(screen.getByTestId('drawer')).toBeOnTheScreen();
+    expect(screen.queryByRole('button', { name: 'Close menu' })).toBeNull();
   });
 
   it('opens from a screen with useDrawer and is dismissed by the wide layout', async () => {
@@ -455,15 +498,26 @@ describe('create button', () => {
     expect(screen.queryByTestId('bottom-nav-center')).toBeNull();
   });
 
-  it('keeps the slot of an even bar', async () => {
-    await renderNative(
+  it('gives an even bar back to the tabs once the create action is gone', async () => {
+    const ui = (hasAction: boolean) => (
       <PageHeaderProvider>
-        <BottomNav items={[alpha, beta]} pathname="/alpha" onNavigate={() => {}} />
+        {hasAction && <Creating onCreate={() => {}} />}
+        <BottomNav
+          items={[alpha, beta]}
+          pathname="/alpha"
+          onNavigate={() => {}}
+          createButtonProps={{ testID: 'create' }}
+        />
       </PageHeaderProvider>
     );
+    const view = await renderNative(ui(true));
 
     expect(screen.getByTestId('bottom-nav-center')).toBeOnTheScreen();
-    expect(screen.queryByRole('button', { name: 'Create' })).toBeNull();
+    expect(screen.getByTestId('create')).toBeOnTheScreen();
+
+    await view.rerender(ui(false));
+
+    await waitFor(() => expect(screen.queryByTestId('bottom-nav-center')).toBeNull());
   });
 });
 

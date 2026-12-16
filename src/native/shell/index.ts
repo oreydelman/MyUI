@@ -26,6 +26,8 @@ export type { SidebarProps } from './Sidebar';
 export { Sidebar } from './Sidebar';
 export type { SidebarContextValue } from './SidebarContext';
 export { useSidebar } from './SidebarContext';
+export type { SidebarFooterButtonProps } from './SidebarFooterButton';
+export { SidebarFooterButton } from './SidebarFooterButton';
 export type { SidebarBrand, SidebarSlots } from './SidebarFrame';
 export type { ThemeToggleButtonProps } from './ThemeToggleButton';
 export { ThemeToggleButton } from './ThemeToggleButton';

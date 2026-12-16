@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Animated, Pressable, StyleSheet, View } from 'react-native';
+import { useRef, useState } from 'react';
+import { Animated, type LayoutRectangle, Pressable, StyleSheet, View } from 'react-native';
 
 import { useLabels } from '../../core/labels/MyUIProvider';
 import { AppText } from '../primitives/AppText';
@@ -15,6 +15,7 @@ import {
   type NavSection,
 } from './navigation';
 import { useSidebar } from './SidebarContext';
+import { useRevealBottom } from './useRevealOnScroll';
 import { useSlidingValue } from './useSlidingValue';
 
 export type NavHighlight = 'sliding' | 'simple';
@@ -23,7 +24,7 @@ export type NavHighlight = 'sliding' | 'simple';
 // row would miss moves: react-native-web only reports layout when a size changes.
 const ROW_METRICS = {
   panel: { height: 40, gap: 2, headerHeight: 28 },
-  drawer: { height: 44, gap: 4, headerHeight: 40 },
+  drawer: { height: 44, gap: 4, headerHeight: 36 },
 } as const;
 
 const DIVIDER_HEIGHT = 9;
@@ -63,9 +64,9 @@ const NavRow = ({ item, isActive, isNested, hasOwnBackground, onPress }: NavRowP
           {
             height,
             borderRadius: theme.radius.row,
-            gap: theme.spacing(1.5),
-            paddingStart: expanded ? theme.spacing(isNested ? 4 : 1.5) : 0,
-            paddingEnd: expanded ? theme.spacing(1.5) : 0,
+            gap: theme.spacing(1),
+            paddingStart: expanded ? theme.spacing(isNested ? 4 : 2) : 0,
+            paddingEnd: expanded ? theme.spacing(2) : 0,
             backgroundColor: hasOwnBackground
               ? theme.colors.action.selected
               : pressed && !isActive
@@ -77,21 +78,20 @@ const NavRow = ({ item, isActive, isNested, hasOwnBackground, onPress }: NavRowP
       >
         <Icon
           icon={getItemIcon(item, isActive)}
-          size={22}
-          color={isActive ? 'primary' : 'text.secondary'}
+          size={24}
+          color={isActive ? 'primary' : 'action.active'}
         />
         {expanded && (
           <>
             <AppText
-              variant="body2"
-              weight={isActive ? 'semibold' : 'regular'}
+              variant="body1"
               color={isActive ? 'primary' : 'text.primary'}
               numberOfLines={1}
               style={styles.label}
             >
               {item.title}
             </AppText>
-            <NavBadge badge={item.badge} />
+            <NavBadge variant="row" badge={item.badge} />
           </>
         )}
       </Pressable>
@@ -123,7 +123,7 @@ const SectionHeader = ({
   const blockHeight = isRow ? height + gap * 2 : headerHeight;
   const title = (
     <AppText
-      variant={isRow ? 'body2' : 'caption'}
+      variant={isRow ? 'body1' : 'caption'}
       weight={isRow ? undefined : 'semibold'}
       color={color}
       numberOfLines={1}
@@ -137,7 +137,7 @@ const SectionHeader = ({
     return (
       <View
         accessibilityRole="header"
-        style={[styles.header, { height: blockHeight, paddingHorizontal: theme.spacing(2.5) }]}
+        style={[styles.header, { height: blockHeight, paddingHorizontal: theme.spacing(3) }]}
       >
         {title}
       </View>
@@ -154,17 +154,19 @@ const SectionHeader = ({
         style={({ pressed }) => [
           styles.row,
           {
-            height: theme.sizes.touchTarget,
+            height: isRow ? height : headerHeight,
             borderRadius: theme.radius.row,
-            gap: theme.spacing(1.5),
-            paddingHorizontal: theme.spacing(1.5),
+            gap: theme.spacing(1),
+            paddingHorizontal: theme.spacing(2),
             backgroundColor: pressed ? theme.colors.action.hover : 'transparent',
           },
         ]}
       >
-        {isRow && section.icon && <Icon icon={section.icon} size={22} color={color} />}
+        {isRow && section.icon && (
+          <Icon icon={section.icon} size={24} color={hasActiveItem ? 'primary' : 'action.active'} />
+        )}
         {title}
-        <Icon icon={isOpen ? 'chevron-up' : 'chevron-down'} size={18} color="text.secondary" />
+        <Icon icon={isOpen ? 'chevron-up' : 'chevron-down'} size={isRow ? 20 : 16} color={color} />
       </Pressable>
     </View>
   );
@@ -183,6 +185,8 @@ export const NavList = ({
   const labels = useLabels();
   const { expanded, isDrawer } = useSidebar();
   const [listHeight, setListHeight] = useState<number>();
+  const revealBottom = useRevealBottom();
+  const revealedIds = useRef(new Set<string>());
   const { height, gap, headerHeight } = ROW_METRICS[isDrawer ? 'drawer' : 'panel'];
   const rowPitch = height + gap * 2;
 
@@ -250,6 +254,23 @@ export const NavList = ({
     );
   };
 
+  // Opening a group, or landing on a page inside one, can leave its items below the fold.
+  const revealOpenedGroup = (
+    section: NavSection,
+    { y, height: sectionHeight }: LayoutRectangle
+  ) => {
+    if (isDrawer || !isCollapsible(section) || !isSectionOpen(section)) {
+      revealedIds.current.delete(section.id);
+
+      return;
+    }
+
+    if (!revealedIds.current.has(section.id)) {
+      revealedIds.current.add(section.id);
+      revealBottom(y + sectionHeight);
+    }
+  };
+
   const activeTop = highlight === 'sliding' ? getActiveTop() : null;
   const translateY = useSlidingValue(activeTop, activeItem?.route);
   const firstPinned = ordered.find(section => section.pinned);
@@ -283,6 +304,7 @@ export const NavList = ({
         <View
           key={section.id}
           testID={`nav-section-${section.id}`}
+          onLayout={event => revealOpenedGroup(section, event.nativeEvent.layout)}
           style={section === firstPinned && styles.pinned}
         >
           {hasDivider(index) && (

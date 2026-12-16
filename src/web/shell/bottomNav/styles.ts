@@ -1,5 +1,6 @@
 import type { SxProps, Theme } from '@mui/material/styles';
 import { alpha } from '@mui/material/styles';
+import type { CSSProperties } from 'react';
 
 import { duration, easing, media, sizes } from '../../theme/tokens';
 
@@ -26,12 +27,16 @@ export const getBarStyle = (): SxProps<Theme> => ({
   overflow: 'visible',
 });
 
-export const getCenterSlotStyle = (): SxProps<Theme> => ({
-  flex: 1,
+// Grows from nothing to a full column, so the items share the bar evenly while there is no create
+// button and make room for it when it appears.
+export const centerSlotStyle: CSSProperties = {
+  display: 'flex',
+  flexShrink: 1,
+  flexBasis: 0,
   minWidth: 0,
   alignItems: 'center',
   justifyContent: 'center',
-});
+};
 
 export const getItemButtonStyle = (): SxProps<Theme> => ({
   flex: 1,
@@ -59,7 +64,9 @@ export const getItemIconStyle = (isActive: boolean): SxProps<Theme> => ({
 
 export const getItemLabelStyle = (isActive: boolean): SxProps<Theme> => ({
   fontSize: '0.625rem',
+  // Room for descenders, taken back by the margin so the label occupies one line of its size.
   lineHeight: 1.2,
+  my: '-1px',
   fontWeight: isActive ? 700 : 500,
   color: isActive ? 'primary.main' : 'text.secondary',
   maxWidth: '100%',

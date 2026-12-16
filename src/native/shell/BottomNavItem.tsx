@@ -29,7 +29,7 @@ export const BottomNavItem = ({ item, isActive, onPress, onLayout }: BottomNavIt
     >
       <View>
         <Icon icon={getItemIcon(item, isActive)} size={24} color={color} />
-        <NavBadge badge={item.badge} style={styles.badge} />
+        <NavBadge variant="count" badge={item.badge} style={styles.badge} />
       </View>
       <AppText
         variant="caption"
@@ -47,6 +47,6 @@ export const BottomNavItem = ({ item, isActive, onPress, onLayout }: BottomNavIt
 const styles = StyleSheet.create({
   item: { flex: 1, minWidth: 0, alignItems: 'center', justifyContent: 'center', gap: 2 },
   pressed: { opacity: 0.7 },
-  badge: { position: 'absolute', top: -6, start: 14 },
+  badge: { position: 'absolute', top: -7, start: 11 },
   label: { fontSize: 10, lineHeight: 12, maxWidth: '100%' },
 });

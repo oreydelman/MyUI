@@ -115,7 +115,6 @@ export const Sidebar = ({
           width,
           height: '100%',
           borderRadius: 0,
-          border: 0,
           borderRight: '1px solid',
           borderColor: 'divider',
           overflowX: 'hidden',

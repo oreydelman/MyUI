@@ -5,7 +5,7 @@ import { useOpen } from '../../core/hooks/useOpen';
 import { PageHeaderProvider } from '../../core/pageHeader/PageHeaderContext';
 import { Column } from '../layout/Column';
 import { Row } from '../layout/Row';
-import { BottomNav } from './bottomNav/BottomNav';
+import { BottomNav, type BottomNavProps } from './bottomNav/BottomNav';
 import { NavBar } from './NavBar';
 import type { NavItem, NavSection } from './navigation';
 import { Sidebar, type SidebarProps } from './sidebar/Sidebar';
@@ -19,7 +19,10 @@ export interface AppNavigation {
   bottom: NavItem[];
 }
 
-export interface AppLayoutProps {
+export interface AppLayoutProps extends Pick<
+  BottomNavProps,
+  'createLabel' | 'createIcon' | 'createButtonProps'
+> {
   navigation: AppNavigation;
   /** Logo, slots and storage key of the sidebar. */
   sidebar?: Pick<SidebarProps, 'brand' | 'headerContent' | 'footer' | 'storageKey'>;
@@ -46,6 +49,9 @@ export const AppLayout = ({
   navBarEnd,
   showThemeToggle,
   defaultSidebarExpanded = true,
+  createLabel,
+  createIcon,
+  createButtonProps,
   children,
 }: AppLayoutProps) => {
   const [mobileOpen, openMobile, closeMobile] = useOpen();
@@ -74,7 +80,12 @@ export const AppLayout = ({
           <Column component="main" flex={1} minHeight={0} overflow="auto">
             {children ?? <Outlet />}
           </Column>
-          <BottomNav items={navigation.bottom} />
+          <BottomNav
+            items={navigation.bottom}
+            createLabel={createLabel}
+            createIcon={createIcon}
+            createButtonProps={createButtonProps}
+          />
         </Column>
       </Row>
     </PageHeaderProvider>
