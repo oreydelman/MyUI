@@ -1,13 +1,39 @@
 # MyUI: working rules
 
-Private component library (`@oreydelman/myui`) for web and React Native. `DESIGN_GUIDELINES.md` is the design source of
-truth; `DECISIONS.md` records where this package differs and why. Lyra is the reference app: read it,
-never modify it. Don't invent design patterns; extract and generalize.
+Shared component library (`@oreydelman/myui`, public repo) for web and React Native. `DESIGN_GUIDELINES.md` is the design source of
+truth; `DECISIONS.md` records where this package differs and why. The goal: any new app gets
+Lyra's look easily, by passing a few props.
 
-## Scope
+## Lyra is the design baseline
 
-Generic, app-agnostic building blocks only. No domain concepts (transactions, budgets, tasks), no
-API calls, no data-fetching libraries, no app routes.
+- MyUI shares Lyra's style. A component taken from Lyra keeps Lyra's design: sizes, spacing, colors,
+  motion. Copy the current values from Lyra's code, don't redesign or approximate them.
+- Where MyUI and Lyra look different, MyUI changes to match Lyra, on web and native.
+- What may differ is what users don't see as a design change: real links, accessibility, reduced
+  motion, touch targets. Record each such difference in `DECISIONS.md`.
+- Don't invent design patterns; extract and generalize. Don't edit Lyra from a MyUI task unless the
+  task is to switch Lyra to the MyUI version.
+
+## What belongs in MyUI
+
+A component goes in only when all four are true:
+
+1. **No app words.** You can describe it without saying budget, bill, transaction or insurance.
+2. **Two apps need it.** With one, it stays in that app until a second one needs it.
+3. **It only displays.** It loads no data, calls no API and knows no app's pages. The app passes in
+   the text, items and actions.
+4. **Apps differ only by props or slots.** If it needs an "if this is Lyra" option, it is app-specific.
+
+If unsure, keep it in the app: moving it here later is easy, taking it out breaks other apps. When
+only part of a component is generic, take that part and leave a slot for the rest (the sidebar is
+here; Lyra's workspace switcher goes in its `headerContent`).
+
+| In MyUI                                    | Stays in the app                                |
+| ------------------------------------------ | ----------------------------------------------- |
+| Sidebar, top bar, bottom bar, page layout  | Which pages are in the menu, badge counts       |
+| Dialogs, confirmations, form fields, menus | The transaction form, bill approval             |
+| Empty, loading and error states, undo      | Budget and account cards, charts, import wizard |
+| Account menu                               | Workspace switcher, notification bell           |
 
 ## Commands
 

@@ -1,14 +1,28 @@
 # @oreydelman/myui
 
-Private component library for the Lyra product family, in two versions with matching names:
-**web** (React + MUI) and **native** (React Native / Expo). Theme, layout, app shell, dialogs,
-form inputs and UI building blocks. Dark first, RTL ready, no business logic.
+Lyra's design as a component library, so any other app can have the same look with little work. Two
+versions with matching names: **web** (React + MUI) and **native** (React Native / Expo). Theme,
+layout, app shell, dialogs, form inputs and UI building blocks. Dark first, RTL ready, no business
+logic. The repo is public: never commit secrets.
 
 - [COMPONENTS.md](COMPONENTS.md): web components and when to use them
 - [COMPONENTS_NATIVE.md](COMPONENTS_NATIVE.md): React Native components and when to use them
 - [docs/USING_MYUI.md](docs/USING_MYUI.md): rules to paste into a consuming app's `CLAUDE.md`
 - [DECISIONS.md](DECISIONS.md): design decisions and differences from Lyra
 - [DESIGN_GUIDELINES.md](DESIGN_GUIDELINES.md): the source design spec
+
+## What belongs here
+
+A component goes in only when all four are true:
+
+1. **No app words.** You can describe it without saying budget, bill, transaction or insurance.
+2. **Two apps need it.** With one, it stays in that app until a second one needs it.
+3. **It only displays.** It loads no data, calls no API and knows no app's pages. The app passes in
+   the text, items and actions.
+4. **Apps differ only by props or slots.** If it needs an "if this is Lyra" option, it is app-specific.
+
+If unsure, keep it in the app. Lyra is the design baseline: what comes from Lyra keeps Lyra's design,
+and where the two differ, MyUI changes. Examples and details are in [CLAUDE.md](CLAUDE.md).
 
 ## React Native / Expo
 
@@ -50,8 +64,7 @@ npm i github:oreydelman/MyUI#v0.6.0
 ```
 
 npm clones the tag, installs the dev dependencies and runs `prepare` to build, so the first install
-takes a few minutes. The machine needs git access to the private repo. A hosted build (Vercel, CI)
-needs a token with read access to it; the registry install below is usually easier there.
+takes a few minutes. The repo is public, so hosted builds (Vercel, CI) need no token.
 
 ### From GitHub Packages (after a tag has been published)
 
