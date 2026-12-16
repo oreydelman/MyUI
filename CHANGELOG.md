@@ -6,6 +6,15 @@ history; where no reason was recorded, none is given.
 
 ## Unreleased
 
+## 0.9.0 (2026-12-17)
+
+- Added: `Skeleton` (web and native), one loading shape with `width`, `height` and `radius` (a
+  theme radius name or a number; `pill` on a square makes a circle). Apps build each page's
+  skeleton from it inside the page's own layout. Every skeleton pulses in step and stops under
+  reduced motion; it is hidden from screen readers, so the region holding it is labelled as
+  loading. Why: `ListSkeleton` and `CardGridSkeleton` only fit lists and card grids, and a page
+  whose skeleton has its real shape doesn't jump when the data arrives.
+
 ## 0.8.2 (2026-12-17)
 
 - Changed: `SegmentedToggle` options (web and native) are at least 72 wide. Why: a two-letter label

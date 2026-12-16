@@ -32,6 +32,7 @@ import {
   SectionCard,
   SettingsGroup,
   SettingsRow,
+  Skeleton,
   SnackbarProvider,
   UndoSnackbar,
   useSnackbar,
@@ -79,6 +80,14 @@ describe('states', () => {
     );
 
     expect(screen.getAllByRole('status', { name: 'Loading…' })).toHaveLength(2);
+  });
+
+  it('Skeleton draws a hidden shape with the given size and radius', () => {
+    renderUI(<Skeleton width={40} height={40} radius="pill" />);
+    const shape = screen.getByTestId('skeleton');
+
+    expect(shape).toHaveAttribute('aria-hidden', 'true');
+    expect(shape).toHaveStyle({ width: '40px', height: '40px', borderRadius: '999px' });
   });
 
   it('LoadingScreen and PulseIcon render', () => {

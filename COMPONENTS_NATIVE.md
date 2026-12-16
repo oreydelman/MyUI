@@ -12,32 +12,32 @@ Never import the root `@oreydelman/myui` in a native app: that is the web versio
 
 ## Decision guide
 
-| I need…                                                 | Use                                                                    |
-| ------------------------------------------------------- | ---------------------------------------------------------------------- |
-| theme and dark/light                                    | `AppThemeProvider`, `useTheme`                                         |
-| the app frame (header, side panel, drawer, bottom tabs) | `AppShell`                                                             |
-| text / a button / an icon button / a surface            | `AppText` / `Button` / `IconButton` / `Card`                           |
-| a horizontal / vertical container                       | `Row` / `Column`                                                       |
-| the screen container                                    | `PageLayout`                                                           |
-| a screen title, create action, back button              | `usePageHeader`, `usePrimaryAction`, `useBackAction`                   |
-| a text or number field                                  | `Input` / `NumberInput` (react-hook-form: `TextInput`)                 |
-| a dropdown                                              | `SelectInput` (`RHFSelect`, `RHFGroupedSelect`)                        |
-| on/off                                                  | `SwitchInput` (`RHFSwitch`)                                            |
-| 2–4 choices                                             | `ToggleGroup` (`RHFToggleGroup`)                                       |
-| a date or month                                         | `DateInput` (`RHFDatePicker`) , `presentation` (`dialog` / `dropdown`) |
-| to browse by month / day                                | `MonthSelector` / `DaySelector`                                        |
-| a view switch / status filter / multi-filter            | `SegmentedToggle` / `FilterChips` / `MultiSelectChip`                  |
-| "are you sure?"                                         | `ConfirmDialog`                                                        |
-| a create or edit popup                                  | `FormDialog` (without react-hook-form: `AppDialog`)                    |
-| any other popup                                         | `AppDialog` with `DialogContent`, `DialogActions`                      |
-| undo instead of confirm                                 | `useUndoableAction` + `UndoSnackbar`                                   |
-| success / error message                                 | `useSnackbar`                                                          |
-| empty / failed / loading region                         | `EmptyState` / `ErrorState` / `ListSkeleton`, `CardGridSkeleton`       |
-| app boot / crash                                        | `LoadingScreen` / `ErrorBoundary`                                      |
-| a list row / a section / a card grid                    | `ListRow` + `IconFrame` / `SectionCard` / `CardGrid` + `ClickableCard` |
-| the signed-in user's avatar, name and actions           | `AccountMenu`                                                          |
-| an overflow menu                                        | `MenuTriggerButton` + `ActionMenu`                                     |
-| a person's photo / text edited in place / adding files  | `Avatar` / `EditableText` / `FileDropZone`                             |
+| I need…                                                 | Use                                                                          |
+| ------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| theme and dark/light                                    | `AppThemeProvider`, `useTheme`                                               |
+| the app frame (header, side panel, drawer, bottom tabs) | `AppShell`                                                                   |
+| text / a button / an icon button / a surface            | `AppText` / `Button` / `IconButton` / `Card`                                 |
+| a horizontal / vertical container                       | `Row` / `Column`                                                             |
+| the screen container                                    | `PageLayout`                                                                 |
+| a screen title, create action, back button              | `usePageHeader`, `usePrimaryAction`, `useBackAction`                         |
+| a text or number field                                  | `Input` / `NumberInput` (react-hook-form: `TextInput`)                       |
+| a dropdown                                              | `SelectInput` (`RHFSelect`, `RHFGroupedSelect`)                              |
+| on/off                                                  | `SwitchInput` (`RHFSwitch`)                                                  |
+| 2–4 choices                                             | `ToggleGroup` (`RHFToggleGroup`)                                             |
+| a date or month                                         | `DateInput` (`RHFDatePicker`) , `presentation` (`dialog` / `dropdown`)       |
+| to browse by month / day                                | `MonthSelector` / `DaySelector`                                              |
+| a view switch / status filter / multi-filter            | `SegmentedToggle` / `FilterChips` / `MultiSelectChip`                        |
+| "are you sure?"                                         | `ConfirmDialog`                                                              |
+| a create or edit popup                                  | `FormDialog` (without react-hook-form: `AppDialog`)                          |
+| any other popup                                         | `AppDialog` with `DialogContent`, `DialogActions`                            |
+| undo instead of confirm                                 | `useUndoableAction` + `UndoSnackbar`                                         |
+| success / error message                                 | `useSnackbar`                                                                |
+| empty / failed / loading region                         | `EmptyState` / `ErrorState` / `ListSkeleton`, `CardGridSkeleton`, `Skeleton` |
+| app boot / crash                                        | `LoadingScreen` / `ErrorBoundary`                                            |
+| a list row / a section / a card grid                    | `ListRow` + `IconFrame` / `SectionCard` / `CardGrid` + `ClickableCard`       |
+| the signed-in user's avatar, name and actions           | `AccountMenu`                                                                |
+| an overflow menu                                        | `MenuTriggerButton` + `ActionMenu`                                           |
+| a person's photo / text edited in place / adding files  | `Avatar` / `EditableText` / `FileDropZone`                                   |
 
 A data component renders its states in this order: **loading → error → empty → content**.
 Icons are Ionicons names, or a function `({ color, size }) => node` (`IconSource`).
@@ -165,6 +165,7 @@ All take `name`, `required`, `rules`, inside a `FormProvider`.
 | `EmptyState`                                        | no data                | `icon`, `title`, `description`, `action`, `isMuted`, `variant`                     |
 | `ErrorState`                                        | loading failed         | `message`, `onRetry`                                                               |
 | `ErrorBoundary`, `ErrorFallback`                    | crashes                | `fallback`, `onError`, `onReload`                                                  |
+| `Skeleton`                                          | one loading shape      | `width`, `height`, `radius` (theme name or number; `pill` on a square: circle)     |
 | `ListSkeleton`, `CardGridSkeleton`                  | loading                | `rows` / `count`, `columns`                                                        |
 | `LoadingScreen`, `PulseIcon`                        | app boot               | `icon`, `caption`                                                                  |
 | `SnackbarProvider`, `useSnackbar`                   | toasts                 | `alertSuccess`, `alertError`, `alertWarning`, `alertInfo`                          |

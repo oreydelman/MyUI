@@ -5,7 +5,7 @@ import { Button } from '@mui/material';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { useUndoableAction } from '../src/web/hooks';
-import { Column } from '../src/web/layout';
+import { Column, Row } from '../src/web/layout';
 import { SwipeToDelete } from '../src/web/motion';
 import {
   CardGridSkeleton,
@@ -17,6 +17,7 @@ import {
   ListSkeleton,
   LoadingScreen,
   PulseIcon,
+  Skeleton,
   SnackbarProvider,
   UndoSnackbar,
   useSnackbar,
@@ -58,6 +59,22 @@ export const Skeletons: StoryObj = {
     <Column spacing={3}>
       <ListSkeleton rows={3} />
       <CardGridSkeleton count={3} />
+    </Column>
+  ),
+};
+
+export const SkeletonStory: StoryObj = {
+  name: 'Skeleton',
+  render: () => (
+    <Column spacing={1.5} sx={{ maxWidth: 360 }}>
+      <Row spacing={1.5} alignItems="center">
+        <Skeleton width={40} height={40} radius="pill" />
+        <Column spacing={1} sx={{ flex: 1 }}>
+          <Skeleton width="60%" height={14} />
+          <Skeleton width="40%" height={12} />
+        </Column>
+      </Row>
+      <Skeleton width="100%" height={120} radius="card" />
     </Column>
   ),
 };

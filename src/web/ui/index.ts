@@ -52,6 +52,8 @@ export type { SettingsGroupProps } from './SettingsGroup';
 export { SettingsGroup } from './SettingsGroup';
 export type { SettingsRowProps } from './SettingsRow';
 export { SettingsRow } from './SettingsRow';
+export type { SkeletonProps, SkeletonRadius } from './Skeleton';
+export { Skeleton } from './Skeleton';
 export type { SnackbarApi, SnackbarProviderProps } from './SnackbarProvider';
 export { SnackbarProvider, useSnackbar } from './SnackbarProvider';
 export type { UndoSnackbarProps } from './UndoSnackbar';

@@ -32,7 +32,7 @@ Every component accepts `sx` (or the underlying MUI props) unless noted. Props w
 | to say an action worked or failed                  | `useSnackbar`                                                              |
 | "nothing here yet" / "no results"                  | `EmptyState`                                                               |
 | "couldn't load"                                    | `ErrorState`                                                               |
-| "loading" in a data region                         | `ListSkeleton` / `CardGridSkeleton`                                        |
+| "loading" in a data region                         | `ListSkeleton` / `CardGridSkeleton`, or `Skeleton` shapes                  |
 | "loading" while the app boots                      | `LoadingScreen`                                                            |
 | a crash screen                                     | `ErrorBoundary` (+ `ErrorFallback`)                                        |
 | a grid of editable things                          | `CardGrid` + `ClickableCard`                                               |
@@ -173,7 +173,8 @@ resolver, don't also pass `required` / `rules`.
 | `ErrorState`        | a region failed to load                                           | `message?`, `onRetry?`                                                                                                   | form errors, crashes                     |
 | `ErrorBoundary`     | catching render crashes                                           | `fallback?`, `onError?`                                                                                                  | request errors                           |
 | `ErrorFallback`     | a full-screen crash page                                          | `onReload?`, `icon?`, `title?`, `description?`                                                                           | region errors                            |
-| `ListSkeleton`      | loading a list                                                    | `rows?`, `hasTrailing?`                                                                                                  | unusual layouts (compose MUI `Skeleton`) |
+| `Skeleton`          | one loading shape; build a page's skeleton from them              | `width?`, `height`, `radius?` (theme name or number; `pill` on a square is a circle)                                     | lists and card grids (use the two below) |
+| `ListSkeleton`      | loading a list                                                    | `rows?`, `hasTrailing?`                                                                                                  | other layouts (compose `Skeleton`)       |
 | `CardGridSkeleton`  | loading a card grid                                               | `count?`, `cardHeight?`, `columns?`                                                                                      |                                          |
 | `LoadingScreen`     | app boot                                                          | `icon?`, `caption?`                                                                                                      | data loading                             |
 | `PulseIcon`         | the pulsing brand mark                                            | `icon`, `size?`, `animateEntry?`                                                                                         | spinners                                 |

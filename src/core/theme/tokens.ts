@@ -17,6 +17,9 @@ export const floatingBorderColor = 'rgba(148, 163, 184, 0.08)';
 /** Motion durations in ms. */
 export const duration = { fast: 150, base: 200, slow: 300 } as const;
 
+/** Skeleton pulse: one full fade out and back in, and how far it fades. Same on web and native. */
+export const skeletonPulse = { cycle: duration.slow * 6, dimOpacity: 0.45 } as const;
+
 /** Control and shell sizes. */
 export const sizes = {
   touchTarget: 40,

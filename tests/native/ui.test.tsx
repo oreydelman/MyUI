@@ -40,6 +40,7 @@ import {
   SectionCard,
   SettingsGroup,
   SettingsRow,
+  Skeleton,
   SnackbarProvider,
   SwipeToDelete,
   UndoSnackbar,
@@ -207,6 +208,24 @@ describe('states', () => {
 
     expect(screen.getByRole('progressbar', { name: 'Loading…' })).toBeBusy();
     expect(screen.getAllByTestId('skeleton-block')).toHaveLength(9);
+  });
+
+  it('Skeleton shapes share one pulse and stay hidden from screen readers', async () => {
+    const loop = jest.spyOn(Animated, 'loop');
+    const loopsBefore = loop.mock.calls.length;
+    await renderNative(
+      <>
+        <Skeleton width={40} height={40} radius="pill" />
+        <Skeleton width="60%" height={14} />
+      </>
+    );
+    await advance(0);
+    const shapes = screen.getAllByTestId('skeleton', { includeHiddenElements: true });
+
+    expect(shapes).toHaveLength(2);
+    expect(loop.mock.calls.length - loopsBefore).toBe(1);
+    expect(shapes[0]).toHaveStyle({ width: 40, height: 40, borderRadius: 999 });
+    expect(screen.queryAllByTestId('skeleton')).toHaveLength(0);
   });
 
   it('CardGridSkeleton does not start its pulse under reduced motion', async () => {
