@@ -24,7 +24,7 @@ Never import the root `@oreydelman/myui` in a native app: that is the web versio
 | a dropdown                                              | `SelectInput` (`RHFSelect`, `RHFGroupedSelect`)                        |
 | on/off                                                  | `SwitchInput` (`RHFSwitch`)                                            |
 | 2–4 choices                                             | `ToggleGroup` (`RHFToggleGroup`)                                       |
-| a date or month                                         | `DateInput` (`RHFDatePicker`)                                          |
+| a date or month                                         | `DateInput` (`RHFDatePicker`) , `presentation` (`dialog` / `dropdown`) |
 | to browse by month / day                                | `MonthSelector` / `DaySelector`                                        |
 | a view switch / status filter / multi-filter            | `SegmentedToggle` / `FilterChips` / `MultiSelectChip`                  |
 | "are you sure?"                                         | `ConfirmDialog`                                                        |

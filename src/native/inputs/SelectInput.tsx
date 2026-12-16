@@ -9,14 +9,14 @@ import {
   useRef,
   useState,
 } from 'react';
-import { Modal, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 
 import { useLabels } from '../../core/labels/MyUIProvider';
 import { AppDialog, DialogContent } from '../dialogs/AppDialog';
 import { AppText } from '../primitives/AppText';
 import { Divider } from '../primitives/Divider';
 import { useTheme } from '../theme/AppThemeProvider';
-import { getDirectionProps } from '../theme/directionProps';
+import { type Anchor, Dropdown } from './Dropdown';
 import { type FieldProps, PickerField } from './field';
 import { OptionRow } from './OptionRow';
 
@@ -57,17 +57,8 @@ export interface SelectInputProps<TValue extends string | number = string> exten
 }
 
 /** Where the field sits in the window, in window coordinates (which are physical, not mirrored). */
-interface Anchor {
-  x: number;
-  y: number;
-  width: number;
-  height: number;
-}
-
 const DROPDOWN_MAX_HEIGHT = 320;
-const DROPDOWN_GAP = 4;
 const DROPDOWN_MIN_WIDTH = 160;
-const WINDOW_MARGIN = 8;
 
 const SelectInputBase = <TValue extends string | number>(
   {
@@ -87,7 +78,6 @@ const SelectInputBase = <TValue extends string | number>(
 ) => {
   const theme = useTheme();
   const labels = useLabels();
-  const window = useWindowDimensions();
   const fieldRef = useRef<ComponentRef<typeof View> | null>(null);
   const [isOpen, setIsOpen] = useState(false);
   const [anchor, setAnchor] = useState<Anchor | null>(null);
@@ -161,20 +151,6 @@ const SelectInputBase = <TValue extends string | number>(
       ))
     );
 
-  // Opens below the field, or above it when there is more room there.
-  const getDropdownPlacement = (at: Anchor) => {
-    const below = window.height - (at.y + at.height) - DROPDOWN_GAP - WINDOW_MARGIN;
-    const above = at.y - DROPDOWN_GAP - WINDOW_MARGIN;
-    const opensAbove = below < Math.min(DROPDOWN_MAX_HEIGHT, 180) && above > below;
-    const maxHeight = Math.min(DROPDOWN_MAX_HEIGHT, opensAbove ? above : below);
-
-    return opensAbove
-      ? { bottom: window.height - at.y + DROPDOWN_GAP, maxHeight }
-      : { top: at.y + at.height + DROPDOWN_GAP, maxHeight };
-  };
-
-  const direction = getDirectionProps(theme.direction);
-
   return (
     <>
       <PickerField
@@ -189,41 +165,20 @@ const SelectInputBase = <TValue extends string | number>(
         isText={variant === 'text'}
       />
       {isOpen && presentation === 'dropdown' && anchor && (
-        <Modal visible transparent animationType="none" onRequestClose={close} statusBarTranslucent>
-          <View {...direction.webProps} style={[styles.fill, direction.directionStyle]}>
-            <Pressable
-              testID="dropdown-backdrop"
-              accessibilityLabel={labels.close}
-              onPress={close}
-              style={StyleSheet.absoluteFill}
-            />
-            <View
-              testID="dropdown"
-              accessibilityViewIsModal
-              style={[
-                styles.dropdown,
-                getDropdownPlacement(anchor),
-                {
-                  // Window coordinates are physical, so this is `left` on purpose, not `start`.
-                  left: anchor.x,
-                  // A text trigger is narrower than its choices.
-                  width: Math.max(anchor.width, DROPDOWN_MIN_WIDTH),
-                  backgroundColor: theme.colors.background.paper,
-                  borderColor: theme.colors.divider,
-                  borderRadius: theme.radius.control,
-                  boxShadow: theme.shadows[3],
-                },
-              ]}
-            >
-              <ScrollView
-                keyboardShouldPersistTaps="handled"
-                contentContainerStyle={{ padding: theme.spacing(0.5), gap: theme.spacing(0.5) }}
-              >
-                {renderOptions()}
-              </ScrollView>
-            </View>
-          </View>
-        </Modal>
+        <Dropdown
+          anchor={anchor}
+          close={close}
+          // A text trigger is narrower than its choices.
+          width={Math.max(anchor.width, DROPDOWN_MIN_WIDTH)}
+          maxHeight={DROPDOWN_MAX_HEIGHT}
+        >
+          <ScrollView
+            keyboardShouldPersistTaps="handled"
+            contentContainerStyle={{ padding: theme.spacing(0.5), gap: theme.spacing(0.5) }}
+          >
+            {renderOptions()}
+          </ScrollView>
+        </Dropdown>
       )}
       {isOpen && presentation === 'sheet' && (
         <AppDialog isOpen closeDialog={close} title={dialogTitle ?? field.label ?? ''}>
@@ -233,11 +188,6 @@ const SelectInputBase = <TValue extends string | number>(
     </>
   );
 };
-
-const styles = StyleSheet.create({
-  fill: { flex: 1 },
-  dropdown: { position: 'absolute', borderWidth: 1, overflow: 'hidden' },
-});
 
 /**
  * A field that opens a list to pick one value from options or from labelled groups: a sheet by

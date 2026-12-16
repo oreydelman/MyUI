@@ -1,10 +1,16 @@
-import { type ComponentRef, forwardRef, useState } from 'react';
-import type { View } from 'react-native';
+import { type ComponentRef, forwardRef, useRef, useState } from 'react';
+import { ScrollView, type View } from 'react-native';
 
 import { useLabels } from '../../core/labels/MyUIProvider';
-import { CalendarDialog, type CalendarProps } from './CalendarDialog';
+import { Button } from '../primitives/Button';
+import { useTheme } from '../theme/AppThemeProvider';
+import { CalendarDialog, CalendarPanel, type CalendarProps } from './CalendarDialog';
 import { formatDayValue, formatMonthValue, parseDateValue } from './dateValue';
+import { type Anchor, Dropdown } from './Dropdown';
 import { type FieldProps, PickerField } from './field';
+
+const MENU_WIDTH = 320;
+const MENU_HEIGHT = 380;
 
 export interface DateInputProps extends FieldProps, CalendarProps {
   /** `YYYY-MM-DD`, or `''` when empty. */
@@ -27,6 +33,8 @@ export interface DateInputProps extends FieldProps, CalendarProps {
   dialogTitle?: string;
   /** Runs when the calendar closes. */
   onBlur?: () => void;
+  /** `dropdown` opens the calendar as a menu under the field instead of a dialog. */
+  presentation?: 'dialog' | 'dropdown';
 }
 
 /**
@@ -53,12 +61,40 @@ export const DateInput = forwardRef<ComponentRef<typeof View>, DateInputProps>(
       clearLabel,
       dialogTitle,
       onBlur,
+      presentation = 'dialog',
       ...field
     },
     ref
   ) => {
     const labels = useLabels();
+    const theme = useTheme();
     const [isOpen, setIsOpen] = useState(false);
+    const [anchor, setAnchor] = useState<Anchor | null>(null);
+    const fieldRef = useRef<ComponentRef<typeof View> | null>(null);
+
+    const setFieldRef = (node: ComponentRef<typeof View> | null) => {
+      fieldRef.current = node;
+
+      if (typeof ref === 'function') {
+        ref(node);
+      } else if (ref) {
+        ref.current = node;
+      }
+    };
+
+    // The dropdown is placed from the field's position, so it is measured before it opens.
+    const open = () => {
+      if (presentation !== 'dropdown' || !fieldRef.current) {
+        setIsOpen(true);
+
+        return;
+      }
+
+      fieldRef.current.measureInWindow((x, y, width, height) => {
+        setAnchor({ x, y, width, height });
+        setIsOpen(true);
+      });
+    };
     const title = dialogTitle ?? (field.label || labels.openCalendar);
 
     const close = () => {
@@ -74,16 +110,40 @@ export const DateInput = forwardRef<ComponentRef<typeof View>, DateInputProps>(
     return (
       <>
         <PickerField
-          ref={ref}
+          ref={setFieldRef}
           {...field}
           valueText={parseDateValue(value) ? formatValue(value) : ''}
           placeholder={placeholder ?? (field.label ? undefined : labels.openCalendar)}
           disabled={disabled}
           isOpen={isOpen}
-          onPress={() => setIsOpen(true)}
+          onPress={open}
           icon="calendar-outline"
         />
-        {isOpen && (
+        {isOpen && presentation === 'dropdown' && anchor && (
+          <Dropdown anchor={anchor} close={close} width={MENU_WIDTH} maxHeight={MENU_HEIGHT}>
+            <ScrollView contentContainerStyle={{ padding: theme.spacing(1) }}>
+              <CalendarPanel
+                isMenu
+                value={value}
+                minDate={minDate}
+                maxDate={maxDate}
+                monthYearOnly={monthYearOnly}
+                weekStartsOn={weekStartsOn}
+                formatMonthName={formatMonthName}
+                formatWeekdayName={formatWeekdayName}
+                onSelect={choose}
+              />
+              {isClearable && value && (
+                <Button
+                  variant="text"
+                  label={clearLabel ?? labels.clear}
+                  onPress={() => choose('')}
+                />
+              )}
+            </ScrollView>
+          </Dropdown>
+        )}
+        {isOpen && presentation === 'dialog' && (
           <CalendarDialog
             title={title}
             closeDialog={close}

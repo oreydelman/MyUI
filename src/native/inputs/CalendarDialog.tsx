@@ -5,6 +5,7 @@ import { useLabels } from '../../core/labels/MyUIProvider';
 import { AppDialog, DialogContent } from '../dialogs/AppDialog';
 import { AppText } from '../primitives/AppText';
 import { Button } from '../primitives/Button';
+import { Icon } from '../primitives/Icon';
 import { IconButton } from '../primitives/IconButton';
 import { useTheme } from '../theme/AppThemeProvider';
 import {
@@ -29,13 +30,15 @@ export interface CalendarProps {
   formatWeekdayName?: (day: Date) => string;
 }
 
-interface CalendarPanelProps extends CalendarProps {
+export interface CalendarPanelProps extends CalendarProps {
   value: string;
   minDate?: string;
   maxDate?: string;
   monthYearOnly?: boolean;
   /** Receives the chosen day, or the first day of the chosen month with `monthYearOnly`. */
   onSelect: (value: string) => void;
+  /** The dropdown's look: title first with both arrows after it, and round days. */
+  isMenu?: boolean;
 }
 
 interface CalendarDialogProps extends CalendarPanelProps {
@@ -49,6 +52,7 @@ interface CalendarDialogProps extends CalendarPanelProps {
 type CalendarView = 'day' | 'month' | 'year';
 
 const YEARS_PER_PAGE = 12;
+const DAY_SIZE = 36;
 
 interface HeaderProps {
   title: string;
@@ -59,6 +63,7 @@ interface HeaderProps {
   onNext: () => void;
   isPreviousDisabled: boolean;
   isNextDisabled: boolean;
+  isMenu: boolean;
 }
 
 const Header = ({
@@ -70,32 +75,43 @@ const Header = ({
   onNext,
   isPreviousDisabled,
   isNextDisabled,
+  isMenu,
 }: HeaderProps) => {
   const theme = useTheme();
+  const previous = (
+    <IconButton
+      icon="chevron-back"
+      mirrorInRtl
+      color={isMenu ? undefined : 'primary'}
+      label={previousLabel}
+      onPress={onPrevious}
+      disabled={isPreviousDisabled}
+    />
+  );
 
   return (
     <View style={styles.header}>
-      <IconButton
-        icon="chevron-back"
-        mirrorInRtl
-        color="primary"
-        label={previousLabel}
-        onPress={onPrevious}
-        disabled={isPreviousDisabled}
-      />
+      {!isMenu && previous}
       <Pressable
         accessibilityRole={onTitlePress ? 'button' : 'header'}
         accessibilityLabel={title}
         onPress={onTitlePress}
         disabled={!onTitlePress}
-        style={[styles.center, styles.fill, { minHeight: theme.sizes.touchTarget }]}
+        style={[
+          styles.center,
+          styles.fill,
+          { minHeight: theme.sizes.touchTarget },
+          isMenu && [styles.menuTitle, { gap: theme.spacing(0.5), paddingStart: theme.spacing(1) }],
+        ]}
       >
         <AppText weight="bold">{title}</AppText>
+        {isMenu && onTitlePress && <Icon icon="caret-down" size={14} color="text.secondary" />}
       </Pressable>
+      {isMenu && previous}
       <IconButton
         icon="chevron-forward"
         mirrorInRtl
-        color="primary"
+        color={isMenu ? undefined : 'primary'}
         label={nextLabel}
         onPress={onNext}
         disabled={isNextDisabled}
@@ -111,6 +127,8 @@ interface CellProps {
   isCurrent?: boolean;
   disabled: boolean;
   onPress: () => void;
+  /** A circle, for a day of the dropdown. */
+  isRound?: boolean;
 }
 
 const Cell = ({
@@ -120,6 +138,7 @@ const Cell = ({
   isCurrent = false,
   disabled,
   onPress,
+  isRound = false,
 }: CellProps) => {
   const theme = useTheme();
 
@@ -136,6 +155,12 @@ const Cell = ({
           minHeight: theme.sizes.touchTarget,
           borderRadius: theme.radius.button,
           borderWidth: 1,
+          ...(isRound && {
+            alignSelf: 'center' as const,
+            width: DAY_SIZE,
+            minHeight: DAY_SIZE,
+            borderRadius: DAY_SIZE / 2,
+          }),
           borderColor: isCurrent ? theme.colors.primary.main : 'transparent',
           backgroundColor: isSelected ? theme.colors.primary.main : 'transparent',
         },
@@ -158,7 +183,7 @@ const Cell = ({
   );
 };
 
-const CalendarPanel = ({
+export const CalendarPanel = ({
   value,
   minDate,
   maxDate,
@@ -167,6 +192,7 @@ const CalendarPanel = ({
   formatMonthName = defaultMonthName,
   formatWeekdayName = defaultWeekdayName,
   onSelect,
+  isMenu = false,
 }: CalendarPanelProps) => {
   const theme = useTheme();
   const labels = useLabels();
@@ -197,6 +223,7 @@ const CalendarPanel = ({
     return (
       <View style={{ gap: theme.spacing(1) }}>
         <Header
+          isMenu={isMenu}
           title={`${first}–${last}`}
           previousLabel={labels.previousYear}
           nextLabel={labels.nextYear}
@@ -228,6 +255,7 @@ const CalendarPanel = ({
     return (
       <View style={{ gap: theme.spacing(1) }}>
         <Header
+          isMenu={isMenu}
           title={String(year)}
           onTitlePress={() => setView('year')}
           previousLabel={labels.previousYear}
@@ -276,6 +304,7 @@ const CalendarPanel = ({
   return (
     <View style={{ gap: theme.spacing(0.5) }}>
       <Header
+        isMenu={isMenu}
         title={`${formatMonthName(firstOfMonth)} ${year}`}
         onTitlePress={() => setView('month')}
         previousLabel={labels.previousMonth}
@@ -319,6 +348,7 @@ const CalendarPanel = ({
                 <Cell
                   label={String(day)}
                   accessibilityLabel={formatDayValue(option)}
+                  isRound={isMenu}
                   isSelected={option === value}
                   isCurrent={option === today}
                   disabled={isDayOutOfRange(option, minDate, maxDate)}
@@ -351,6 +381,7 @@ export const CalendarDialog = ({
 
 const styles = StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'center' },
+  menuTitle: { flexDirection: 'row', justifyContent: 'flex-start' },
   center: { alignItems: 'center', justifyContent: 'center' },
   fill: { flex: 1 },
   week: { flexDirection: 'row' },
