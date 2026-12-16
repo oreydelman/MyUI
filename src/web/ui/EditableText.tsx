@@ -20,6 +20,8 @@ export interface EditableTextProps {
   maxLength?: number;
   /** Accessible name of the edit action. Defaults to the "edit" label. */
   editLabel?: string;
+  /** `false` leaves no room for the pencil: hovering underlines the text instead. */
+  showPencil?: boolean;
 }
 
 /**
@@ -37,6 +39,7 @@ export const EditableText = ({
   fontWeight = 600,
   maxLength,
   editLabel,
+  showPencil = true,
 }: EditableTextProps) => {
   const labels = useLabels();
   const [isEditing, setIsEditing] = useState(false);
@@ -133,18 +136,25 @@ export const EditableText = ({
         // Touch screens have no hover, so the pencil stays visible there.
         [media.coarsePointer]: { '& .editable-pencil': { opacity: 1 } },
         [media.reducedMotion]: { '& .editable-pencil': { transition: 'none' } },
+        ...(!showPencil && {
+          [media.canHover]: { '&:hover .editable-text': { textDecoration: 'underline dotted' } },
+          '&:focus-visible .editable-text': { textDecoration: 'underline dotted' },
+        }),
       }}
     >
       <Typography
         component="span"
+        className="editable-text"
         variant={variant}
         sx={{ fontWeight, color: value ? 'text.primary' : 'text.disabled' }}
       >
         {value || placeholder}
       </Typography>
-      <Box component="span" className="editable-pencil" sx={{ display: 'inline-flex' }}>
-        <EditOutlinedIcon sx={{ fontSize: 18, color: 'text.secondary' }} />
-      </Box>
+      {showPencil && (
+        <Box component="span" className="editable-pencil" sx={{ display: 'inline-flex' }}>
+          <EditOutlinedIcon sx={{ fontSize: 18, color: 'text.secondary' }} />
+        </Box>
+      )}
     </ButtonBase>
   );
 };

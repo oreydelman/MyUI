@@ -1,4 +1,4 @@
-import { type ComponentRef, forwardRef, type ReactNode } from 'react';
+import { type ComponentRef, forwardRef, type ReactNode, useState } from 'react';
 import { Pressable, type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native';
 
 import { AppText } from '../primitives/AppText';
@@ -95,6 +95,8 @@ interface PickerFieldProps extends FieldProps {
   onPress: () => void;
   startAdornment?: ReactNode;
   icon: IconSource;
+  /** Shows only the value, as text, until pressed. */
+  isText?: boolean;
 }
 
 /** A field that looks like a text input and opens a sheet when pressed. */
@@ -113,11 +115,39 @@ export const PickerField = forwardRef<ComponentRef<typeof View>, PickerFieldProp
       startAdornment,
       icon,
       size = 'medium',
+      isText = false,
     },
     ref
   ) => {
     const theme = useTheme();
     const isSmall = size === 'small';
+    const [isHovered, setIsHovered] = useState(false);
+
+    if (isText) {
+      return (
+        <Pressable
+          ref={ref}
+          accessibilityRole="button"
+          accessibilityLabel={label || placeholder || valueText}
+          accessibilityValue={{ text: valueText || placeholder }}
+          accessibilityState={{ disabled, expanded: isOpen }}
+          disabled={disabled}
+          onPress={onPress}
+          onHoverIn={() => setIsHovered(true)}
+          onHoverOut={() => setIsHovered(false)}
+          style={containerStyle}
+        >
+          <AppText
+            variant={isSmall ? 'body2' : 'body1'}
+            color={error ? 'error' : valueText ? 'text.secondary' : 'text.disabled'}
+            numberOfLines={1}
+            style={isHovered || isOpen ? styles.underlined : undefined}
+          >
+            {valueText || placeholder || ' '}
+          </AppText>
+        </Pressable>
+      );
+    }
 
     return (
       <View style={containerStyle}>
@@ -167,4 +197,7 @@ export const PickerField = forwardRef<ComponentRef<typeof View>, PickerFieldProp
 
 PickerField.displayName = 'PickerField';
 
-const styles = StyleSheet.create({ body: { flex: 1, minWidth: 0 } });
+const styles = StyleSheet.create({
+  body: { flex: 1, minWidth: 0 },
+  underlined: { textDecorationLine: 'underline' },
+});

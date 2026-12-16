@@ -128,18 +128,18 @@ Render dialogs only while open. Dialogs draw above toasts.
 
 Fields take `label`, `error`, `helperText`, `containerStyle`, `size` (`small` for dense forms).
 
-| Name                                   | Use when                  | Key props                                                                         |
-| -------------------------------------- | ------------------------- | --------------------------------------------------------------------------------- |
-| `Input`                                | free text                 | RN `TextInput` props, `startAdornment`, `endAdornment`                            |
-| `NumberInput`                          | numbers, up to 2 decimals | `value: number \| null`, `onChange`, `thousandSeparators`                         |
-| `SelectInput`                          | one of a list             | `value`, `onChange`, `options` or `groups`, `presentation` (`sheet` / `dropdown`) |
-| `SwitchInput`                          | on/off                    | `label`, `helper`, `value`, `onChange`                                            |
-| `ToggleGroup`                          | 2–4 form choices          | `options`, `value`, `onChange`                                                    |
-| `SegmentedToggle`                      | view switch               | `options`, `value`, `onChange`, `equalWidth`                                      |
-| `MultiSelectChip`, `buildGroupedItems` | multi-value filter        | `items`, `selectedIds`, `onChange`                                                |
-| `IconPickerInput`                      | storing an icon name      | `icons`, `value`, `onChange`                                                      |
-| `DateInput`                            | date or month             | `value` (`YYYY-MM-DD`), `monthYearOnly`, `minDate`, `maxDate`, `formatValue`      |
-| `MonthSelector`, `DaySelector`         | stepping through periods  | `value`, `onChange`, `formatLabel`                                                |
+| Name                                   | Use when                  | Key props                                                                                                       |
+| -------------------------------------- | ------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `Input`                                | free text                 | RN `TextInput` props, `startAdornment`, `endAdornment`                                                          |
+| `NumberInput`                          | numbers, up to 2 decimals | `value: number \| null`, `onChange`, `thousandSeparators`                                                       |
+| `SelectInput`                          | one of a list             | `value`, `onChange`, `options` or `groups`, `presentation` (`sheet` / `dropdown`), `variant` (`field` / `text`) |
+| `SwitchInput`                          | on/off                    | `label`, `helper`, `value`, `onChange`                                                                          |
+| `ToggleGroup`                          | 2–4 form choices          | `options`, `value`, `onChange`                                                                                  |
+| `SegmentedToggle`                      | view switch               | `options`, `value`, `onChange`, `equalWidth`                                                                    |
+| `MultiSelectChip`, `buildGroupedItems` | multi-value filter        | `items`, `selectedIds`, `onChange`                                                                              |
+| `IconPickerInput`                      | storing an icon name      | `icons`, `value`, `onChange`                                                                                    |
+| `DateInput`                            | date or month             | `value` (`YYYY-MM-DD`), `monthYearOnly`, `minDate`, `maxDate`, `formatValue`                                    |
+| `MonthSelector`, `DaySelector`         | stepping through periods  | `value`, `onChange`, `formatLabel`                                                                              |
 
 Month and weekday names follow the device locale; pass the formatters to follow the app's language.
 `NumberInput`'s keyboard has no minus key on iOS: override `keyboardType` for negatives.
@@ -160,29 +160,29 @@ All take `name`, `required`, `rules`, inside a `FormProvider`.
 
 ## UI
 
-| Name                                                | Use when               | Key props                                                             |
-| --------------------------------------------------- | ---------------------- | --------------------------------------------------------------------- |
-| `EmptyState`                                        | no data                | `icon`, `title`, `description`, `action`, `isMuted`, `variant`        |
-| `ErrorState`                                        | loading failed         | `message`, `onRetry`                                                  |
-| `ErrorBoundary`, `ErrorFallback`                    | crashes                | `fallback`, `onError`, `onReload`                                     |
-| `ListSkeleton`, `CardGridSkeleton`                  | loading                | `rows` / `count`, `columns`                                           |
-| `LoadingScreen`, `PulseIcon`                        | app boot               | `icon`, `caption`                                                     |
-| `SnackbarProvider`, `useSnackbar`                   | toasts                 | `alertSuccess`, `alertError`, `alertWarning`, `alertInfo`             |
-| `UndoSnackbar`                                      | undo                   | `open`, `actionKey`, `message`, `onUndo`, `onExpire`, `bottomOffset`  |
-| `IconFrame`                                         | tinted icon tile       | `icon`, `color`, `size`                                               |
-| `ListRow`                                           | one row                | `title`, `subtitle`, `icon`, `value`, `onPress`, `endAction`          |
-| `SectionCard`, `ViewAllLink`                        | titled section         | `title`, `action` / `onPress`                                         |
-| `CardGrid`, `ClickableCard`                         | entity cards           | `columns` / `onPress`, `action`, `accentColor`                        |
-| `AccountMenu`                                       | the signed-in user     | `name`, `email`, `photoUri`, `badge`, `items`, `isCompact`            |
-| `ActionMenu`, `MenuTriggerButton`                   | overflow actions       | `open`, `onClose`, `items`                                            |
-| `SettingsGroup`, `SettingsRow`, `ExpandableSection` | settings               | `title`, `label`, `helper`                                            |
-| `FilterChips`, `QuickPickChip`, `MetricChip`        | chips                  |                                                                       |
-| `InfoTooltip`                                       | "?" explanation        | `content`                                                             |
-| `ActionFab`                                         | floating create button | `onPress` or `actions`                                                |
-| `SwipeToDelete`                                     | swipe shortcut         | `onDelete`                                                            |
-| `Avatar`                                            | a person's photo       | `uri`, `name`, `icon`, `color`, `size`, `isHighlighted`               |
-| `EditableText`                                      | edit text in place     | `value`, `onChange`, `placeholder`, `variant`, `weight`, `maxLength`  |
-| `FileDropZone`                                      | add files              | `onPick`, `onDropFiles` (web), `title`, `hint`, `note`, `buttonLabel` |
+| Name                                                | Use when               | Key props                                                                          |
+| --------------------------------------------------- | ---------------------- | ---------------------------------------------------------------------------------- |
+| `EmptyState`                                        | no data                | `icon`, `title`, `description`, `action`, `isMuted`, `variant`                     |
+| `ErrorState`                                        | loading failed         | `message`, `onRetry`                                                               |
+| `ErrorBoundary`, `ErrorFallback`                    | crashes                | `fallback`, `onError`, `onReload`                                                  |
+| `ListSkeleton`, `CardGridSkeleton`                  | loading                | `rows` / `count`, `columns`                                                        |
+| `LoadingScreen`, `PulseIcon`                        | app boot               | `icon`, `caption`                                                                  |
+| `SnackbarProvider`, `useSnackbar`                   | toasts                 | `alertSuccess`, `alertError`, `alertWarning`, `alertInfo`                          |
+| `UndoSnackbar`                                      | undo                   | `open`, `actionKey`, `message`, `onUndo`, `onExpire`, `bottomOffset`               |
+| `IconFrame`                                         | tinted icon tile       | `icon`, `color`, `size`                                                            |
+| `ListRow`                                           | one row                | `title`, `subtitle`, `icon`, `value`, `onPress`, `endAction`                       |
+| `SectionCard`, `ViewAllLink`                        | titled section         | `title`, `action` / `onPress`                                                      |
+| `CardGrid`, `ClickableCard`                         | entity cards           | `columns` / `onPress`, `action`, `accentColor`                                     |
+| `AccountMenu`                                       | the signed-in user     | `name`, `email`, `photoUri`, `badge`, `items`, `isCompact`                         |
+| `ActionMenu`, `MenuTriggerButton`                   | overflow actions       | `open`, `onClose`, `items`                                                         |
+| `SettingsGroup`, `SettingsRow`, `ExpandableSection` | settings               | `title`, `label`, `helper`                                                         |
+| `FilterChips`, `QuickPickChip`, `MetricChip`        | chips                  |                                                                                    |
+| `InfoTooltip`                                       | "?" explanation        | `content`                                                                          |
+| `ActionFab`                                         | floating create button | `onPress` or `actions`                                                             |
+| `SwipeToDelete`                                     | swipe shortcut         | `onDelete`                                                                         |
+| `Avatar`                                            | a person's photo       | `uri`, `name`, `icon`, `color`, `size`, `isHighlighted`                            |
+| `EditableText`                                      | edit text in place     | `value`, `onChange`, `placeholder`, `variant`, `weight`, `maxLength`, `showPencil` |
+| `FileDropZone`                                      | add files              | `onPick`, `onDropFiles` (web), `title`, `hint`, `note`, `buttonLabel`              |
 
 `SnackbarProvider`, `UndoSnackbar`, `ActionFab`, `LoadingScreen` and `ErrorFallback` position
 against their parent: place them at the app or screen root, not inside scrolling content.

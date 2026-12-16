@@ -198,7 +198,7 @@ resolver, don't also pass `required` / `rules`.
 | `InfoTooltip`       | a "?" explanation                                                 | `content`                                                                                                                | essential information                    |
 | `ActionFab`         | desktop floating create button                                    | `onClick` or `actions`                                                                                                   | mobile (`usePrimaryAction`)              |
 | `Avatar`            | a person's photo, with initials or an icon when there is none     | `src?`, `name?`, `icon?`, `color?`, `size?`, `isHighlighted?`                                                            | logos and icons (`IconFrame`)            |
-| `EditableText`      | text edited in place (click, pencil on hover)                     | `value`, `onChange`, `placeholder?`, `variant?`, `maxLength?`                                                            | form fields (`TextInput`)                |
+| `EditableText`      | text edited in place (click, pencil on hover)                     | `value`, `onChange`, `placeholder?`, `variant?`, `maxLength?`, `showPencil?`                                             | form fields (`TextInput`)                |
 | `FileDropZone`      | drop or choose files                                              | `onFiles`, `accept?`, `isMultiple?`, `title?`, `hint?`, `note?`, `buttonLabel?`                                          | a single "attach" button                 |
 
 ## Motion (`/motion`)

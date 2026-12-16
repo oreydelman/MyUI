@@ -48,6 +48,8 @@ export interface SelectInputProps<TValue extends string | number = string> exten
    * the list right under the field, over the page, for forms on a computer.
    */
   presentation?: 'sheet' | 'dropdown';
+  /** `text` shows the value as plain text until pressed, for editing in place. */
+  variant?: 'field' | 'text';
   /** Title of the sheet. Defaults to `label`. */
   dialogTitle?: string;
   /** Runs when the sheet or dropdown closes. */
@@ -64,6 +66,7 @@ interface Anchor {
 
 const DROPDOWN_MAX_HEIGHT = 320;
 const DROPDOWN_GAP = 4;
+const DROPDOWN_MIN_WIDTH = 160;
 const WINDOW_MARGIN = 8;
 
 const SelectInputBase = <TValue extends string | number>(
@@ -75,6 +78,7 @@ const SelectInputBase = <TValue extends string | number>(
     placeholder,
     disabled,
     presentation = 'sheet',
+    variant = 'field',
     dialogTitle,
     onBlur,
     ...field
@@ -182,6 +186,7 @@ const SelectInputBase = <TValue extends string | number>(
         isOpen={isOpen}
         onPress={open}
         icon="chevron-down"
+        isText={variant === 'text'}
       />
       {isOpen && presentation === 'dropdown' && anchor && (
         <Modal visible transparent animationType="none" onRequestClose={close} statusBarTranslucent>
@@ -201,7 +206,8 @@ const SelectInputBase = <TValue extends string | number>(
                 {
                   // Window coordinates are physical, so this is `left` on purpose, not `start`.
                   left: anchor.x,
-                  width: anchor.width,
+                  // A text trigger is narrower than its choices.
+                  width: Math.max(anchor.width, DROPDOWN_MIN_WIDTH),
                   backgroundColor: theme.colors.background.paper,
                   borderColor: theme.colors.divider,
                   borderRadius: theme.radius.control,

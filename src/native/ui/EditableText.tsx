@@ -18,6 +18,8 @@ export interface EditableTextProps {
   maxLength?: number;
   /** Accessible name of the edit action. Defaults to the "edit" label. */
   editLabel?: string;
+  /** `false` leaves no room for the pencil: hovering underlines the text instead. */
+  showPencil?: boolean;
 }
 
 /**
@@ -35,6 +37,7 @@ export const EditableText = ({
   weight = 'semibold',
   maxLength,
   editLabel,
+  showPencil = true,
 }: EditableTextProps) => {
   const theme = useTheme();
   const labels = useLabels();
@@ -138,14 +141,19 @@ export const EditableText = ({
           variant={variant}
           weight={weight}
           color={value ? 'text.primary' : 'text.disabled'}
-          style={{ flexShrink: 1 }}
+          style={{
+            flexShrink: 1,
+            textDecorationLine: !showPencil && isHovered ? 'underline' : 'none',
+          }}
         >
           {value || placeholder}
         </AppText>
         {/* Touch screens have no hover, so the pencil stays visible there. */}
-        <View style={{ opacity: !isWeb || isHovered ? 1 : 0 }}>
-          <Icon icon="pencil" size={16} color="text.secondary" />
-        </View>
+        {showPencil && (
+          <View style={{ opacity: !isWeb || isHovered ? 1 : 0 }}>
+            <Icon icon="pencil" size={16} color="text.secondary" />
+          </View>
+        )}
       </View>
     </Pressable>
   );
