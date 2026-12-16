@@ -644,10 +644,10 @@ describe('brand and theme controls', () => {
 
   it('toggles the color mode', async () => {
     await renderNative(<ThemeToggleButton />);
-    expect(screen.getByTestId('icon-sunny', { includeHiddenElements: true })).toBeTruthy();
+    expect(screen.getByTestId('icon-light-mode', { includeHiddenElements: true })).toBeTruthy();
 
     await press('button', 'Toggle color theme');
 
-    expect(screen.getByTestId('icon-moon', { includeHiddenElements: true })).toBeTruthy();
+    expect(screen.getByTestId('icon-dark-mode', { includeHiddenElements: true })).toBeTruthy();
   });
 });

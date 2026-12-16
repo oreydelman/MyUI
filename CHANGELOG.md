@@ -6,6 +6,10 @@ history; where no reason was recorded, none is given.
 
 ## Unreleased
 
+- Changed: the native app frame's own controls (menu, close, back, collapse, section arrows, theme,
+  "+") use the Material icons web uses. Icons an app passes in are not affected. Why: Lyra is the
+  design baseline, and the Ionicons versions looked different.
+
 ## 0.8.0 (2026-12-16)
 
 - Changed: the app frame (`AppLayout` on web, `AppShell` on native) matches Lyra's current design.

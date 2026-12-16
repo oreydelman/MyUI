@@ -7,6 +7,7 @@ import { useInsets } from '../hooks/useInsets';
 import { IconButton } from '../primitives/IconButton';
 import { useTheme } from '../theme/AppThemeProvider';
 import { getCompactControlProps } from './compactControl';
+import { CloseIcon } from './shellIcons';
 import { useSidebar } from './SidebarContext';
 import { RevealBottomContext, useRevealOnScroll } from './useRevealOnScroll';
 
@@ -87,7 +88,7 @@ export const SidebarFrame = ({
           )}
           {isDrawer && isMobile && (
             <IconButton
-              icon="close"
+              icon={CloseIcon}
               iconSize={20}
               color="action.active"
               label={labels.closeMenu}

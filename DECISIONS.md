@@ -57,7 +57,8 @@
   `/native/forms`, so apps without it don't need it.
 - **No router or date library.** `AppShell` takes `pathname` and `onNavigate`; dates are
   `YYYY-MM-DD` strings; animations use React Native `Animated`; the only native peers are
-  safe-area-context and Ionicons.
+  safe-area-context and `@expo/vector-icons`. The app frame's own controls are Material icons, as
+  on web; icon names passed as strings are Ionicons.
 - **Primitives exist only on native** (`AppText`, `Button`, `IconButton`, `Card`): web uses MUI's.
 - **Naming:** `onClick` is `onPress`, `sx` is `style`. No backdrop blur, gradients or hover effects.
 - **Page header slots are stacked** on both platforms: the latest screen wins and the one below

@@ -18,6 +18,7 @@ import { useTheme } from '../theme/AppThemeProvider';
 import { alpha } from '../theme/color';
 import { BottomNavItem } from './BottomNavItem';
 import { findShellItem, type NavItem } from './navigation';
+import { AddIcon } from './shellIcons';
 import { useCreateButtonTransition } from './useCreateButtonTransition';
 import { useSideInsets } from './useSideInsets';
 import { useSlidingValue } from './useSlidingValue';
@@ -60,7 +61,7 @@ export const BottomNav = forwardRef<ComponentRef<typeof View>, BottomNavProps>(
       onNavigate,
       showCreateButton = true,
       createLabel,
-      createIcon = 'add',
+      createIcon = AddIcon,
       createButtonProps,
       style,
       ...props
