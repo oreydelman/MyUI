@@ -126,7 +126,7 @@ Render dialogs only while open. Dialogs draw above toasts.
 
 ## Inputs (`/native`, controlled)
 
-Fields take `label`, `error`, `helperText`, `containerStyle`.
+Fields take `label`, `error`, `helperText`, `containerStyle`, `size` (`small` for dense forms).
 
 | Name                                   | Use when                  | Key props                                                                         |
 | -------------------------------------- | ------------------------- | --------------------------------------------------------------------------------- |

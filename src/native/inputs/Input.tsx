@@ -19,7 +19,13 @@ import {
 
 import { AppText } from '../primitives/AppText';
 import { useTheme } from '../theme/AppThemeProvider';
-import { FieldMessage, type FieldProps, getFieldBoxStyle, getFieldMessage } from './field';
+import {
+  FieldMessage,
+  type FieldProps,
+  getFieldBoxStyle,
+  getFieldMessage,
+  SmallFieldLabel,
+} from './field';
 
 export interface InputProps extends NativeTextInputProps, FieldProps {
   startAdornment?: ReactNode;
@@ -41,6 +47,7 @@ export const Input: ForwardRefExoticComponent<InputProps & RefAttributes<TextInp
         error,
         helperText,
         containerStyle,
+        size = 'medium',
         startAdornment,
         endAdornment,
         style,
@@ -55,6 +62,8 @@ export const Input: ForwardRefExoticComponent<InputProps & RefAttributes<TextInp
       ref
     ) => {
       const theme = useTheme();
+      const isSmall = size === 'small';
+      const textVariant = theme.typography[isSmall ? 'body2' : 'body1'];
       const inputRef = useRef<TextInputInstance>(null);
       const [isFocused, setIsFocused] = useState(false);
 
@@ -62,6 +71,7 @@ export const Input: ForwardRefExoticComponent<InputProps & RefAttributes<TextInp
 
       return (
         <View style={containerStyle}>
+          {isSmall && <SmallFieldLabel label={label} hasError={Boolean(error)} />}
           {/* The whole box focuses the input, not only the line of text. */}
           <Pressable
             accessible={false}
@@ -71,13 +81,14 @@ export const Input: ForwardRefExoticComponent<InputProps & RefAttributes<TextInp
                 isActive: isFocused,
                 hasError: Boolean(error),
                 isDisabled: !editable,
+                isSmall,
               }),
               multiline && { paddingVertical: theme.spacing(1) },
             ]}
           >
             {startAdornment}
             <View style={styles.body}>
-              {Boolean(label) && (
+              {Boolean(label) && !isSmall && (
                 <AppText
                   variant="caption"
                   color={error ? 'error' : isFocused ? 'primary' : 'text.secondary'}
@@ -108,9 +119,9 @@ export const Input: ForwardRefExoticComponent<InputProps & RefAttributes<TextInp
                   styles.input,
                   theme.font('regular'),
                   {
-                    fontSize: theme.typography.body1.fontSize,
+                    fontSize: textVariant.fontSize,
                     color: theme.colors.text.primary,
-                    minHeight: theme.typography.body1.lineHeight,
+                    minHeight: textVariant.lineHeight,
                     writingDirection: theme.direction,
                   },
                   multiline && styles.multiline,

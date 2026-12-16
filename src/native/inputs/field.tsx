@@ -13,23 +13,44 @@ export interface FieldProps {
   error?: boolean | string;
   helperText?: string;
   containerStyle?: StyleProp<ViewStyle>;
+  /** `small` is a 38 point box with the label above it, for dense forms. Default `medium`. */
+  size?: 'small' | 'medium';
 }
 
 interface FieldState {
   isActive: boolean;
   hasError: boolean;
   isDisabled: boolean;
+  isSmall?: boolean;
 }
+
+const SMALL_HEIGHT = 38;
+
+/** The label of a small field, which sits above the box rather than inside it. */
+export const SmallFieldLabel = ({ label, hasError }: { label?: string; hasError: boolean }) => {
+  const theme = useTheme();
+
+  return label ? (
+    <AppText
+      variant="caption"
+      color={hasError ? 'error' : 'text.secondary'}
+      numberOfLines={1}
+      style={{ marginBottom: theme.spacing(0.5) }}
+    >
+      {label}
+    </AppText>
+  ) : null;
+};
 
 export const getFieldBoxStyle = (
   theme: NativeTheme,
-  { isActive, hasError, isDisabled }: FieldState
+  { isActive, hasError, isDisabled, isSmall }: FieldState
 ): ViewStyle => ({
   flexDirection: 'row',
   alignItems: 'center',
   gap: theme.spacing(1),
-  minHeight: theme.sizes.inputHeight,
-  paddingHorizontal: theme.spacing(1.5),
+  minHeight: isSmall ? SMALL_HEIGHT : theme.sizes.inputHeight,
+  paddingHorizontal: theme.spacing(isSmall ? 1.25 : 1.5),
   borderRadius: theme.radius.control,
   borderWidth: 1,
   borderColor: hasError
@@ -91,13 +112,16 @@ export const PickerField = forwardRef<ComponentRef<typeof View>, PickerFieldProp
       onPress,
       startAdornment,
       icon,
+      size = 'medium',
     },
     ref
   ) => {
     const theme = useTheme();
+    const isSmall = size === 'small';
 
     return (
       <View style={containerStyle}>
+        {isSmall && <SmallFieldLabel label={label} hasError={Boolean(error)} />}
         <Pressable
           ref={ref}
           accessibilityRole="button"
@@ -111,11 +135,12 @@ export const PickerField = forwardRef<ComponentRef<typeof View>, PickerFieldProp
             isActive: isOpen,
             hasError: Boolean(error),
             isDisabled: disabled,
+            isSmall,
           })}
         >
           {startAdornment}
           <View style={styles.body}>
-            {Boolean(label) && (
+            {Boolean(label) && !isSmall && (
               <AppText
                 variant="caption"
                 color={error ? 'error' : isOpen ? 'primary' : 'text.secondary'}
@@ -124,7 +149,11 @@ export const PickerField = forwardRef<ComponentRef<typeof View>, PickerFieldProp
                 {label}
               </AppText>
             )}
-            <AppText color={valueText ? 'text.primary' : 'text.disabled'} numberOfLines={1}>
+            <AppText
+              variant={isSmall ? 'body2' : 'body1'}
+              color={valueText ? 'text.primary' : 'text.disabled'}
+              numberOfLines={1}
+            >
               {valueText || placeholder || ' '}
             </AppText>
           </View>
