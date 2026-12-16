@@ -6,6 +6,15 @@ history; where no reason was recorded, none is given.
 
 ## Unreleased
 
+## 0.7.2 (2026-12-16)
+
+- Changed: the native `AccountMenu` opens a small menu above itself, like the web one, instead of a
+  dialog. Why: an app on react-native-web must look like Lyra's web menu.
+- Changed: `SegmentedToggle` (web and native) slides its highlight to the chosen segment. Why: the
+  jump looked abrupt.
+- Changed: the `EditableText` field (web and native) stays where the text was. Why: the value moved
+  to the end of the row on edit.
+
 ## 0.7.1 (2026-12-14)
 
 - Changed: the `AccountMenu` badge (web and native) sits under the name, filled in the primary
