@@ -6,6 +6,17 @@ history; where no reason was recorded, none is given.
 
 ## Unreleased
 
+## 0.11.0 (2026-12-17)
+
+- Added: the native phone drawer (`AppShell`, `Drawer`) can be swiped. A sideways swipe from just
+  inside the start edge opens it, and dragging the open drawer back toward the start follows the
+  finger and closes it past a third of its width or on a flick; otherwise it slides back open.
+  Taps, vertical scrolls and the drawer's own rows still work. Built on React Native's
+  `PanResponder`, with no new dependency. Why: the web sidebar is already swipeable (MUI's
+  `SwipeableDrawer`) and Or wanted the same on phones in native apps.
+- The open zone leaves the outer 20 points of the start edge to the system: Android's back gesture
+  and a phone browser's back swipe own the edge. See `DECISIONS.md`.
+
 ## 0.10.0 (2026-12-17)
 
 Lyra is moving its own copies of these components to MyUI. Where MyUI had drifted from Lyra's look,

@@ -40,6 +40,10 @@
   `usePendingDelete`; it flushes on `pagehide` instead of building a `fetch` by hand, so a `commit`
   that must survive tab close should use `keepalive`.
 - **Multiline inputs** get `height: auto` from the theme.
+- **Native drawer swipe zone** starts 20 points in from the start edge and is 44 wide. The web
+  sidebar (MUI's `SwipeableDrawer`, as in Lyra) opens from the edge itself. On a phone the edge
+  belongs to Android's back gesture and the browser's back swipe, so a zone there would either
+  never fire or take back away. Dragging the open drawer closed works the same on both.
 - **No global `MuiDatePicker` override.** Lyra's hides the day grid to make a month picker, and sets
   app-specific date bounds. Use `RHFDatePicker monthYearOnly` or `MonthSelector`; add your own
   defaults through `themeOptions`.

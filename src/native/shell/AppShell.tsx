@@ -1,5 +1,5 @@
 import { type ReactNode, useMemo, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { PageHeaderProvider } from '../../core/pageHeader/PageHeaderContext';
 import { useIsSmallScreen } from '../hooks/breakpoints';
@@ -10,6 +10,7 @@ import { BackActionProvider } from './BackAction';
 import { BottomNav, type BottomNavProps } from './BottomNav';
 import { Drawer } from './Drawer';
 import { DrawerContext } from './DrawerContext';
+import { useOpenSwipe } from './drawerSwipe';
 import type { AppNavigation } from './navigation';
 import type { NavHighlight } from './NavList';
 import { Sidebar } from './Sidebar';
@@ -72,7 +73,7 @@ const useDrawerState = (isAvailable: boolean, pathname: string) => {
 
 /**
  * The whole application frame, driven by any router. Below 900 points: header, screen, bottom bar
- * and drawer. From 900: a collapsible side panel, header and screen. Includes the page header
+ * and drawer, which also opens with a swipe from just inside the start edge. From 900: a collapsible side panel, header and screen. Includes the page header
  * provider.
  *
  * @example
@@ -103,6 +104,13 @@ export const AppShell = ({
   const drawerSections = navigation.drawer ?? navigation.sidebar;
   const drawer = useDrawerState(isSmallScreen && drawerSections.length > 0, pathname);
   const { storage, storageKey, ...shared } = sidebar ?? {};
+  const { width: screenWidth } = useWindowDimensions();
+  const openSwipe = useOpenSwipe({
+    isEnabled: drawer.isAvailable && !drawer.isOpen,
+    isRtl: theme.direction === 'rtl',
+    screenWidth,
+    onOpen: drawer.openDrawer,
+  });
 
   // The screen keeps its place in the tree in both layouts, so rotating never remounts it.
   return (
@@ -119,7 +127,7 @@ export const AppShell = ({
                 expanded={isSidebarExpanded}
               />
             )}
-            <View style={styles.main}>
+            <View style={styles.main} {...openSwipe}>
               <AppHeader
                 onMenuPress={drawer.isAvailable ? drawer.openDrawer : undefined}
                 onToggleSidebar={() => setIsSidebarExpanded(previous => !previous)}

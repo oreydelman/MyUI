@@ -93,6 +93,9 @@ Icons are Ionicons names, or a function `({ color, size }) => node` (`IconSource
 `NavItem`: `{ title, icon, activeIcon?, route, badge?, matchPrefix? }`.
 `NavSection`: `{ id, title?, icon?, pinned?, items }`.
 
+On phones the drawer also opens with a sideways swipe that starts 20 to 64 points in from the start
+edge (the edge itself is left to the system back gesture), and drags closed toward the start.
+
 ### expo-router
 
 ```tsx
