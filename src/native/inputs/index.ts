@@ -5,7 +5,7 @@ export type { DateInputProps } from './DateInput';
 export { DateInput } from './DateInput';
 export type { DaySelectorProps } from './DaySelector';
 export { DaySelector } from './DaySelector';
-export type { FieldProps } from './field';
+export type { FieldProps, TextAppearance } from './field';
 export type { IconPickerInputProps } from './IconPickerInput';
 export { IconPickerInput } from './IconPickerInput';
 export type { InputProps } from './Input';

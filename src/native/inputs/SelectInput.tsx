@@ -9,7 +9,7 @@ import {
   useRef,
   useState,
 } from 'react';
-import { ScrollView, View } from 'react-native';
+import { ScrollView, TextInput, View } from 'react-native';
 
 import { useLabels } from '../../core/labels/MyUIProvider';
 import { AppDialog, DialogContent } from '../dialogs/AppDialog';
@@ -17,7 +17,7 @@ import { AppText } from '../primitives/AppText';
 import { Divider } from '../primitives/Divider';
 import { useTheme } from '../theme/AppThemeProvider';
 import { type Anchor, Dropdown } from './Dropdown';
-import { type FieldProps, PickerField } from './field';
+import { type FieldProps, PickerField, type TextAppearance } from './field';
 import { OptionRow } from './OptionRow';
 
 export interface SelectOption<TValue extends string | number = string> {
@@ -50,6 +50,12 @@ export interface SelectInputProps<TValue extends string | number = string> exten
   presentation?: 'sheet' | 'dropdown';
   /** `text` shows the value as plain text until pressed, for editing in place. */
   variant?: 'field' | 'text';
+  /** With `variant="text"`, how the value looks, such as a title. */
+  textAppearance?: TextAppearance;
+  /** A box at the top of the list that narrows it as you type, for long lists. */
+  searchable?: boolean;
+  /** The search box's hint. Defaults to the label. */
+  searchPlaceholder?: string;
   /** Title of the sheet. Defaults to `label`. */
   dialogTitle?: string;
   /** Runs when the sheet or dropdown closes. */
@@ -70,6 +76,9 @@ const SelectInputBase = <TValue extends string | number>(
     disabled,
     presentation = 'sheet',
     variant = 'field',
+    textAppearance,
+    searchable = false,
+    searchPlaceholder,
     dialogTitle,
     onBlur,
     ...field
@@ -81,12 +90,23 @@ const SelectInputBase = <TValue extends string | number>(
   const fieldRef = useRef<ComponentRef<typeof View> | null>(null);
   const [isOpen, setIsOpen] = useState(false);
   const [anchor, setAnchor] = useState<Anchor | null>(null);
-  const allGroups: SelectOptionGroup<TValue>[] = groups ?? [{ options: options ?? [] }];
-  const selected = allGroups.flatMap(group => group.options).find(item => item.value === value);
+  const [query, setQuery] = useState('');
+  const everyGroup: SelectOptionGroup<TValue>[] = groups ?? [{ options: options ?? [] }];
+  const selected = everyGroup.flatMap(group => group.options).find(item => item.value === value);
+  const needle = query.trim().toLocaleLowerCase();
+  const allGroups = needle
+    ? everyGroup
+        .map(group => ({
+          ...group,
+          options: group.options.filter(o => o.label.toLocaleLowerCase().includes(needle)),
+        }))
+        .filter(group => group.options.length > 0)
+    : everyGroup;
   const isEmpty = allGroups.every(group => group.options.length === 0);
 
   const close = () => {
     setIsOpen(false);
+    setQuery('');
     onBlur?.();
   };
 
@@ -163,6 +183,7 @@ const SelectInputBase = <TValue extends string | number>(
         onPress={open}
         icon="chevron-down"
         isText={variant === 'text'}
+        textAppearance={textAppearance}
       />
       {isOpen && presentation === 'dropdown' && anchor && (
         <Dropdown
@@ -172,6 +193,29 @@ const SelectInputBase = <TValue extends string | number>(
           width={Math.max(anchor.width, DROPDOWN_MIN_WIDTH)}
           maxHeight={DROPDOWN_MAX_HEIGHT}
         >
+          {searchable && (
+            <TextInput
+              value={query}
+              onChangeText={setQuery}
+              // The list was opened to search it, so typing starts at once.
+              // eslint-disable-next-line jsx-a11y/no-autofocus
+              autoFocus
+              placeholder={searchPlaceholder ?? field.label ?? labels.search}
+              placeholderTextColor={theme.colors.text.disabled}
+              accessibilityLabel={searchPlaceholder ?? field.label ?? labels.search}
+              style={[
+                theme.typography.body2,
+                {
+                  color: theme.colors.text.primary,
+                  margin: theme.spacing(1),
+                  marginBottom: 0,
+                  paddingVertical: theme.spacing(0.75),
+                  borderBottomWidth: 1,
+                  borderBottomColor: theme.colors.divider,
+                },
+              ]}
+            />
+          )}
           <ScrollView
             keyboardShouldPersistTaps="handled"
             contentContainerStyle={{ padding: theme.spacing(0.5), gap: theme.spacing(0.5) }}

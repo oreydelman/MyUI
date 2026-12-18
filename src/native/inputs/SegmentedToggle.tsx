@@ -12,6 +12,7 @@ import {
 import { duration } from '../../core/theme/tokens';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import { AppText } from '../primitives/AppText';
+import { Icon, type IconSource } from '../primitives/Icon';
 import { useTheme } from '../theme/AppThemeProvider';
 import { alpha } from '../theme/color';
 
@@ -19,7 +20,12 @@ const MIN_OPTION_WIDTH = 72;
 
 export interface SegmentedOption<TValue extends string> {
   value: TValue;
+  /** Also the option's accessible name when only the icon shows. */
   label: string;
+  /** Shown before the label, or alone with `iconOnly`. */
+  icon?: IconSource;
+  /** Shows only the icon; the label stays the accessible name. */
+  iconOnly?: boolean;
 }
 
 export interface SegmentedToggleProps<TValue extends string> extends Omit<ViewProps, 'children'> {
@@ -149,14 +155,25 @@ export const SegmentedToggle = <TValue extends string>({
                 ))}
               </View>
             ) : null}
-            <AppText
-              variant="body2"
-              weight="semibold"
-              color={isSelected ? 'primary' : 'text.secondary'}
-              numberOfLines={1}
-            >
-              {option.label}
-            </AppText>
+            <View style={[styles.content, { gap: theme.spacing(0.75) }]}>
+              {option.icon ? (
+                <Icon
+                  icon={option.icon}
+                  size={20}
+                  color={isSelected ? 'primary' : 'text.secondary'}
+                />
+              ) : null}
+              {option.iconOnly && option.icon ? null : (
+                <AppText
+                  variant="body2"
+                  weight="semibold"
+                  color={isSelected ? 'primary' : 'text.secondary'}
+                  numberOfLines={1}
+                >
+                  {option.label}
+                </AppText>
+              )}
+            </View>
           </Pressable>
         );
       })}
@@ -167,5 +184,6 @@ export const SegmentedToggle = <TValue extends string>({
 const styles = StyleSheet.create({
   track: { flexDirection: 'row', alignSelf: 'flex-start' },
   segment: { alignItems: 'center', justifyContent: 'center' },
+  content: { flexDirection: 'row', alignItems: 'center' },
   sizer: { height: 0, overflow: 'hidden', opacity: 0, alignItems: 'center' },
 });

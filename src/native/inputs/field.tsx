@@ -4,7 +4,12 @@ import { Pressable, type StyleProp, StyleSheet, View, type ViewStyle } from 'rea
 import { AppText } from '../primitives/AppText';
 import { Icon, type IconSource } from '../primitives/Icon';
 import { useTheme } from '../theme/AppThemeProvider';
-import type { NativeTheme } from '../theme/createNativeTheme';
+import type {
+  FontWeightName,
+  NativeTheme,
+  ThemeColor,
+  TypographyVariant,
+} from '../theme/createNativeTheme';
 
 /** The props every field shares: its caption, its message and its outer layout. */
 export interface FieldProps {
@@ -97,6 +102,15 @@ interface PickerFieldProps extends FieldProps {
   icon: IconSource;
   /** Shows only the value, as text, until pressed. */
   isText?: boolean;
+  /** How that text looks; by default secondary body text. */
+  textAppearance?: TextAppearance;
+}
+
+/** The look of a field shown as text (`variant="text"`), such as a title or a date in a line. */
+export interface TextAppearance {
+  variant?: TypographyVariant;
+  weight?: FontWeightName;
+  color?: ThemeColor;
 }
 
 /** A field that looks like a text input and opens a sheet when pressed. */
@@ -116,6 +130,7 @@ export const PickerField = forwardRef<ComponentRef<typeof View>, PickerFieldProp
       icon,
       size = 'medium',
       isText = false,
+      textAppearance,
     },
     ref
   ) => {
@@ -138,8 +153,15 @@ export const PickerField = forwardRef<ComponentRef<typeof View>, PickerFieldProp
           style={containerStyle}
         >
           <AppText
-            variant={isSmall ? 'body2' : 'body1'}
-            color={error ? 'error' : valueText ? 'text.secondary' : 'text.disabled'}
+            variant={textAppearance?.variant ?? (isSmall ? 'body2' : 'body1')}
+            weight={textAppearance?.weight}
+            color={
+              error
+                ? 'error'
+                : valueText
+                  ? (textAppearance?.color ?? 'text.secondary')
+                  : 'text.disabled'
+            }
             numberOfLines={1}
             style={isHovered || isOpen ? styles.underlined : undefined}
           >

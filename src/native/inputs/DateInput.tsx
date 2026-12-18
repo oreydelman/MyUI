@@ -7,7 +7,7 @@ import { useTheme } from '../theme/AppThemeProvider';
 import { CalendarDialog, CalendarPanel, type CalendarProps } from './CalendarDialog';
 import { formatDayValue, formatMonthValue, parseDateValue } from './dateValue';
 import { type Anchor, Dropdown } from './Dropdown';
-import { type FieldProps, PickerField } from './field';
+import { type FieldProps, PickerField, type TextAppearance } from './field';
 
 const MENU_WIDTH = 320;
 const MENU_HEIGHT = 380;
@@ -35,6 +35,10 @@ export interface DateInputProps extends FieldProps, CalendarProps {
   onBlur?: () => void;
   /** `dropdown` opens the calendar as a menu under the field instead of a dialog. */
   presentation?: 'dialog' | 'dropdown';
+  /** `text` shows the date as plain text until pressed, for editing in place. */
+  variant?: 'field' | 'text';
+  /** With `variant="text"`, how the date looks. */
+  textAppearance?: TextAppearance;
 }
 
 /**
@@ -62,6 +66,8 @@ export const DateInput = forwardRef<ComponentRef<typeof View>, DateInputProps>(
       dialogTitle,
       onBlur,
       presentation = 'dialog',
+      variant = 'field',
+      textAppearance,
       ...field
     },
     ref
@@ -118,6 +124,8 @@ export const DateInput = forwardRef<ComponentRef<typeof View>, DateInputProps>(
           isOpen={isOpen}
           onPress={open}
           icon="calendar-outline"
+          isText={variant === 'text'}
+          textAppearance={textAppearance}
         />
         {isOpen && presentation === 'dropdown' && anchor && (
           <Dropdown anchor={anchor} close={close} width={MENU_WIDTH} maxHeight={MENU_HEIGHT}>

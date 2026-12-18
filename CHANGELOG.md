@@ -6,6 +6,21 @@ history; where no reason was recorded, none is given.
 
 ## Unreleased
 
+## 0.13.0 (2026-12-18)
+
+- Added: `SideSheet` (native), a panel that slides in from the reading start over the page, with a
+  title, a second line, a close button, an optional footer and a full-screen mode. It closes on
+  the backdrop, Back and a drag toward its edge, and the page under it keeps its scroll position.
+  It shares the drawer's slide and drag (now in `shell/drawerMotion.ts`). Why: Or wants the
+  original of a file under review beside the values, never in a bottom sheet.
+- Added: `DateInput` takes `variant="text"`, like `SelectInput`: the date shows as plain text until
+  pressed. Both take `textAppearance` (`variant`, `weight`, `color`) for how that text looks, such as
+  a value in a line or a form. Why: values are plain text until tapped, with no outlined boxes.
+- Added: `SelectInput` takes `searchable` (with `presentation="dropdown"`): a box at the top of the
+  menu narrows the list as you type. Why: long lists such as insurers stay a menu under the field.
+- Added: `SegmentedToggle` options take `icon`, and `iconOnly` to show only the icon with the label as
+  the accessible name. Why: the timeline and list switch on a phone.
+
 ## 0.12.1 (2026-12-18)
 
 - Fixed: on the web a phone sheet (`AppDialog` on a small screen, and the `ActionMenu` sheet) capped

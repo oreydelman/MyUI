@@ -1,0 +1,84 @@
+import { fireEvent, screen } from '@testing-library/react-native';
+import { View } from 'react-native';
+
+import { DateInput, SelectInput } from '../../src/native/inputs';
+import { AppText } from '../../src/native/primitives';
+import { SideSheet } from '../../src/native/shell';
+import { renderNative, setViewport } from './utils';
+
+beforeEach(() => setViewport(390));
+
+describe('SideSheet', () => {
+  it('shows its title and content, and closes from its button', async () => {
+    const onClose = jest.fn();
+    await renderNative(
+      <SideSheet isOpen onClose={onClose} title="Original file" subtitle="scan.pdf">
+        <AppText>page one</AppText>
+      </SideSheet>
+    );
+
+    expect(screen.getByText('Original file')).toBeOnTheScreen();
+    expect(screen.getByText('scan.pdf')).toBeOnTheScreen();
+    expect(screen.getByText('page one')).toBeOnTheScreen();
+
+    fireEvent.press(screen.getByRole('button', { name: 'Close' }));
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it('renders nothing while closed', async () => {
+    await renderNative(
+      <SideSheet isOpen={false} onClose={() => {}} title="Original file">
+        <AppText>page one</AppText>
+      </SideSheet>
+    );
+
+    expect(screen.queryByText('page one')).not.toBeOnTheScreen();
+  });
+});
+
+describe('DateInput as text', () => {
+  it('shows the date as plain text, in the look it is given', async () => {
+    await renderNative(
+      <DateInput
+        variant="text"
+        textAppearance={{ variant: 'body2', color: 'text.primary' }}
+        value="2026-10-04"
+        onChange={() => {}}
+        formatValue={() => '04.10.2026'}
+        presentation="dropdown"
+        label="Date"
+      />
+    );
+
+    expect(screen.getByText('04.10.2026')).toBeOnTheScreen();
+    expect(screen.queryByTestId('bottom-sheet')).not.toBeOnTheScreen();
+  });
+});
+
+describe('SelectInput search', () => {
+  it('narrows the dropdown list as you type', async () => {
+    const measure = jest
+      .spyOn(View.prototype as unknown as { measureInWindow: () => void }, 'measureInWindow')
+      .mockImplementation(((cb: (x: number, y: number, w: number, h: number) => void) =>
+        cb(20, 100, 300, 56)) as never);
+    await renderNative(
+      <SelectInput
+        label="Insurer"
+        presentation="dropdown"
+        searchable
+        value={null}
+        onChange={() => {}}
+        options={[
+          { value: 'a', label: 'Harel' },
+          { value: 'b', label: 'Migdal' },
+        ]}
+      />
+    );
+    await fireEvent.press(screen.getByRole('button', { name: 'Insurer' }));
+    await fireEvent.changeText(screen.getByPlaceholderText('Insurer'), 'mig');
+
+    expect(screen.queryByText('Harel')).not.toBeOnTheScreen();
+    expect(screen.getByText('Migdal')).toBeOnTheScreen();
+    measure.mockRestore();
+  });
+});
