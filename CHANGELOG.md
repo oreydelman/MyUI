@@ -6,6 +6,19 @@ history; where no reason was recorded, none is given.
 
 ## Unreleased
 
+## 0.12.0 (2026-12-17)
+
+- Added: `useBackLayer(active, back)` and `leaveBackLayers(then)` (native entry). While a view
+  inside a page is open (a form's later step, an expanded row, an editor), the phone's Back calls
+  `back` instead of leaving the page, one layer per press, newest first. On native it adds an
+  Android `BackHandler` listener; on the web (Chrome on Android) one shared stack keeps a single
+  extra history entry while anything is open. Leave a page from the app with `leaveBackLayers` so
+  that entry goes first. Why: Or wants Back to step back one level everywhere, never to drop out of
+  a form from step 3.
+- Changed: `ActionMenu`, `AppDialog` (and its sheet), the field dropdowns of `SelectInput` and
+  `DateInput`, and the native `Drawer` now close on Back on the web too. Native already did, through
+  `Modal`.
+
 ## 0.11.0 (2026-12-17)
 
 - Added: the native phone drawer (`AppShell`, `Drawer`) can be swiped. A sideways swipe from just

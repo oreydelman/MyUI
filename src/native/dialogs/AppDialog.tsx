@@ -16,6 +16,7 @@ import {
 
 import { useLabels } from '../../core/labels/MyUIProvider';
 import { useIsSmallScreen } from '../hooks/breakpoints';
+import { useBackLayer } from '../hooks/useBackLayer';
 import { useInsets } from '../hooks/useInsets';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import { AppText } from '../primitives/AppText';
@@ -153,6 +154,8 @@ export const AppDialog = ({
   const insets = useInsets();
   const reduceMotion = useReducedMotion();
   const isSheet = useIsSmallScreen() && !forceDialog;
+
+  useBackLayer(isOpen, closeDialog, { native: false });
   const direction = getDirectionProps(theme.direction);
   const surface = {
     backgroundColor: theme.colors.background.paper,

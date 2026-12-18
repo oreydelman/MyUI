@@ -72,6 +72,7 @@ Icons are Ionicons names, or a function `({ color, size }) => node` (`IconSource
 | `useUndoableAction`                                   | optimistic delete with undo       |
 | `useReducedMotion`                                    | before any animation              |
 | `useInsets`                                           | safe-area padding                 |
+| `useBackLayer`, `leaveBackLayers`                     | phone Back closes what is open    |
 | `isNavItemActive`, `findActiveItem`                   | custom navigation                 |
 
 ## Shell

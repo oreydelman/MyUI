@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Modal, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { useLabels } from '../../core/labels/MyUIProvider';
+import { useBackLayer } from '../hooks/useBackLayer';
 import { useTheme } from '../theme/AppThemeProvider';
 import { getDirectionProps } from '../theme/directionProps';
 
@@ -38,6 +39,8 @@ export const Dropdown = ({ anchor, close, width, maxHeight, children }: Dropdown
   const above = anchor.y - GAP - WINDOW_MARGIN;
   const opensAbove = below < Math.min(maxHeight, 180) && above > below;
   const start = theme.direction === 'rtl' ? anchor.x + anchor.width - width : anchor.x;
+
+  useBackLayer(true, close, { native: false });
 
   return (
     <Modal visible transparent animationType="none" onRequestClose={close} statusBarTranslucent>

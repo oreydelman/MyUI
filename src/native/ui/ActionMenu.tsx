@@ -4,6 +4,7 @@ import { Modal, Pressable, StyleSheet, useWindowDimensions, View } from 'react-n
 import { useLabels } from '../../core/labels/MyUIProvider';
 import { floatingBorderColor } from '../../core/theme/tokens';
 import { AppDialog, DialogContent, useDialogVariant } from '../dialogs/AppDialog';
+import { useBackLayer } from '../hooks/useBackLayer';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import { AppText } from '../primitives/AppText';
 import { Divider } from '../primitives/Divider';
@@ -171,6 +172,8 @@ const MenuPopover = ({
   const centered = anchor.x + anchor.width / 2 - (width ?? POPOVER_MIN_WIDTH) / 2;
   const maxLeft = window.width - WINDOW_MARGIN - (width ?? POPOVER_MIN_WIDTH);
   const left = Math.max(WINDOW_MARGIN, Math.min(centered, maxLeft));
+
+  useBackLayer(true, onClose, { native: false });
 
   return (
     <Modal

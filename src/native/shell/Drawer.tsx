@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Animated, Easing, Modal, PanResponder, Pressable, StyleSheet, View } from 'react-native';
 
 import { useLabels } from '../../core/labels/MyUIProvider';
+import { useBackLayer } from '../hooks/useBackLayer';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import { type ColorModeStorage, useTheme } from '../theme/AppThemeProvider';
 import { getDirectionProps } from '../theme/directionProps';
@@ -201,6 +202,8 @@ export const Drawer = ({
     reduceMotion,
     onClose,
   });
+
+  useBackLayer(isOpen, onClose, { native: false });
 
   const context = useMemo(
     () => ({ expanded: true, isDrawer: true, closeDrawer: onClose }),

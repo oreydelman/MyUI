@@ -87,3 +87,16 @@
 - **Storybook** rather than Ladle: toolbar globals handle mode, direction and brand.
 - **ESLint 9 flat config** with Lyra's rules (Lyra is on the end-of-life ESLint 8). `no-explicit-any`
   is an error here, and lint also forbids `@/` imports, i18n libraries and hex colors in components.
+
+## Phone Back
+
+- **Back closes one layer per press, newest first.** A menu, a sheet, a dialog, an expanded row or a
+  form's later step is a layer; Back leaves the page only when none is open.
+- **The web keeps one extra history entry, not one per layer.** The browser tells a page about Back
+  only after going back, so while anything is open the page keeps a copy of its own entry on top
+  and puts it back after each press while more is open. One entry per layer would leave dead
+  entries behind whenever the app closes a layer itself, since a page cannot remove history.
+- **One stack for the whole app.** Separate listeners would each close their view on the same
+  press.
+- **Leaving from the app goes through `leaveBackLayers`.** A router `back()` or `replace()` while the
+  copy is on top would land on the copy or replace it, leaving the page reachable again by Back.
