@@ -6,6 +6,13 @@ history; where no reason was recorded, none is given.
 
 ## Unreleased
 
+## 0.12.1 (2026-12-18)
+
+- Fixed: on the web a phone sheet (`AppDialog` on a small screen, and the `ActionMenu` sheet) capped
+  itself at 92% of its own height, so its last 8% was cut off and a strip of the page showed below
+  it. The cap now sits on the sheet's frame, measured against the screen. The sheet's bottom padding
+  is a little smaller. Why: Or saw a gap under the one-item menu sheet on his phone.
+
 ## 0.12.0 (2026-12-17)
 
 - Added: `useBackLayer(active, back)` and `leaveBackLayers(then)` (native entry). While a view

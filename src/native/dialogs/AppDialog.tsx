@@ -122,7 +122,7 @@ const SheetEntrance = ({ children }: { children: ReactNode }) => {
   }, [offset, reduceMotion, theme.duration.base]);
 
   return (
-    <Animated.View style={[styles.shrink, { transform: [{ translateY: offset }] }]}>
+    <Animated.View style={[styles.sheetFrame, { transform: [{ translateY: offset }] }]}>
       {children}
     </Animated.View>
   );
@@ -201,7 +201,7 @@ export const AppDialog = ({
                     borderTopLeftRadius: theme.radius.dialog,
                     borderTopRightRadius: theme.radius.dialog,
                     paddingHorizontal: theme.spacing(2),
-                    paddingBottom: theme.spacing(3) + insets.bottom,
+                    paddingBottom: theme.spacing(2) + insets.bottom,
                   },
                   style,
                 ]}
@@ -251,7 +251,10 @@ const styles = StyleSheet.create({
   shrink: { flexShrink: 1 },
   sheetPosition: { justifyContent: 'flex-end' },
   dialogPosition: { justifyContent: 'center', alignItems: 'center' },
-  sheet: { width: '100%', maxHeight: '92%', flexShrink: 1 },
+  // The cap sits on the frame, measured against the screen. On the sheet itself it was a share of
+  // the sheet's own height on the web: the last 8% was cut and a strip of the page showed below.
+  sheetFrame: { flexShrink: 1, maxHeight: '92%' },
+  sheet: { width: '100%', flexShrink: 1 },
   handle: { width: 36, height: 4, borderRadius: 2, alignSelf: 'center', marginTop: 12 },
   dialog: { width: '100%', maxHeight: '92%' },
   header: { flexDirection: 'row', alignItems: 'center' },
