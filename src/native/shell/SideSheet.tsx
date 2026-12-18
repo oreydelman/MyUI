@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { type ReactNode, useEffect, useRef } from 'react';
 import { Animated, Modal, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { useLabels } from '../../core/labels/MyUIProvider';
@@ -8,11 +8,17 @@ import { AppText } from '../primitives/AppText';
 import { IconButton } from '../primitives/IconButton';
 import { useTheme } from '../theme/AppThemeProvider';
 import { getDirectionProps } from '../theme/directionProps';
+import { useDrawer } from './DrawerContext';
 import { useCloseDrag, useDrawerTransition } from './drawerMotion';
 
 export interface SideSheetProps {
   isOpen: boolean;
   onClose: () => void;
+  /**
+   * Opens the sheet with a swipe from just inside the start edge, the swipe that otherwise opens
+   * the shell's drawer, while this sheet is on screen. Needs an `AppShell`.
+   */
+  onOpen?: () => void;
   title: string;
   /** A second line under the title, such as a file name. */
   subtitle?: string;
@@ -27,10 +33,28 @@ export interface SideSheetProps {
 
 const PHONE_SHARE = 0.86;
 
+/** Takes the shell's edge swipe for as long as an `onOpen` is given. */
+const useEdgeSwipeOpen = (onOpen: (() => void) | undefined) => {
+  const { claimEdgeSwipe } = useDrawer();
+  const latest = useRef(onOpen);
+  latest.current = onOpen;
+  const isClaiming = onOpen !== undefined;
+
+  useEffect(() => {
+    if (!isClaiming) {
+      return;
+    }
+
+    return claimEdgeSwipe(() => latest.current?.());
+  }, [isClaiming, claimEdgeSwipe]);
+};
+
 /**
  * A panel that slides in from the reading start, over the page, for looking at something beside
  * what it belongs to (the original of a file under review). Closes on the backdrop, the close
- * button, Back and a drag back toward its edge. The page under it keeps its scroll position.
+ * button, Back and a drag back toward its edge, which it follows. With `onOpen`, a swipe from just
+ * inside the start edge opens it (in place of the drawer). The page under it keeps its scroll
+ * position.
  *
  * @example
  * <SideSheet isOpen={open} onClose={close} title="Original file" subtitle={name}>…</SideSheet>
@@ -38,6 +62,7 @@ const PHONE_SHARE = 0.86;
 export const SideSheet = ({
   isOpen,
   onClose,
+  onOpen,
   title,
   subtitle,
   children,
@@ -57,6 +82,7 @@ export const SideSheet = ({
   const closeDrag = useCloseDrag({ progress, width, isRtl, reduceMotion, onClose });
 
   useBackLayer(isOpen, onClose, { native: false });
+  useEdgeSwipeOpen(onOpen);
 
   if (!isMounted) {
     return null;

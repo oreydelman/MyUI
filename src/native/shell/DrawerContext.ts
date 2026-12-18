@@ -7,6 +7,11 @@ export interface DrawerControls {
   /** Does nothing while the drawer is unavailable. */
   openDrawer: () => void;
   closeDrawer: () => void;
+  /**
+   * Lets a screen take the phone's edge swipe while it is shown, for a side sheet of its own.
+   * Returns the release. Outside an `AppShell` it does nothing.
+   */
+  claimEdgeSwipe: (onOpen: () => void) => () => void;
 }
 
 export const DrawerContext = createContext<DrawerControls>({
@@ -14,6 +19,7 @@ export const DrawerContext = createContext<DrawerControls>({
   isOpen: false,
   openDrawer: () => {},
   closeDrawer: () => {},
+  claimEdgeSwipe: () => () => {},
 });
 
 /**

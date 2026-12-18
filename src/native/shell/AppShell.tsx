@@ -1,4 +1,4 @@
-import { type ReactNode, useMemo, useState } from 'react';
+import { type ReactNode, useCallback, useMemo, useState } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { PageHeaderProvider } from '../../core/pageHeader/PageHeaderContext';
@@ -55,8 +55,16 @@ const useDrawerState = (isAvailable: boolean, pathname: string) => {
     () => ({ open: () => setIsOpen(true), close: () => setIsOpen(false) }),
     []
   );
+  // The newest claim wins; releasing an older one leaves a newer one in place.
+  const [edgeClaim, setEdgeClaim] = useState<{ onOpen: () => void } | null>(null);
+  const claimEdgeSwipe = useCallback((onOpen: () => void) => {
+    const claim = { onOpen };
+    setEdgeClaim(claim);
 
-  return useMemo(
+    return () => setEdgeClaim(current => (current === claim ? null : current));
+  }, []);
+
+  const controls = useMemo(
     () => ({
       isAvailable,
       isOpen: isAvailable && isOpen,
@@ -66,14 +74,18 @@ const useDrawerState = (isAvailable: boolean, pathname: string) => {
         }
       },
       closeDrawer: actions.close,
+      claimEdgeSwipe,
     }),
-    [isAvailable, isOpen, actions]
+    [isAvailable, isOpen, actions, claimEdgeSwipe]
   );
+
+  return { ...controls, controls, edgeClaim };
 };
 
 /**
  * The whole application frame, driven by any router. Below 900 points: header, screen, bottom bar
- * and drawer, which also opens with a swipe from just inside the start edge. From 900: a collapsible side panel, header and screen. Includes the page header
+ * and drawer, which also opens with a swipe from just inside the start edge (a screen can take
+ * that swipe for its own side sheet, see `SideSheet`'s `onOpen`). From 900: a collapsible side panel, header and screen. Includes the page header
  * provider.
  *
  * @example
@@ -105,18 +117,19 @@ export const AppShell = ({
   const drawer = useDrawerState(isSmallScreen && drawerSections.length > 0, pathname);
   const { storage, storageKey, ...shared } = sidebar ?? {};
   const { width: screenWidth } = useWindowDimensions();
+  const { edgeClaim } = drawer;
   const openSwipe = useOpenSwipe({
-    isEnabled: drawer.isAvailable && !drawer.isOpen,
+    isEnabled: edgeClaim !== null || (drawer.isAvailable && !drawer.isOpen),
     isRtl: theme.direction === 'rtl',
     screenWidth,
-    onOpen: drawer.openDrawer,
+    onOpen: edgeClaim?.onOpen ?? drawer.openDrawer,
   });
 
   // The screen keeps its place in the tree in both layouts, so rotating never remounts it.
   return (
     <PageHeaderProvider>
       <BackActionProvider>
-        <DrawerContext.Provider value={drawer}>
+        <DrawerContext.Provider value={drawer.controls}>
           <View style={[styles.shell, { backgroundColor: theme.colors.background.default }]}>
             {!isSmallScreen && (
               <Sidebar

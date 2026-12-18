@@ -13,6 +13,9 @@ history; where no reason was recorded, none is given.
   the backdrop, Back and a drag toward its edge, and the page under it keeps its scroll position.
   It shares the drawer's slide and drag (now in `shell/drawerMotion.ts`). Why: Or wants the
   original of a file under review beside the values, never in a bottom sheet.
+- Added: `SideSheet` takes `onOpen`. While it is given, the swipe from just inside the start edge
+  opens this sheet instead of the shell's drawer (through `useDrawer().claimEdgeSwipe`), with the
+  same gap left to Android's back gesture. Why: Or wants to swipe the file in and out with a finger.
 - Added: `DateInput` takes `variant="text"`, like `SelectInput`: the date shows as plain text until
   pressed. Both take `textAppearance` (`variant`, `weight`, `color`) for how that text looks, such as
   a value in a line or a form. Why: values are plain text until tapped, with no outlined boxes.

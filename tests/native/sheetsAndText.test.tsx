@@ -4,6 +4,7 @@ import { View } from 'react-native';
 import { DateInput, SelectInput } from '../../src/native/inputs';
 import { AppText } from '../../src/native/primitives';
 import { SideSheet } from '../../src/native/shell';
+import { DrawerContext } from '../../src/native/shell/DrawerContext';
 import { renderNative, setViewport } from './utils';
 
 beforeEach(() => setViewport(390));
@@ -23,6 +24,38 @@ describe('SideSheet', () => {
 
     fireEvent.press(screen.getByRole('button', { name: 'Close' }));
     expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it('takes the edge swipe while it has onOpen, and gives it back when it goes', async () => {
+    const release = jest.fn();
+    let claimed: (() => void) | undefined;
+    const claimEdgeSwipe = jest.fn((onOpen: () => void) => {
+      claimed = onOpen;
+
+      return release;
+    });
+    const onOpen = jest.fn();
+    const drawer = {
+      isAvailable: true,
+      isOpen: false,
+      openDrawer: () => {},
+      closeDrawer: () => {},
+      claimEdgeSwipe,
+    };
+    const { unmount } = await renderNative(
+      <DrawerContext.Provider value={drawer}>
+        <SideSheet isOpen={false} onClose={() => {}} onOpen={onOpen} title="Original file">
+          <AppText>page one</AppText>
+        </SideSheet>
+      </DrawerContext.Provider>
+    );
+
+    expect(claimEdgeSwipe).toHaveBeenCalledTimes(1);
+    claimed?.();
+    expect(onOpen).toHaveBeenCalledTimes(1);
+
+    await unmount();
+    expect(release).toHaveBeenCalledTimes(1);
   });
 
   it('renders nothing while closed', async () => {
