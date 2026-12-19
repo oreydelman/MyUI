@@ -6,6 +6,12 @@ history; where no reason was recorded, none is given.
 
 ## Unreleased
 
+## 0.13.1 (2026-12-19)
+
+- Added: `fill="paper"` on `Input`, `SelectInput`, `DateInput` and the other picker fields draws the
+  box on the card surface instead of the tinted field fill. Why: Terra's add-health-record form
+  puts bordered white fields on the page, with their labels above them.
+
 ## 0.13.0 (2026-12-18)
 
 - Added: `SideSheet` (native), a panel that slides in from the reading start over the page, with a

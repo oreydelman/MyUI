@@ -20,6 +20,11 @@ export interface FieldProps {
   containerStyle?: StyleProp<ViewStyle>;
   /** `small` is a 38 point box with the label above it, for dense forms. Default `medium`. */
   size?: 'small' | 'medium';
+  /**
+   * The box's fill. `input` (default) is the tinted field fill; `paper` is the card surface, for
+   * a form whose fields stand on the page with a border and a label above them.
+   */
+  fill?: 'input' | 'paper';
 }
 
 interface FieldState {
@@ -27,6 +32,7 @@ interface FieldState {
   hasError: boolean;
   isDisabled: boolean;
   isSmall?: boolean;
+  fill?: 'input' | 'paper';
 }
 
 const SMALL_HEIGHT = 38;
@@ -49,7 +55,7 @@ export const SmallFieldLabel = ({ label, hasError }: { label?: string; hasError:
 
 export const getFieldBoxStyle = (
   theme: NativeTheme,
-  { isActive, hasError, isDisabled, isSmall }: FieldState
+  { isActive, hasError, isDisabled, isSmall, fill = 'input' }: FieldState
 ): ViewStyle => ({
   flexDirection: 'row',
   alignItems: 'center',
@@ -63,7 +69,12 @@ export const getFieldBoxStyle = (
     : isActive
       ? theme.colors.primary.main
       : theme.colors.divider,
-  backgroundColor: isActive ? theme.colors.surface.inputFocus : theme.colors.surface.input,
+  backgroundColor:
+    fill === 'paper'
+      ? theme.colors.background.paper
+      : isActive
+        ? theme.colors.surface.inputFocus
+        : theme.colors.surface.input,
   opacity: isDisabled ? 0.6 : 1,
 });
 
@@ -131,6 +142,7 @@ export const PickerField = forwardRef<ComponentRef<typeof View>, PickerFieldProp
       size = 'medium',
       isText = false,
       textAppearance,
+      fill,
     },
     ref
   ) => {
@@ -188,6 +200,7 @@ export const PickerField = forwardRef<ComponentRef<typeof View>, PickerFieldProp
             hasError: Boolean(error),
             isDisabled: disabled,
             isSmall,
+            fill,
           })}
         >
           {startAdornment}

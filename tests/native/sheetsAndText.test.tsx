@@ -2,6 +2,7 @@ import { fireEvent, screen } from '@testing-library/react-native';
 import { View } from 'react-native';
 
 import { DateInput, SelectInput } from '../../src/native/inputs';
+import { getFieldBoxStyle } from '../../src/native/inputs/field';
 import { AppText } from '../../src/native/primitives';
 import { SideSheet } from '../../src/native/shell';
 import { DrawerContext } from '../../src/native/shell/DrawerContext';
@@ -113,5 +114,30 @@ describe('SelectInput search', () => {
     expect(screen.queryByText('Harel')).not.toBeOnTheScreen();
     expect(screen.getByText('Migdal')).toBeOnTheScreen();
     measure.mockRestore();
+  });
+});
+
+describe('field fill', () => {
+  it('draws the box on the card surface with fill="paper"', () => {
+    const theme = {
+      colors: {
+        error: { main: 'red' },
+        primary: { main: 'green' },
+        divider: 'grey',
+        background: { paper: 'white' },
+        surface: { input: 'tint', inputFocus: 'tint2' },
+      },
+      sizes: { inputHeight: 52 },
+      radius: { control: 8 },
+      spacing: (n: number) => n * 8,
+    } as never;
+
+    expect(
+      getFieldBoxStyle(theme, { isActive: false, hasError: false, isDisabled: false }).backgroundColor
+    ).toBe('tint');
+    expect(
+      getFieldBoxStyle(theme, { isActive: true, hasError: false, isDisabled: false, fill: 'paper' })
+        .backgroundColor
+    ).toBe('white');
   });
 });

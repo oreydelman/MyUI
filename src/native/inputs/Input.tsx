@@ -48,6 +48,7 @@ export const Input: ForwardRefExoticComponent<InputProps & RefAttributes<TextInp
         helperText,
         containerStyle,
         size = 'medium',
+        fill,
         startAdornment,
         endAdornment,
         style,
@@ -82,6 +83,7 @@ export const Input: ForwardRefExoticComponent<InputProps & RefAttributes<TextInp
                 hasError: Boolean(error),
                 isDisabled: !editable,
                 isSmall,
+                fill,
               }),
               multiline && { paddingVertical: theme.spacing(1) },
             ]}
