@@ -411,8 +411,12 @@ describe('MonthSelector', () => {
 });
 
 describe('DaySelector', () => {
-  it('steps through local days and opens the calendar', async () => {
+  it('steps through local days and opens the calendar as a menu', async () => {
     const onChange = jest.fn();
+    const measure = jest
+      .spyOn(View.prototype as unknown as { measureInWindow: () => void }, 'measureInWindow')
+      .mockImplementation(((cb: (x: number, y: number, w: number, h: number) => void) =>
+        cb(20, 100, 160, 32)) as never);
     await renderNative(
       <DaySelector
         value="2026-03-01"
@@ -429,7 +433,10 @@ describe('DaySelector', () => {
     expect(onChange).toHaveBeenLastCalledWith('2026-03-02');
 
     await fireEvent.press(button('Open calendar: 01/03/2026'));
+    expect(screen.queryByTestId('bottom-sheet')).not.toBeOnTheScreen();
     await fireEvent.press(button('27/03/2026'));
     expect(onChange).toHaveBeenLastCalledWith('2026-03-27');
+    expect(screen.queryByText('27')).not.toBeOnTheScreen();
+    measure.mockRestore();
   });
 });

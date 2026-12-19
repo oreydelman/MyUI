@@ -1,13 +1,17 @@
-import { type ComponentRef, forwardRef, useState } from 'react';
-import { Pressable, StyleSheet, View, type ViewProps } from 'react-native';
+import { type ComponentRef, forwardRef, useRef, useState } from 'react';
+import { Pressable, ScrollView, StyleSheet, View, type ViewProps } from 'react-native';
 
 import { useLabels } from '../../core/labels/MyUIProvider';
 import { AppText } from '../primitives/AppText';
 import { Icon } from '../primitives/Icon';
 import { IconButton } from '../primitives/IconButton';
 import { useTheme } from '../theme/AppThemeProvider';
-import { CalendarDialog, type CalendarProps } from './CalendarDialog';
+import { CalendarPanel, type CalendarProps } from './CalendarDialog';
 import { addDays, formatDayValue, isDayOutOfRange } from './dateValue';
+import { type Anchor, Dropdown } from './Dropdown';
+
+const MENU_WIDTH = 320;
+const MENU_HEIGHT = 380;
 
 export interface DaySelectorProps extends Omit<ViewProps, 'children'>, CalendarProps {
   /** `YYYY-MM-DD`. */
@@ -22,7 +26,7 @@ export interface DaySelectorProps extends Omit<ViewProps, 'children'>, CalendarP
 }
 
 /**
- * Steps through days with arrows, or jumps to one from a calendar.
+ * Steps through days with arrows, or jumps to one from a calendar that opens as a menu under the date.
  *
  * @example
  * <DaySelector value={day} onChange={setDay} />
@@ -45,10 +49,20 @@ export const DaySelector = forwardRef<ComponentRef<typeof View>, DaySelectorProp
   ) => {
     const theme = useTheme();
     const labels = useLabels();
-    const [isOpen, setIsOpen] = useState(false);
+    const [anchor, setAnchor] = useState<Anchor>();
+    const labelRef = useRef<ComponentRef<typeof View>>(null);
     const previous = addDays(value, -1);
     const next = addDays(value, 1);
     const text = formatLabel(value);
+
+    // The menu is placed from the date's position, so it is measured before it opens.
+    const open = () => {
+      labelRef.current?.measureInWindow((x, y, width, height) =>
+        setAnchor({ x, y, width, height })
+      );
+    };
+
+    const close = () => setAnchor(undefined);
 
     return (
       <View
@@ -58,7 +72,8 @@ export const DaySelector = forwardRef<ComponentRef<typeof View>, DaySelectorProp
           styles.row,
           {
             paddingHorizontal: theme.spacing(0.5),
-            borderRadius: theme.radius.pill,
+            // Lyra's 20: a softer end than a full pill on a row this tall.
+            borderRadius: theme.radius.dialog,
             borderColor: theme.colors.divider,
           },
           style,
@@ -75,7 +90,8 @@ export const DaySelector = forwardRef<ComponentRef<typeof View>, DaySelectorProp
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={`${labels.openCalendar}: ${text}`}
-          onPress={() => setIsOpen(true)}
+          ref={labelRef}
+          onPress={open}
           style={({ pressed }) => [
             styles.label,
             {
@@ -100,21 +116,24 @@ export const DaySelector = forwardRef<ComponentRef<typeof View>, DaySelectorProp
           onPress={() => onChange(next)}
           disabled={isDayOutOfRange(next, undefined, maxDate)}
         />
-        {isOpen && (
-          <CalendarDialog
-            title={labels.openCalendar}
-            closeDialog={() => setIsOpen(false)}
-            value={value}
-            minDate={minDate}
-            maxDate={maxDate}
-            weekStartsOn={weekStartsOn}
-            formatMonthName={formatMonthName}
-            formatWeekdayName={formatWeekdayName}
-            onSelect={day => {
-              onChange(day);
-              setIsOpen(false);
-            }}
-          />
+        {anchor && (
+          <Dropdown anchor={anchor} close={close} width={MENU_WIDTH} maxHeight={MENU_HEIGHT}>
+            <ScrollView contentContainerStyle={{ padding: theme.spacing(1) }}>
+              <CalendarPanel
+                isMenu
+                value={value}
+                minDate={minDate}
+                maxDate={maxDate}
+                weekStartsOn={weekStartsOn}
+                formatMonthName={formatMonthName}
+                formatWeekdayName={formatWeekdayName}
+                onSelect={day => {
+                  onChange(day);
+                  close();
+                }}
+              />
+            </ScrollView>
+          </Dropdown>
         )}
       </View>
     );

@@ -18,6 +18,7 @@ import {
   CardGrid,
   ClickableCard,
   EditableText,
+  EditDeleteButtons,
   ExpandableSection,
   FileDropZone,
   FilterChips,
@@ -181,6 +182,17 @@ const Chips = () => {
 export const ChipsStory: StoryObj = {
   name: 'FilterChips, QuickPickChip, MetricChip, InfoTooltip',
   render: () => <Chips />,
+};
+
+export const EditDeleteButtonsStory: StoryObj = {
+  name: 'EditDeleteButtons',
+  render: () => (
+    <Column spacing={1}>
+      <EditDeleteButtons onEdit={() => undefined} onDelete={() => undefined} />
+      <EditDeleteButtons onDelete={() => undefined} />
+      <EditDeleteButtons disabled onEdit={() => undefined} onDelete={() => undefined} />
+    </Column>
+  ),
 };
 
 export const ActionFabStory: StoryObj = {

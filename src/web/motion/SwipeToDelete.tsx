@@ -14,6 +14,7 @@ import {
 import type { ReactNode } from 'react';
 
 import { useLabels } from '../../core/labels/MyUIProvider';
+import { swipeDeleteColor, swipeDeleteTextColor } from '../../core/theme/tokens';
 import { duration } from '../theme/tokens';
 import { mergeSx } from '../utils/sx';
 
@@ -75,9 +76,10 @@ export const SwipeToDelete = ({
           sx={{
             display: 'flex',
             flex: 1,
+            alignItems: 'center',
             justifyContent: 'flex-end',
-            bgcolor: 'error.main',
-            color: 'error.contrastText',
+            bgcolor: swipeDeleteColor,
+            color: swipeDeleteTextColor,
           }}
         >
           <ButtonBase
@@ -87,11 +89,12 @@ export const SwipeToDelete = ({
             sx={{
               gap: 0.5,
               px: 2,
+              py: 1.5,
               '&:hover': { backgroundColor: alpha(theme.palette.common.black, 0.1) },
             }}
           >
             <DeleteIcon />
-            <Typography variant="caption" fontWeight={500}>
+            <Typography variant="caption" fontSize={11} fontWeight={500}>
               {label ?? labels.swipeToDelete}
             </Typography>
           </ButtonBase>
