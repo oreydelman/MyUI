@@ -154,7 +154,7 @@ resolver, don't also pass `required` / `rules`.
 | `ToggleGroup`       | 2–4 short options, controlled (no form)    | `options: { value, label, icon?, color? }[]`, `value`, `onChange`                                                    | form fields (`RHFToggleGroup`)                |
 | `RHFToggleGroup`    | 2–4 short options                          | `name`, `options: { value, label, icon?, color? }[]`                                                                 | view switching                                |
 | `RHFIconPicker`     | storing an icon name                       | `name`, `icons: Record<string, Icon>`                                                                                |                                               |
-| `SegmentedToggle`   | view options (not form data)               | `options`, `value`, `onChange`, `ariaLabel`, `equalWidth`                                                            | form values, status filters                   |
+| `SegmentedToggle`   | view options (not form data)               | `options` (`icon?`, `iconOnly?`), `value`, `onChange`, `ariaLabel`, `equalWidth`                                     | form values, status filters                   |
 | `MultiSelectChip`   | filtering by several values                | `label`, `items`, `selectedIds`, `onChange`                                                                          | form fields                                   |
 | `buildGroupedItems` | headers and dividers for `MultiSelectChip` | `(groups)`                                                                                                           |                                               |
 

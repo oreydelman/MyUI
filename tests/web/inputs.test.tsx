@@ -1,3 +1,5 @@
+import BarChartIcon from '@mui/icons-material/BarChart';
+import DonutLargeIcon from '@mui/icons-material/DonutLarge';
 import HomeIcon from '@mui/icons-material/Home';
 import PetsIcon from '@mui/icons-material/Pets';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
@@ -136,6 +138,25 @@ describe('selects and toggles', () => {
 
     expect(screen.getByRole('button', { name: 'Apple' })).toHaveAttribute('aria-pressed', 'true');
     await userEvent.click(screen.getByRole('button', { name: 'Banana' }));
+
+    expect(onChange).toHaveBeenCalledWith('b');
+  });
+
+  it('SegmentedToggle names an icon-only option by its label', async () => {
+    const onChange = vi.fn();
+    renderUI(
+      <SegmentedToggle
+        value="a"
+        onChange={onChange}
+        options={[
+          { value: 'a', label: 'Bars', icon: BarChartIcon, iconOnly: true },
+          { value: 'b', label: 'Donut', icon: DonutLargeIcon, iconOnly: true },
+        ]}
+      />
+    );
+
+    expect(screen.queryByText('Donut')).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Donut' }));
 
     expect(onChange).toHaveBeenCalledWith('b');
   });
