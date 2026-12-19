@@ -6,6 +6,10 @@ history; where no reason was recorded, none is given.
 
 ## Unreleased
 
+- Added (web): `SegmentedToggle` options take `icon`, and `iconOnly` to show only the icon with the
+  label as the accessible name, as on native since 0.13.0. Why: Lyra switches a chart between bars
+  and a donut with icons.
+
 ## 0.17.0 (2026-12-19)
 
 Lyra moves its trend badge, quick-pick pills and month selector to MyUI. MyUI takes Lyra's look,

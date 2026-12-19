@@ -1,3 +1,5 @@
+import BarChartIcon from '@mui/icons-material/BarChart';
+import DonutLargeIcon from '@mui/icons-material/DonutLarge';
 import HomeIcon from '@mui/icons-material/Home';
 import PetsIcon from '@mui/icons-material/Pets';
 import TrendingDownIcon from '@mui/icons-material/TrendingDown';
@@ -169,6 +171,27 @@ export const SegmentedToggleEqualWidthStory: StoryObj = {
 export const SegmentedToggleStory: StoryObj = {
   name: 'SegmentedToggle',
   render: () => <Segmented />,
+};
+
+const ChartView = () => {
+  const [view, setView] = useState<'bars' | 'donut'>('bars');
+
+  return (
+    <SegmentedToggle
+      ariaLabel="Chart"
+      value={view}
+      onChange={setView}
+      options={[
+        { value: 'bars', label: 'Bars', icon: BarChartIcon, iconOnly: true },
+        { value: 'donut', label: 'Donut', icon: DonutLargeIcon, iconOnly: true },
+      ]}
+    />
+  );
+};
+
+export const SegmentedToggleIconsStory: StoryObj = {
+  name: 'SegmentedToggle icons only',
+  render: () => <ChartView />,
 };
 
 const MultiSelect = () => {
