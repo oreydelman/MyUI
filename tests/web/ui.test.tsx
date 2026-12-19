@@ -14,6 +14,7 @@ import {
   CardGridSkeleton,
   ClickableCard,
   EditableText,
+  EditDeleteButtons,
   EmptyState,
   ErrorBoundary,
   ErrorFallback,
@@ -303,6 +304,26 @@ describe('cards, menus and rows', () => {
 
     await userEvent.click(screen.getByText('+12%'));
 
+    expect(onCard).not.toHaveBeenCalled();
+  });
+
+  it('EditDeleteButtons run their action without opening the card', async () => {
+    const onCard = vi.fn();
+    const onEdit = vi.fn();
+    const onDelete = vi.fn();
+
+    renderUI(
+      // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions
+      <div onClick={onCard}>
+        <EditDeleteButtons onEdit={onEdit} onDelete={onDelete} />
+      </div>
+    );
+
+    await userEvent.click(screen.getByRole('button', { name: 'Edit' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Delete' }));
+
+    expect(onEdit).toHaveBeenCalledTimes(1);
+    expect(onDelete).toHaveBeenCalledTimes(1);
     expect(onCard).not.toHaveBeenCalled();
   });
 

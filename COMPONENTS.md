@@ -46,6 +46,7 @@ Every component accepts `sx` (or the underlying MUI props) unless noted. Props w
 | a one-tap preset                                   | `QuickPickChip`                                                            |
 | a person's photo, initials or icon                 | `Avatar`                                                                   |
 | a title or name edited in place                    | `EditableText`                                                             |
+| edit and delete at the end of a card or row        | `EditDeleteButtons`                                                        |
 | to add files (drop or choose)                      | `FileDropZone`                                                             |
 | an inline explanation                              | `InfoTooltip`                                                              |
 | a floating create button on desktop                | `ActionFab`                                                                |
@@ -204,6 +205,7 @@ resolver, don't also pass `required` / `rules`.
 | `ActionFab`         | desktop floating create button                                     | `onClick` or `actions`, `buttonProps?` (e.g. a `data-*` tour hook)                                                       | mobile (`usePrimaryAction`)              |
 | `Avatar`            | a person's photo, with initials or an icon when there is none      | `src?`, `name?`, `icon?`, `color?`, `size?`, `isHighlighted?`                                                            | logos and icons (`IconFrame`)            |
 | `EditableText`      | text edited in place (click, pencil on hover)                      | `value`, `onChange`, `placeholder?`, `variant?`, `maxLength?`, `showPencil?`                                             | form fields (`TextInput`)                |
+| `EditDeleteButtons` | pencil and bin on a card; clicks never reach the card              | `onDelete`, `onEdit?`, `editLabel?`, `deleteLabel?`, `disabled?`                                                         | more than two actions (`ActionMenu`)     |
 | `FileDropZone`      | drop or choose files                                               | `onFiles`, `accept?`, `isMultiple?`, `title?`, `hint?`, `note?`, `buttonLabel?`                                          | a single "attach" button                 |
 
 ## Motion (`/motion`)

@@ -24,6 +24,11 @@ export const infoTooltipColors = {
 export const toggleThumbDuration = 220;
 
 /** The tint behind a `MetricChip`: Lyra's `${color}18` (hex 18 ≈ 9.4%). */
+/** Behind a row being swiped away: Lyra's red, the same in both color modes. */
+export const swipeDeleteColor = '#ef4444';
+export const swipeDeleteTextColor = '#ffffff';
+
+/** The tint behind a MetricChip: Lyra's ${color}18 (hex 18 ≈ 9.4%). */
 export const metricChipTint = 0x18 / 255;
 
 /** A dialog's close button: MUI's mid grey (`grey.500`), the same in both color modes. */

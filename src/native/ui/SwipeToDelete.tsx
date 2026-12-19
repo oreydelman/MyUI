@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 
 import { useLabels } from '../../core/labels/MyUIProvider';
+import { swipeDeleteColor, swipeDeleteTextColor } from '../../core/theme/tokens';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import { AppText } from '../primitives/AppText';
 import { Icon } from '../primitives/Icon';
@@ -100,7 +101,7 @@ export const SwipeToDelete = ({
           {
             gap: theme.spacing(0.5),
             paddingHorizontal: theme.spacing(2),
-            backgroundColor: theme.colors.error.main,
+            backgroundColor: swipeDeleteColor,
             opacity: x.interpolate({
               inputRange: sign === 1 ? [0, REVEAL] : [-REVEAL, 0],
               outputRange: sign === 1 ? [0, 1] : [1, 0],
@@ -109,8 +110,13 @@ export const SwipeToDelete = ({
           },
         ]}
       >
-        <Icon icon="trash-outline" color="error.contrastText" />
-        <AppText variant="caption" weight="medium" color="error.contrastText">
+        <Icon icon="trash-outline" color={swipeDeleteTextColor} />
+        <AppText
+          variant="caption"
+          weight="medium"
+          color={swipeDeleteTextColor}
+          style={styles.label}
+        >
           {text}
         </AppText>
       </Animated.View>
@@ -140,4 +146,5 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'flex-end',
   },
+  label: { fontSize: 11 },
 });

@@ -16,6 +16,8 @@ export type { ClickableCardProps } from './ClickableCard';
 export { ClickableCard } from './ClickableCard';
 export type { EditableTextProps } from './EditableText';
 export { EditableText } from './EditableText';
+export type { EditDeleteButtonsProps } from './EditDeleteButtons';
+export { EditDeleteButtons } from './EditDeleteButtons';
 export type { EmptyStateAction, EmptyStateProps } from './EmptyState';
 export { EmptyState } from './EmptyState';
 export type { ErrorBoundaryProps } from './ErrorBoundary';

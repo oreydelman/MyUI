@@ -57,7 +57,9 @@ export const DaySelector = forwardRef<ComponentRef<typeof View>, DaySelectorProp
 
     // The menu is placed from the date's position, so it is measured before it opens.
     const open = () => {
-      labelRef.current?.measureInWindow((x, y, width, height) => setAnchor({ x, y, width, height }));
+      labelRef.current?.measureInWindow((x, y, width, height) =>
+        setAnchor({ x, y, width, height })
+      );
     };
 
     const close = () => setAnchor(undefined);

@@ -5,6 +5,7 @@ import {
   PanResponder,
   type PanResponderCallbacks,
   type PanResponderGestureState,
+  Pressable,
   StyleSheet,
   View,
 } from 'react-native';
@@ -22,6 +23,7 @@ import {
   CardGridSkeleton,
   ClickableCard,
   EditableText,
+  EditDeleteButtons,
   EmptyState,
   ErrorBoundary,
   ErrorFallback,
@@ -70,6 +72,28 @@ const queryIcon = (name: string) =>
   screen.queryByTestId(`icon-${name}`, { includeHiddenElements: true });
 
 describe('menus and actions', () => {
+  it('EditDeleteButtons run their action without pressing the card', async () => {
+    const onCard = jest.fn();
+    const onEdit = jest.fn();
+    const onDelete = jest.fn();
+    await renderNative(
+      <Pressable onPress={onCard}>
+        <EditDeleteButtons onEdit={onEdit} onDelete={onDelete} />
+      </Pressable>
+    );
+
+    await fireEvent.press(screen.getByRole('button', { name: 'Edit' }), {
+      stopPropagation: jest.fn(),
+    });
+    await fireEvent.press(screen.getByRole('button', { name: 'Delete' }), {
+      stopPropagation: jest.fn(),
+    });
+
+    expect(onEdit).toHaveBeenCalledTimes(1);
+    expect(onDelete).toHaveBeenCalledTimes(1);
+    expect(onCard).not.toHaveBeenCalled();
+  });
+
   it('ActionMenu closes before running an item and explains a disabled one', async () => {
     const calls: string[] = [];
     await renderNative(

@@ -6,6 +6,15 @@ history; where no reason was recorded, none is given.
 
 ## Unreleased
 
+## 0.18.0 (2026-12-20)
+
+Lyra moves its day selector, swipe-to-delete and edit/delete buttons to MyUI.
+
+- Added: `EditDeleteButtons` (web and native), the pencil and bin at the end of a card or row. Their
+  clicks never reach the card. Why: Lyra's budget cards and account cards; generic.
+- Changed: `SwipeToDelete` takes Lyra's look on web and native: its red is `#ef4444` in both color
+  modes (was `error.main`), with white text at 11. On the web the action is centered with
+  `py: 1.5`.
 - Fixed: `DaySelector` opens its calendar as a menu under the date on every screen, on web and
   native. It was a full-screen dialog on phones (the web's responsive `DatePicker`, native's
   `CalendarDialog`). On the web it now uses `DesktopDatePicker`, so an app's `MuiDatePicker` theme
