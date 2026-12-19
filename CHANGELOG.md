@@ -6,6 +6,32 @@ history; where no reason was recorded, none is given.
 
 ## Unreleased
 
+## 0.16.0 (2026-12-19)
+
+Lyra moves its dialogs, confirmations, form fields and layout containers to MyUI. Where MyUI had
+drifted from Lyra's look, it goes back to Lyra's, which is the baseline. Screenshots of 9 Lyra
+dialogs and 3 confirmations match pixel for pixel, on desktop and phone, in English light and
+Hebrew dark.
+
+- Changed: `AppDialog` (web) has a 12px radius again (was 20) and no focus outline. The title row
+  aligns to the bottom, the close button is mid grey (`grey.500`), and the fade takes 250ms. Buttons
+  in the phone sheet are taller (`py: 1.25`). Native matches: row radius, header aligned to the
+  bottom, the same close color. Why: Lyra's dialogs look this way.
+- Changed: `ConfirmDialog` has no warning icon by default (pass `titleIcon` for one). It uses the
+  default `DialogContent` padding, and its buttons sit in a `Row` with spacing 1, `px: 2, pb: 1`.
+  Native shows no default icon either. Why: Lyra's confirmations look this way.
+- Changed: `TextInput` is wrapped in a `Column` again (spacing 0.5, at least half the width when
+  `fullWidth`), as Lyra's was. Why: Lyra's form rows are laid out around it.
+- Changed: `RHFSelect` with `fullWidth` gets `flex: 1, minWidth: 0`, so two selects share a row.
+- Changed: `RHFDatePicker` labels with `InputLabel` (was `FormLabel`) and is at least half the row
+  wide. Added: `open`, `onOpen` and `onClose` to control the calendar from outside.
+- Changed: toggle groups (web `ToggleGroup` and `RHFToggleGroup`, native `ToggleGroup`) move the thumb in 220ms. On
+  the web an option is at least 118 wide from `sm` and no longer grows to 40 high on touch screens;
+  native no longer forces a 40 height. Why: Lyra's toggles look this way; they sit in dense forms.
+- Fixed: a plain `sx` object on `ScrollableColumn` replaces its defaults key by key. Before, `pr: 0`
+  lost to the default `md` padding, so Lyra's category grid came out 8px narrower.
+- Fixed: formatting in `tests/native/sheetsAndText.test.tsx`.
+
 ## 0.15.0 (2026-12-19)
 
 - Added: `AddTile` (web and native), a dashed "add one" tile or full-width bar that sits inside the

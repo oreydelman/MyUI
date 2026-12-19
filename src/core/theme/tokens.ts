@@ -20,6 +20,12 @@ export const infoTooltipColors = {
   border: 'rgba(255, 255, 255, 0.08)',
 } as const;
 
+/** The toggle group's sliding thumb, in ms: Lyra's timing, a little slower than `duration.base`. */
+export const toggleThumbDuration = 220;
+
+/** A dialog's close button: MUI's mid grey (`grey.500`), the same in both color modes. */
+export const dialogCloseColor = '#9e9e9e';
+
 /** Motion durations in ms. */
 export const duration = { fast: 150, base: 200, slow: 300 } as const;
 

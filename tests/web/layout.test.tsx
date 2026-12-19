@@ -51,4 +51,25 @@ describe('layout primitives', () => {
 
     expect(screen.getByText('scroll')).toHaveStyle({ overflowX: 'auto', overflowY: 'auto' });
   });
+
+  it('lets a plain sx clear its responsive padding', () => {
+    // jsdom ignores @media when computing styles, so read the rules emitted for the element.
+    const cssFor = (element: HTMLElement) =>
+      [...document.querySelectorAll('style')]
+        .map(style => style.textContent ?? '')
+        .join('')
+        .split('}')
+        .filter(rule => [...element.classList].some(name => rule.includes(`.${name}`)))
+        .join('}');
+
+    renderUI(
+      <>
+        <ScrollableColumn>padded</ScrollableColumn>
+        <ScrollableColumn sx={{ pr: 0 }}>flush</ScrollableColumn>
+      </>
+    );
+
+    expect(cssFor(screen.getByText('padded'))).toMatch(/padding-right:\s*8px/);
+    expect(cssFor(screen.getByText('flush'))).not.toMatch(/padding-right:\s*8px/);
+  });
 });
