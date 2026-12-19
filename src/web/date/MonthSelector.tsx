@@ -9,7 +9,7 @@ import { useState } from 'react';
 
 import { useLabels } from '../../core/labels/MyUIProvider';
 import { Row, type RowProps } from '../layout/Row';
-import { radius, sizes } from '../theme/tokens';
+import { media } from '../theme/tokens';
 import { flipIconForRtl } from './flipIconForRtl';
 import { MonthGridPanel } from './MonthGridPanel';
 
@@ -51,7 +51,7 @@ export const MonthSelector = ({
 
   return (
     <>
-      <Row alignItems="center" justifyContent="space-between" minWidth={180} {...props}>
+      <Row alignItems="center" justifyContent="space-between" minWidth={160} {...props}>
         <IconButton
           onClick={() => onChange(previous)}
           size="small"
@@ -64,7 +64,15 @@ export const MonthSelector = ({
         <ButtonBase
           onClick={event => setAnchorEl(event.currentTarget)}
           aria-haspopup="dialog"
-          sx={{ borderRadius: radius.control, px: 0.5, minHeight: sizes.touchTarget }}
+          sx={{
+            borderRadius: 1,
+            px: 0.5,
+            py: 0.25,
+            // Keeps the label compact on touch screens; only the pressable area grows to about 40.
+            [media.coarsePointer]: {
+              '&::after': { content: '""', position: 'absolute', inset: '-6px 0' },
+            },
+          }}
         >
           <Typography variant="body1" fontWeight={600} noWrap>
             {formatLabel(value)}

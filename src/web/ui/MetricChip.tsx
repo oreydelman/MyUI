@@ -4,6 +4,7 @@ import { alpha, useTheme } from '@mui/material/styles';
 import Tooltip from '@mui/material/Tooltip';
 import { forwardRef, type MouseEvent, type ReactNode } from 'react';
 
+import { metricChipTint } from '../../core/theme/tokens';
 import { resolveThemeColor, type ThemeColor } from '../utils/color';
 import { mergeSx } from '../utils/sx';
 
@@ -36,6 +37,9 @@ export const MetricChip = forwardRef<HTMLDivElement, MetricChipProps>(
         {...props}
         icon={Icon ? <Icon /> : undefined}
         label={isLtr ? <span dir="ltr">{label}</span> : label}
+        // A chip that explains itself keeps its clicks, as on native, so it never opens the card
+        // it sits in.
+        onClickCapture={tooltip && !onClick ? event => event.stopPropagation() : undefined}
         onClick={
           onClick &&
           ((event: MouseEvent<HTMLDivElement>) => {
@@ -50,7 +54,7 @@ export const MetricChip = forwardRef<HTMLDivElement, MetricChipProps>(
             fontSize: '0.7rem',
             fontWeight: 700,
             color: resolved,
-            backgroundColor: alpha(resolved, 0.12),
+            backgroundColor: alpha(resolved, metricChipTint),
             '&.MuiChip-clickable:hover': { backgroundColor: alpha(resolved, 0.2) },
             '& .MuiChip-icon': { color: resolved, fontSize: '0.85rem', marginInlineStart: '4px' },
           },

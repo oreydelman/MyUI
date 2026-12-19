@@ -23,6 +23,9 @@ export const infoTooltipColors = {
 /** The toggle group's sliding thumb, in ms: Lyra's timing, a little slower than `duration.base`. */
 export const toggleThumbDuration = 220;
 
+/** The tint behind a `MetricChip`: Lyra's `${color}18` (hex 18 ≈ 9.4%). */
+export const metricChipTint = 0x18 / 255;
+
 /** A dialog's close button: MUI's mid grey (`grey.500`), the same in both color modes. */
 export const dialogCloseColor = '#9e9e9e';
 

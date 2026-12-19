@@ -291,6 +291,21 @@ describe('cards, menus and rows', () => {
     expect(onMetric).toHaveBeenCalledOnce();
   });
 
+  it('MetricChip with a tooltip keeps clicks from the card it sits in', async () => {
+    const onCard = vi.fn();
+
+    renderUI(
+      // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions
+      <div onClick={onCard}>
+        <MetricChip label="+12%" tooltip="vs last month" />
+      </div>
+    );
+
+    await userEvent.click(screen.getByText('+12%'));
+
+    expect(onCard).not.toHaveBeenCalled();
+  });
+
   it('InfoTooltip opens on tap on phones', async () => {
     setViewport(390);
     renderUI(<InfoTooltip content="Explained" />);

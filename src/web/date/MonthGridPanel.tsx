@@ -71,12 +71,17 @@ export const MonthGridPanel = ({
           return (
             <Button
               key={index}
-              variant={isSelected ? 'contained' : 'text'}
-              color={isSelected ? 'primary' : 'inherit'}
+              variant={isSelected ? 'outlined' : 'text'}
               aria-pressed={isSelected}
               disabled={month.isBefore(minDate, 'month') || month.isAfter(maxDate, 'month')}
               onClick={() => onSelect(month)}
-              sx={{ minWidth: 0 }}
+              sx={{
+                minWidth: 0,
+                py: 1.25,
+                fontWeight: 600,
+                color: 'text.primary',
+                ...(isSelected && { borderColor: 'primary.main' }),
+              }}
             >
               {formatMonthName(month)}
             </Button>

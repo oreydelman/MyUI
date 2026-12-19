@@ -36,11 +36,12 @@ export const QuickPickChip = forwardRef<ComponentRef<typeof View>, QuickPickChip
         ref={ref}
         accessibilityRole="button"
         accessibilityState={{ selected: isActive }}
+        // Keeps the pill's size; only the pressable area grows to about 40.
+        hitSlop={{ top: theme.spacing(0.5), bottom: theme.spacing(0.5) }}
         {...props}
         style={({ pressed }) => [
           styles.chip,
           {
-            minHeight: theme.sizes.touchTarget,
             gap: theme.spacing(0.75),
             paddingHorizontal: theme.spacing(1.5),
             paddingVertical: theme.spacing(0.75),
