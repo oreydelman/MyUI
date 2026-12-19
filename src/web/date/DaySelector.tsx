@@ -1,10 +1,11 @@
 import ArrowBackIosNewIcon from '@mui/icons-material/ArrowBackIosNew';
 import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
 import CalendarTodayIcon from '@mui/icons-material/CalendarToday';
+import Box from '@mui/material/Box';
 import ButtonBase from '@mui/material/ButtonBase';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
-import { DatePicker } from '@mui/x-date-pickers/DatePicker';
+import { DesktopDatePicker } from '@mui/x-date-pickers/DesktopDatePicker';
 import type { Dayjs } from 'dayjs';
 import { useState } from 'react';
 
@@ -24,8 +25,8 @@ export interface DaySelectorProps extends Omit<RowProps, 'onChange' | 'children'
 }
 
 /**
- * Steps through days with arrows, or jumps to one from a calendar. Needs a
- * `LocalizationProvider` with the dayjs adapter.
+ * Steps through days with arrows, or jumps to one from a calendar that opens as a menu under the
+ * date, on phones too. Needs a `LocalizationProvider` with the dayjs adapter.
  *
  * @example
  * <DaySelector value={day} onChange={setDay} />
@@ -53,10 +54,12 @@ export const DaySelector = ({
       sx={mergeSx(
         {
           width: 'fit-content',
-          px: 0.5,
+          px: 1,
+          py: 0.25,
           border: '1px solid',
           borderColor: 'divider',
-          borderRadius: radius.pill,
+          // Lyra's 20: a softer end than a full pill on a row this tall.
+          borderRadius: radius.dialog,
         },
         sx
       )}
@@ -75,20 +78,30 @@ export const DaySelector = ({
         onClick={() => setIsOpen(true)}
         aria-label={`${labels.openCalendar}: ${value.format(format)}`}
         sx={{
-          gap: 1,
-          px: 1,
-          minHeight: sizes.touchTarget,
+          gap: 0.5,
           borderRadius: radius.row,
           '&:hover': { backgroundColor: 'action.selected' },
         }}
       >
-        <CalendarTodayIcon sx={{ fontSize: 14 }} />
+        <Box
+          component="span"
+          sx={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            minWidth: sizes.touchTarget,
+            minHeight: sizes.touchTarget,
+          }}
+        >
+          <CalendarTodayIcon sx={{ fontSize: 13, color: 'action.active' }} />
+        </Box>
         <Typography variant="body1" fontWeight={600} dir="ltr">
           {value.format(format)}
         </Typography>
       </ButtonBase>
       {isOpen && (
-        <DatePicker
+        // Desktop on every screen: a menu under the date, never a full-screen dialog.
+        <DesktopDatePicker
           open
           value={value}
           minDate={minDate}

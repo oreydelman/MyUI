@@ -218,5 +218,7 @@ describe('date components', () => {
 
     await userEvent.click(screen.getByRole('button', { name: /Open calendar/ }));
     expect(await screen.findByRole('grid')).toBeInTheDocument();
+    // A menu under the date on every screen, never the full-screen mobile dialog.
+    expect(document.querySelector('.MuiPickerPopper-root')).toBeInTheDocument();
   });
 });

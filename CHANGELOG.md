@@ -6,6 +6,13 @@ history; where no reason was recorded, none is given.
 
 ## Unreleased
 
+- Fixed: `DaySelector` opens its calendar as a menu under the date on every screen, on web and
+  native. It was a full-screen dialog on phones (the web's responsive `DatePicker`, native's
+  `CalendarDialog`). On the web it now uses `DesktopDatePicker`, so an app's `MuiDatePicker` theme
+  defaults (Lyra hides the day grid there for its month pickers) no longer empty its calendar.
+- Changed: `DaySelector` takes Lyra's look: 20 radius (was a full pill), `px: 1, py: 0.25`, and the
+  calendar icon at 13 in a 40 box in the icon-button grey.
+
 ## 0.17.0 (2026-12-19)
 
 Lyra moves its trend badge, quick-pick pills and month selector to MyUI. MyUI takes Lyra's look,
