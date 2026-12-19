@@ -17,7 +17,12 @@ export interface ScrollableColumnProps extends ColumnProps {
  */
 export const ScrollableColumn = forwardRef<HTMLDivElement, ScrollableColumnProps>(
   ({ maxHeight = 'none', sx, ...props }, ref) => {
-    const base = { maxHeight, overflowY: 'auto', overflowX: 'hidden', pr: { xs: 0, md: 1 } } as const;
+    const base = {
+      maxHeight,
+      overflowY: 'auto',
+      overflowX: 'hidden',
+      pr: { xs: 0, md: 1 },
+    } as const;
     // A plain sx object replaces the defaults key by key, so `pr: 0` also clears the responsive
     // `md` padding instead of losing to its media query.
     const isPlainObject = typeof sx === 'object' && sx !== null && !Array.isArray(sx);

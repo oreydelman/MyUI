@@ -86,7 +86,7 @@ In the tables, "root" means `@oreydelman/myui` or the named subpath; other value
 | `Row`               | children side by side                    | MUI `Stack` props                            | stacking vertically                      |
 | `Column`            | children stacked                         | MUI `Stack` props                            |                                          |
 | `Center`            | centering a spinner or state             | `Column` props                               | page containers                          |
-| `ScrollableColumn`  | an inner scrolling region                | `maxHeight?`                                 | the page itself (`AppLayout` scrolls it) |
+| `ScrollableColumn`  | an inner scrolling region                | `maxHeight?`; a plain `sx` replaces defaults | the page itself (`AppLayout` scrolls it) |
 | `ResponsiveRow`     | a row that stacks below 600px            | `Stack` props                                | rows that must stay horizontal           |
 | `PageLayout`        | the root of every page                   | `hasNaturalHeight?` (long pages), `spacing?` | sections inside a page                   |
 | `getScrollbarStyle` | the themed scrollbar on your own element | `sx={getScrollbarStyle}`                     |                                          |
@@ -138,7 +138,7 @@ Render dialogs only while open: `{isOpen && <XDialog … />}`.
 | --------------- | --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
 | `AppDialog`     | content panels: dialog on desktop, bottom sheet on mobile | `isOpen`, `closeDialog`, `title`, `titleIcon?`, `forceDialog?`, `maxWidth?`; children are `DialogContent` / `DialogActions` | confirmations, simple forms            |
 | `FormDialog`    | create / edit forms (inside `FormProvider`)               | `title`, `onSubmit` (throw or return `false` to stay open), `isUpdateForm?`, `submitLabel?`, `isPending?`                   | multi-step flows (compose `AppDialog`) |
-| `ConfirmDialog` | delete, leave, remove, "are you sure"                     | `title`, `description?`, `onConfirm`, `confirmLabel?`, `confirmColor?`, `children?`                                         | forms; cheap deletes (use undo)        |
+| `ConfirmDialog` | delete, leave, remove, "are you sure"                     | `title`, `description?`, `onConfirm`, `confirmLabel?`, `confirmColor?`, `isPending?`, `titleIcon?`, `children?`             | forms; cheap deletes (use undo)        |
 
 ## Inputs (root, `/inputs`)
 
@@ -162,11 +162,11 @@ resolver, don't also pass `required` / `rules`.
 
 `RHFDatePicker` and `DaySelector` need MUI's `LocalizationProvider` with the dayjs adapter.
 
-| Name            | Use when                                | Key props                                                   | Don't use for |
-| --------------- | --------------------------------------- | ----------------------------------------------------------- | ------------- |
-| `RHFDatePicker` | a date in a form; value is `YYYY-MM-DD` | `name`, `monthYearOnly?`, `minDate?`, `maxDate?`            | date-times    |
-| `MonthSelector` | browsing data by month                  | `value`, `onChange`, `minDate?`, `maxDate?`, `formatLabel?` | form fields   |
-| `DaySelector`   | browsing data by day                    | `value`, `onChange`, `format?`                              | form fields   |
+| Name            | Use when                                | Key props                                                                      | Don't use for |
+| --------------- | --------------------------------------- | ------------------------------------------------------------------------------ | ------------- |
+| `RHFDatePicker` | a date in a form; value is `YYYY-MM-DD` | `name`, `monthYearOnly?`, `minDate?`, `maxDate?`, `open?`/`onOpen?`/`onClose?` | date-times    |
+| `MonthSelector` | browsing data by month                  | `value`, `onChange`, `minDate?`, `maxDate?`, `formatLabel?`                    | form fields   |
+| `DaySelector`   | browsing data by day                    | `value`, `onChange`, `format?`                                                 | form fields   |
 
 ## UI (root, `/ui`)
 

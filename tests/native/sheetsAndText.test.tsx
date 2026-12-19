@@ -133,7 +133,8 @@ describe('field fill', () => {
     } as never;
 
     expect(
-      getFieldBoxStyle(theme, { isActive: false, hasError: false, isDisabled: false }).backgroundColor
+      getFieldBoxStyle(theme, { isActive: false, hasError: false, isDisabled: false })
+        .backgroundColor
     ).toBe('tint');
     expect(
       getFieldBoxStyle(theme, { isActive: true, hasError: false, isDisabled: false, fill: 'paper' })
