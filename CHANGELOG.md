@@ -6,6 +6,23 @@ history; where no reason was recorded, none is given.
 
 ## Unreleased
 
+## 0.17.0 (2026-12-19)
+
+Lyra moves its trend badge, quick-pick pills and month selector to MyUI. MyUI takes Lyra's look,
+which is the baseline.
+
+- Changed: `MetricChip` tint is 9.4% (Lyra's `${color}18`), was 12%, on web and native. On the web a
+  chip with a `tooltip` and no `onClick` keeps its clicks, as it already does on native, so tapping
+  it never opens the card it sits in.
+- Changed: `QuickPickChip` keeps its size on touch screens. Only the pressable area grows to about 40
+  (an invisible `::after` on the web, `hitSlop` on native). Why: Lyra's pills don't grow; DECISIONS
+  #12.
+- Changed: `MonthSelector` is at least 160 wide (was 180). Its label is compact (radius 4, `py: 0.25`)
+  with the pressable area grown to about 40 on touch screens; on native, `hitSlop`.
+- Changed (web only): in the `MonthSelector` grid the selected month is outlined in the primary color
+  (was filled), and months are bold with `py: 1.25`. Why: Lyra's look. Native keeps its calendar
+  grid, which the date pickers share and where the outline already marks the current month.
+
 ## 0.16.0 (2026-12-19)
 
 Lyra moves its dialogs, confirmations, form fields and layout containers to MyUI. Where MyUI had

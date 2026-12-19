@@ -2,7 +2,7 @@ import ButtonBase, { type ButtonBaseProps } from '@mui/material/ButtonBase';
 import Typography from '@mui/material/Typography';
 import { forwardRef, type ReactNode } from 'react';
 
-import { duration, easing, media, radius, sizes } from '../theme/tokens';
+import { duration, easing, media, radius } from '../theme/tokens';
 import { mergeSx } from '../utils/sx';
 
 export type QuickPickChipProps = Omit<ButtonBaseProps, 'children'> & {
@@ -48,7 +48,10 @@ export const QuickPickChip = forwardRef<HTMLButtonElement, QuickPickChipProps>(
             bgcolor: isActive ? 'primary.main' : 'action.selected',
             borderColor: isActive ? 'primary.main' : 'text.disabled',
           },
-          [media.coarsePointer]: { minHeight: sizes.touchTarget },
+          // Keeps the pill's size on touch screens; only the pressable area grows to about 40.
+          [media.coarsePointer]: {
+            '&::after': { content: '""', position: 'absolute', inset: '-4px 0' },
+          },
           [media.reducedMotion]: { transition: 'none' },
         },
         sx

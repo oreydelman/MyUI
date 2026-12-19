@@ -63,9 +63,11 @@ export const MonthSelector = forwardRef<ComponentRef<typeof View>, MonthSelector
           accessibilityRole="button"
           accessibilityLabel={`${labels.openCalendar}: ${text}`}
           onPress={() => setIsOpen(true)}
+          // Keeps the label compact; only the pressable area grows to about 40.
+          hitSlop={{ top: theme.spacing(0.75), bottom: theme.spacing(0.75) }}
           style={[
             styles.label,
-            { minHeight: theme.sizes.touchTarget, paddingHorizontal: theme.spacing(0.5) },
+            { paddingHorizontal: theme.spacing(0.5), paddingVertical: theme.spacing(0.25) },
           ]}
         >
           <AppText weight="semibold" numberOfLines={1}>
@@ -107,7 +109,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    minWidth: 180,
+    minWidth: 160,
   },
   label: { alignItems: 'center', justifyContent: 'center', flexShrink: 1 },
 });

@@ -1,6 +1,7 @@
 import { type ComponentRef, forwardRef, useState } from 'react';
 import { Pressable, StyleSheet, View, type ViewProps } from 'react-native';
 
+import { metricChipTint } from '../../core/theme/tokens';
 import { AppDialog, DialogContent } from '../dialogs/AppDialog';
 import { AppText } from '../primitives/AppText';
 import { Icon, type IconSource } from '../primitives/Icon';
@@ -41,7 +42,7 @@ export const MetricChip = forwardRef<ComponentRef<typeof View>, MetricChipProps>
             gap: theme.spacing(0.5),
             paddingHorizontal: theme.spacing(1),
             borderRadius: theme.radius.pill,
-            backgroundColor: alpha(resolved, isPressed ? 0.2 : 0.12),
+            backgroundColor: alpha(resolved, isPressed ? 0.2 : metricChipTint),
           },
         ]}
       >
