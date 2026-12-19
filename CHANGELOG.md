@@ -6,6 +6,8 @@ history; where no reason was recorded, none is given.
 
 ## Unreleased
 
+## 0.15.0 (2026-12-19)
+
 - Added: `AddTile` (web and native), a dashed "add one" tile or full-width bar that sits inside the
   list or grid it adds to. Why: management screens need one consistent add affordance that is not a
   page-level button.

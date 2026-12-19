@@ -405,5 +405,4 @@ describe('AccountMenu', () => {
 
     expect(onClick).toHaveBeenCalledOnce();
   });
-
 });
