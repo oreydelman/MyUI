@@ -105,6 +105,7 @@ In the tables, "root" means `@oreydelman/myui` or the named subpath; other value
 | `useDragScroll`         | mouse-dragging a horizontal strip                                   |
 | `useInViewTrigger`      | infinite scroll sentinel                                            |
 | `useFittingRowCount`    | showing only as many rows as fit (`FIT_ROW_ATTRIBUTE`)              |
+| `useTilt`               | a card or device leaning in 3D toward the mouse, and with a drag    |
 
 ## App shell (`/shell`)
 

@@ -4,10 +4,11 @@ import LogoutIcon from '@mui/icons-material/Logout';
 import PetsIcon from '@mui/icons-material/Pets';
 import SettingsIcon from '@mui/icons-material/Settings';
 import TrendingUpIcon from '@mui/icons-material/TrendingUp';
-import { Switch, Typography } from '@mui/material';
+import { Box, Switch, Typography } from '@mui/material';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 
+import { TILT_PERSPECTIVE, useTilt } from '../src/web/hooks';
 import { Column, Row } from '../src/web/layout';
 import {
   AccountMenu,
@@ -226,5 +227,37 @@ export const FileDropZoneStory: StoryObj = {
       note="Read on this device only. Nothing is uploaded."
       onFiles={() => {}}
     />
+  ),
+};
+
+const TiltCard = ({ hoverScope }: { hoverScope: 'window' | 'element' }) => {
+  const cardRef = useTilt({ hoverScope });
+
+  return (
+    <Box sx={{ perspective: `${TILT_PERSPECTIVE}px`, width: 280 }}>
+      <Box
+        ref={cardRef}
+        sx={{
+          aspectRatio: '1.586',
+          borderRadius: 2.5,
+          bgcolor: 'primary.dark',
+          color: 'primary.contrastText',
+          p: 3,
+          transformStyle: 'preserve-3d',
+        }}
+      >
+        <Typography variant="h6">hoverScope: {hoverScope}</Typography>
+      </Box>
+    </Box>
+  );
+};
+
+export const TiltStory: StoryObj = {
+  name: 'useTilt',
+  render: () => (
+    <Row spacing={6} flexWrap="wrap" useFlexGap>
+      <TiltCard hoverScope="window" />
+      <TiltCard hoverScope="element" />
+    </Row>
   ),
 };

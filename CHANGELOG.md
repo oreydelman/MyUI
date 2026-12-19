@@ -6,6 +6,17 @@ history; where no reason was recorded, none is given.
 
 ## Unreleased
 
+## 0.14.0 (2026-12-19)
+
+- Added: `useTilt` (web and native) leans an element in 3D toward the mouse and, on touch, follows
+  a press and drag, then settles it back, with `TILT_PERSPECTIVE` for its parent. Options:
+  `hoverDegrees`, `dragDegrees`, `pressedScale`, `isDraggable` (off leaves touches to the page so
+  it still scrolls), `hoverScope` (`window` or `element`) and `isDisabled`; reduced motion turns it
+  off. On the web it writes the transform straight to the element, so it never re-renders; native
+  returns a `style` for the view that tilts and `handlers` for its still parent, and always tilts
+  as `hoverScope: 'element'`, because a view only hears the mouse while it is over it. Why: Lyra's
+  premium card already tilted this way, and its landing page phone should move the same.
+
 ## 0.13.1 (2026-12-19)
 
 - Added: `fill="paper"` on `Input`, `SelectInput`, `DateInput` and the other picker fields draws the

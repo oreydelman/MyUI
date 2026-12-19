@@ -1,3 +1,5 @@
+export type { Tilt, TiltOptions } from '../../core/hooks/tilt';
+export { TILT_PERSPECTIVE } from '../../core/hooks/tilt';
 export { useDebouncedValue } from '../../core/hooks/useDebouncedValue';
 export { useMinLoadingDuration } from '../../core/hooks/useMinLoadingDuration';
 export { useOpen } from '../../core/hooks/useOpen';
@@ -9,3 +11,4 @@ export type { UseFittingRowCountOptions } from './useFittingRowCount';
 export { FIT_ROW_ATTRIBUTE, useFittingRowCount } from './useFittingRowCount';
 export { useInViewTrigger } from './useInViewTrigger';
 export { useOnlineStatus } from './useOnlineStatus';
+export { useTilt } from './useTilt';

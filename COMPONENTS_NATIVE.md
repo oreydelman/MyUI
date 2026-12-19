@@ -73,6 +73,7 @@ Icons are Ionicons names, or a function `({ color, size }) => node` (`IconSource
 | `useReducedMotion`                                    | before any animation              |
 | `useInsets`                                           | safe-area padding                 |
 | `useBackLayer`, `leaveBackLayers`                     | phone Back closes what is open    |
+| `useTilt`                                             | a card leaning in 3D on drag      |
 | `isNavItemActive`, `findActiveItem`                   | custom navigation                 |
 
 ## Shell
