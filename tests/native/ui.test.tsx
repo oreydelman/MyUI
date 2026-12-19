@@ -16,6 +16,7 @@ import {
   AccountMenu,
   ActionFab,
   ActionMenu,
+  AddTile,
   Avatar,
   CardGrid,
   CardGridSkeleton,
@@ -655,5 +656,13 @@ describe('AccountMenu', () => {
     expect(logout).toHaveBeenCalledTimes(1);
     expect(screen.queryByTestId('menu-popover')).toBeNull();
     measure.mockRestore();
+  });
+
+  it('AddTile presses through', async () => {
+    const onPress = jest.fn();
+    await renderNative(<AddTile label="New account" onPress={onPress} />);
+    await fireEvent.press(screen.getByRole('button', { name: 'New account' }));
+
+    expect(onPress).toHaveBeenCalledTimes(1);
   });
 });

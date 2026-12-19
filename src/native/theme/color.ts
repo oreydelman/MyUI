@@ -40,3 +40,6 @@ export const contrastText = (background: string) => {
 
   return luminance > 0.3 ? 'rgba(0, 0, 0, 0.87)' : '#ffffff';
 };
+
+/** For shadows that stay black in every color mode. */
+export const fixedColors = { black: '#000000' } as const;

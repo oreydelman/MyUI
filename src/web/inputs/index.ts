@@ -16,3 +16,5 @@ export type { SegmentedOption, SegmentedToggleProps } from './SegmentedToggle';
 export { SegmentedToggle } from './SegmentedToggle';
 export type { TextInputProps } from './TextInput';
 export { TextInput } from './TextInput';
+export type { ToggleGroupProps } from './ToggleGroup';
+export { ToggleGroup } from './ToggleGroup';

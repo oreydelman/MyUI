@@ -6,6 +6,15 @@ history; where no reason was recorded, none is given.
 
 ## Unreleased
 
+- Added: `AddTile` (web and native), a dashed "add one" tile or full-width bar that sits inside the
+  list or grid it adds to. Why: management screens need one consistent add affordance that is not a
+  page-level button.
+- Added: web `ToggleGroup`, the controlled sliding toggle (native already had it). `RHFToggleGroup`
+  now wraps it. Why: switching a view needs the same slide without a form.
+- Added: `IconFrame` `variant="raised"`, `ClickableCard` `isHighlighted`, `EmptyState` `align="start"`
+  and an optional `icon` (web and native). Defaults are unchanged. Why: mark the primary entity
+  without enlarging it, a compact invitation panel, and raised tiles for flat lists.
+
 ## 0.14.0 (2026-12-19)
 
 - Added: `useTilt` (web and native) leans an element in 3D toward the mouse and, on touch, follows

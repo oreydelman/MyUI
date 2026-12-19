@@ -4,6 +4,8 @@ export type { ActionFabProps, FabAction } from './ActionFab';
 export { ActionFab } from './ActionFab';
 export type { ActionMenuItem, ActionMenuProps } from './ActionMenu';
 export { ActionMenu } from './ActionMenu';
+export type { AddTileProps } from './AddTile';
+export { AddTile } from './AddTile';
 export type { AvatarProps } from './Avatar';
 export { Avatar } from './Avatar';
 export type { CardGridColumns, CardGridProps } from './CardGrid';

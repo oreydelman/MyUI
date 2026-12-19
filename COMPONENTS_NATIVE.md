@@ -34,7 +34,7 @@ Never import the root `@oreydelman/myui` in a native app: that is the web versio
 | success / error message                                 | `useSnackbar`                                                                |
 | empty / failed / loading region                         | `EmptyState` / `ErrorState` / `ListSkeleton`, `CardGridSkeleton`, `Skeleton` |
 | app boot / crash                                        | `LoadingScreen` / `ErrorBoundary`                                            |
-| a list row / a section / a card grid                    | `ListRow` + `IconFrame` / `SectionCard` / `CardGrid` + `ClickableCard`       |
+| a list row / a section / a card grid                    | `ListRow` + `IconFrame` / `SectionCard` / `CardGrid` + `ClickableCard` + `AddTile` |
 | the signed-in user's avatar, name and actions           | `AccountMenu`                                                                |
 | an overflow menu                                        | `MenuTriggerButton` + `ActionMenu`                                           |
 | a person's photo / text edited in place / adding files  | `Avatar` / `EditableText` / `FileDropZone`                                   |
@@ -176,10 +176,11 @@ All take `name`, `required`, `rules`, inside a `FormProvider`.
 | `LoadingScreen`, `PulseIcon`                        | app boot               | `icon`, `caption`                                                                  |
 | `SnackbarProvider`, `useSnackbar`                   | toasts                 | `alertSuccess`, `alertError`, `alertWarning`, `alertInfo`                          |
 | `UndoSnackbar`                                      | undo                   | `open`, `actionKey`, `message`, `onUndo`, `onExpire`, `bottomOffset`               |
-| `IconFrame`                                         | tinted icon tile       | `icon`, `color`, `size`                                                            |
+| `IconFrame`                                         | tinted or raised tile  | `icon`, `color`, `size`, `variant`                                            |
 | `ListRow`                                           | one row                | `title`, `subtitle`, `icon`, `value`, `onPress`, `endAction`                       |
 | `SectionCard`, `ViewAllLink`                        | titled section         | `title`, `action` / `onPress`                                                      |
-| `CardGrid`, `ClickableCard`                         | entity cards           | `columns` / `onPress`, `action`, `accentColor`                                     |
+| `CardGrid`, `ClickableCard`                         | entity cards           | `columns` / `onPress`, `action`, `accentColor`, `isHighlighted`       |
+| `AddTile`                                           | dashed add tile or bar | `label`, `onPress`, `variant`, `description`, `icon`                  |
 | `AccountMenu`                                       | the signed-in user     | `name`, `email`, `photoUri`, `badge`, `items`, `isCompact`                         |
 | `ActionMenu`, `MenuTriggerButton`                   | overflow actions       | `open`, `onClose`, `items`                                                         |
 | `SettingsGroup`, `SettingsRow`, `ExpandableSection` | settings               | `title`, `label`, `helper`                                                         |

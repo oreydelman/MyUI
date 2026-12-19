@@ -8,6 +8,7 @@ import {
   AccountMenu,
   ActionFab,
   ActionMenu,
+  AddTile,
   Avatar,
   CardGrid,
   CardGridSkeleton,
@@ -395,4 +396,14 @@ describe('AccountMenu', () => {
     expect(screen.queryByText('Dana Levi')).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Dana Levi' })).toBeInTheDocument();
   });
+
+  it('AddTile calls back and shows its label', async () => {
+    const onClick = vi.fn();
+    renderUI(<AddTile label="New account" onClick={onClick} />);
+
+    await userEvent.click(screen.getByRole('button', { name: 'New account' }));
+
+    expect(onClick).toHaveBeenCalledOnce();
+  });
+
 });

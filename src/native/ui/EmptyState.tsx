@@ -19,7 +19,8 @@ export interface EmptyStateAction {
 }
 
 export interface EmptyStateProps extends Omit<ViewProps, 'children'> {
-  icon: IconSource;
+  /** Left out for a compact panel that is only words and a button. */
+  icon?: IconSource;
   /** Say what is missing. */
   title: string;
   /** Say what the thing is for and what to do next. */
@@ -29,6 +30,8 @@ export interface EmptyStateProps extends Omit<ViewProps, 'children'> {
   isMuted?: boolean;
   /** `page` is a dashed card; `inline` sits inside an existing card. */
   variant?: 'page' | 'inline';
+  /** `start` aligns a compact invitation to the start edge, such as one that sits beside a card. */
+  align?: 'center' | 'start';
   /** Extra content under the action, or a custom action instead of `action`. */
   children?: ReactNode;
 }
@@ -48,27 +51,38 @@ export const EmptyState = ({
   action,
   isMuted = false,
   variant = 'page',
+  align = 'center',
   children,
   style,
   ...props
 }: EmptyStateProps) => {
   const theme = useTheme();
   const isPage = variant === 'page';
+  const isStart = align === 'start';
 
   const content = (
-    <Column spacing={isPage ? 2 : 1.5} alignItems="center">
-      {isPage ? (
+    <Column spacing={isPage ? 2 : 1.5} alignItems={isStart ? 'flex-start' : 'center'}>
+      {icon === undefined ? null : isPage ? (
         <View style={[styles.halo, { backgroundColor: theme.colors.action.hover }]}>
           <Icon icon={icon} size={32} color={isMuted ? 'text.secondary' : 'primary'} />
         </View>
       ) : (
         <Icon icon={icon} size={40} color="text.secondary" />
       )}
-      <AppText variant={isPage ? 'h6' : 'subtitle1'} weight="semibold" align="center">
+      <AppText
+        variant={isPage ? 'h6' : 'subtitle1'}
+        weight="semibold"
+        align={isStart ? 'auto' : 'center'}
+      >
         {title}
       </AppText>
       {description !== undefined && (
-        <AppText variant="body2" color="text.secondary" align="center" style={styles.description}>
+        <AppText
+          variant="body2"
+          color="text.secondary"
+          align={isStart ? 'auto' : 'center'}
+          style={styles.description}
+        >
           {description}
         </AppText>
       )}
@@ -100,8 +114,9 @@ export const EmptyState = ({
         styles.page,
         {
           borderRadius: theme.radius.control,
-          paddingVertical: theme.spacing(5),
-          paddingHorizontal: theme.spacing(3),
+          ...(isStart
+            ? { paddingVertical: theme.spacing(3), paddingHorizontal: theme.spacing(2.5) }
+            : { paddingVertical: theme.spacing(5), paddingHorizontal: theme.spacing(3) }),
         },
         style,
       ]}
