@@ -2,6 +2,7 @@ import MenuItem from '@mui/material/MenuItem';
 import { forwardRef, type ReactNode } from 'react';
 
 import { useLabels } from '../../core/labels/MyUIProvider';
+import { mergeSx } from '../utils/sx';
 import { TextInput, type TextInputProps } from './TextInput';
 
 export interface SelectOption {
@@ -25,11 +26,16 @@ export type RHFSelectProps = Omit<TextInputProps, 'select' | 'type' | 'thousandS
  * <RHFSelect name="room" label="Room" required options={[{ value: 'kitchen', label: 'Kitchen' }]} />
  */
 export const RHFSelect = forwardRef<HTMLInputElement, RHFSelectProps>(
-  ({ options, children, ...props }, ref) => {
+  ({ options, children, sx, ...props }, ref) => {
     const labels = useLabels();
 
     return (
-      <TextInput ref={ref} {...props} select>
+      <TextInput
+        ref={ref}
+        {...props}
+        select
+        sx={mergeSx(props.fullWidth ? { flex: 1, minWidth: 0 } : undefined, sx)}
+      >
         {options.map(option => (
           <MenuItem key={option.value} value={option.value} disabled={option.disabled}>
             {option.content ?? option.label}

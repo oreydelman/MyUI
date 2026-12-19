@@ -59,7 +59,7 @@ export const ConfirmDialog = ({
       isOpen={isOpen}
       closeDialog={isBusy ? () => {} : closeDialog}
       title={title}
-      titleIcon={titleIcon ?? (isDestructive ? 'warning-outline' : undefined)}
+      titleIcon={titleIcon}
       titleIconColor={isDestructive ? 'error' : 'primary'}
       forceDialog
     >

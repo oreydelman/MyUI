@@ -1,5 +1,4 @@
 import type { SvgIconComponent } from '@mui/icons-material';
-import WarningAmberIcon from '@mui/icons-material/WarningAmber';
 import Button, { type ButtonProps } from '@mui/material/Button';
 import CircularProgress from '@mui/material/CircularProgress';
 import DialogActions from '@mui/material/DialogActions';
@@ -10,6 +9,7 @@ import type { ReactNode } from 'react';
 import { useLabels } from '../../core/labels/MyUIProvider';
 import { usePendingSubmit } from '../../core/usePendingSubmit';
 import { Column } from '../layout/Column';
+import { Row } from '../layout/Row';
 import { AppDialog, type BaseDialogProps } from './AppDialog';
 
 export interface ConfirmDialogProps extends BaseDialogProps {
@@ -66,12 +66,12 @@ export const ConfirmDialog = ({
       isOpen={isOpen}
       closeDialog={isBusy ? () => {} : closeDialog}
       title={title}
-      titleIcon={titleIcon ?? (isDestructive ? WarningAmberIcon : undefined)}
+      titleIcon={titleIcon}
       titleIconColor={isDestructive ? 'error.main' : 'primary.main'}
       forceDialog
     >
       {(description || children) && (
-        <DialogContent sx={{ pt: 1, px: 1 }}>
+        <DialogContent>
           <Column spacing={2}>
             {description && (
               <Typography variant="body2" color="text.secondary" component="div">
@@ -83,18 +83,20 @@ export const ConfirmDialog = ({
         </DialogContent>
       )}
       <DialogActions>
-        <Button onClick={closeDialog} variant="outlined" disabled={isBusy}>
-          {cancelLabel ?? labels.cancel}
-        </Button>
-        <Button
-          variant="contained"
-          color={confirmColor}
-          onClick={() => void run(onConfirm)}
-          disabled={isBusy || isConfirmDisabled}
-          startIcon={isBusy ? <CircularProgress size={16} color="inherit" /> : undefined}
-        >
-          {confirmLabel ?? (isDestructive ? labels.delete : labels.confirm)}
-        </Button>
+        <Row spacing={1} sx={{ px: 2, pb: 1 }}>
+          <Button onClick={closeDialog} variant="outlined" disabled={isBusy}>
+            {cancelLabel ?? labels.cancel}
+          </Button>
+          <Button
+            variant="contained"
+            color={confirmColor}
+            onClick={() => void run(onConfirm)}
+            disabled={isBusy || isConfirmDisabled}
+            startIcon={isBusy ? <CircularProgress size={16} color="inherit" /> : undefined}
+          >
+            {confirmLabel ?? (isDestructive ? labels.delete : labels.confirm)}
+          </Button>
+        </Row>
       </DialogActions>
     </AppDialog>
   );

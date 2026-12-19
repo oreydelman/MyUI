@@ -10,6 +10,7 @@ import {
 } from 'react';
 import { Animated, Easing, Pressable, StyleSheet, View } from 'react-native';
 
+import { toggleThumbDuration } from '../../core/theme/tokens';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import { AppText } from '../primitives/AppText';
 import { Icon, type IconSource } from '../primitives/Icon';
@@ -83,7 +84,7 @@ const ToggleGroupBase = <TValue extends string>(
 
     const animation = Animated.timing(offset, {
       toValue: target,
-      duration: theme.duration.base,
+      duration: toggleThumbDuration,
       easing: Easing.out(Easing.cubic),
       useNativeDriver: true,
     });
@@ -91,7 +92,7 @@ const ToggleGroupBase = <TValue extends string>(
     animation.start();
 
     return () => animation.stop();
-  }, [offset, selectedIndex, step, reduceMotion, theme.duration.base]);
+  }, [offset, selectedIndex, step, reduceMotion]);
 
   return (
     <View ref={ref} style={containerStyle}>
@@ -157,7 +158,7 @@ const ToggleGroupBase = <TValue extends string>(
                 styles.option,
                 {
                   gap: theme.spacing(0.75),
-                  minHeight: theme.sizes.touchTarget,
+                  paddingVertical: theme.spacing(0.5),
                   paddingHorizontal: theme.spacing(0.5),
                 },
               ]}

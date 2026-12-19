@@ -1,4 +1,4 @@
-import FormLabel from '@mui/material/FormLabel';
+import InputLabel from '@mui/material/InputLabel';
 import type { TextFieldProps } from '@mui/material/TextField';
 import type { DateView } from '@mui/x-date-pickers';
 import { DesktopDatePicker } from '@mui/x-date-pickers/DesktopDatePicker';
@@ -25,6 +25,10 @@ export interface RHFDatePickerProps {
   format?: string;
   disabled?: boolean;
   textFieldProps?: TextFieldProps;
+  /** Control the calendar from outside; leave out to let the field open it. */
+  open?: boolean;
+  onOpen?: () => void;
+  onClose?: () => void;
 }
 
 const DAY_CELLS = {
@@ -51,6 +55,9 @@ export const RHFDatePicker = forwardRef<HTMLInputElement, RHFDatePickerProps>(
       format,
       disabled,
       textFieldProps,
+      open,
+      onOpen,
+      onClose,
     },
     ref
   ) => {
@@ -63,11 +70,11 @@ export const RHFDatePicker = forwardRef<HTMLInputElement, RHFDatePickerProps>(
     const views: DateView[] = monthYearOnly ? ['year', 'month'] : ['year', 'month', 'day'];
 
     return (
-      <Column spacing={0.5} minWidth={0}>
+      <Column spacing={0.5} sx={{ minWidth: 0.5 }}>
         {label && (
-          <FormLabel id={labelId} error={Boolean(fieldState.error)}>
+          <InputLabel id={labelId} error={Boolean(fieldState.error)}>
             {label}
-          </FormLabel>
+          </InputLabel>
         )}
         <Picker
           value={field.value ? dayjs(field.value as string) : null}
@@ -82,6 +89,9 @@ export const RHFDatePicker = forwardRef<HTMLInputElement, RHFDatePickerProps>(
           minDate={minDate}
           maxDate={maxDate}
           disabled={disabled}
+          open={open}
+          onOpen={onOpen}
+          onClose={onClose}
           inputRef={element => {
             field.ref(element);
 

@@ -15,6 +15,7 @@ import {
 } from 'react-native';
 
 import { useLabels } from '../../core/labels/MyUIProvider';
+import { dialogCloseColor } from '../../core/theme/tokens';
 import { useIsSmallScreen } from '../hooks/breakpoints';
 import { useBackLayer } from '../hooks/useBackLayer';
 import { useInsets } from '../hooks/useInsets';
@@ -224,7 +225,7 @@ export const AppDialog = ({
                 styles.dialog,
                 {
                   maxWidth: MAX_WIDTHS[maxWidth],
-                  borderRadius: theme.radius.dialog,
+                  borderRadius: theme.radius.row,
                   padding: theme.spacing(2),
                 },
                 style,
@@ -235,7 +236,12 @@ export const AppDialog = ({
                 <AppText variant="h6" accessibilityRole="header" style={styles.title}>
                   {title}
                 </AppText>
-                <IconButton icon="close" label={labels.close} onPress={closeDialog} />
+                <IconButton
+                  icon="close"
+                  label={labels.close}
+                  onPress={closeDialog}
+                  color={dialogCloseColor}
+                />
               </View>
               {children}
             </View>
@@ -257,7 +263,7 @@ const styles = StyleSheet.create({
   sheet: { width: '100%', flexShrink: 1 },
   handle: { width: 36, height: 4, borderRadius: 2, alignSelf: 'center', marginTop: 12 },
   dialog: { width: '100%', maxHeight: '92%' },
-  header: { flexDirection: 'row', alignItems: 'center' },
+  header: { flexDirection: 'row', alignItems: 'flex-end' },
   title: { flex: 1 },
   actions: { flexDirection: 'row', justifyContent: 'flex-end', alignItems: 'center' },
 });

@@ -1,9 +1,10 @@
 import { alpha, type SxProps, type Theme } from '@mui/material/styles';
 
-import { duration, easing, media, radius, sizes } from '../theme/tokens';
+import { toggleThumbDuration } from '../../core/theme/tokens';
+import { easing, media, radius } from '../theme/tokens';
 import { resolveThemeColor, type ThemeColor } from '../utils/color';
 
-const slide = `${duration.base}ms ${easing.standard}`;
+const slide = `${toggleThumbDuration}ms ${easing.standard}`;
 
 export const getToggleGroupStyle =
   (color: ThemeColor, selectedIndex: number, optionCount: number): SxProps<Theme> =>
@@ -47,7 +48,7 @@ export const getToggleButtonStyle =
       position: 'relative',
       zIndex: 1,
       flex: 1,
-      minWidth: 0,
+      minWidth: { xs: 0, sm: 118 },
       px: { xs: 0.5, sm: 2 },
       py: { xs: 0.5, sm: 0.75 },
       gap: 0.75,
@@ -58,11 +59,11 @@ export const getToggleButtonStyle =
       color: 'text.secondary',
       transition: `color ${slide}`,
       '&:hover': { bgcolor: 'transparent' },
+      '&:not(:first-of-type)': { ml: 0 },
       '&.Mui-selected, &.Mui-selected:hover': {
         bgcolor: 'transparent',
         color: resolved,
         fontWeight: 600,
       },
-      [media.coarsePointer]: { minHeight: sizes.touchTarget },
     };
   };

@@ -10,6 +10,7 @@ import {
 } from '../../core/forms/numberFormat';
 import { useFieldRules } from '../../core/forms/useFieldRules';
 import { useLabels } from '../../core/labels/MyUIProvider';
+import { Column } from '../layout/Column';
 
 export type TextInputProps = Omit<TextFieldProps, 'name' | 'required' | 'label' | 'inputRef'> & {
   /** Field path in the surrounding react-hook-form form. */
@@ -109,36 +110,39 @@ export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
     };
 
     return (
-      <TextField
-        variant="filled"
-        {...props}
-        name={field.name}
-        label={label}
-        type={isGrouped ? 'text' : type}
-        value={displayValue()}
-        onChange={changeValue}
-        onBlur={event => {
-          setDraft(null);
-          field.onBlur();
-          onBlur?.(event);
-        }}
-        inputRef={(element: HTMLInputElement | null) => {
-          inputRef.current = element;
-          // Lets react-hook-form focus the first invalid field.
-          field.ref(element);
-        }}
-        fullWidth={fullWidth}
-        error={Boolean(errorMessage) || error}
-        helperText={errorMessage ?? helperText}
-        slotProps={{
-          ...slotProps,
-          htmlInput: {
-            ...(isGrouped && { inputMode: 'decimal' }),
-            ...(type === 'number' && { min, max }),
-            ...slotProps?.htmlInput,
-          },
-        }}
-      />
+      // In a row, a full-width field keeps at least half the row, as in Lyra's forms.
+      <Column spacing={0.5} sx={{ minWidth: fullWidth ? 0.5 : undefined }}>
+        <TextField
+          variant="filled"
+          {...props}
+          name={field.name}
+          label={label}
+          type={isGrouped ? 'text' : type}
+          value={displayValue()}
+          onChange={changeValue}
+          onBlur={event => {
+            setDraft(null);
+            field.onBlur();
+            onBlur?.(event);
+          }}
+          inputRef={(element: HTMLInputElement | null) => {
+            inputRef.current = element;
+            // Lets react-hook-form focus the first invalid field.
+            field.ref(element);
+          }}
+          fullWidth={fullWidth}
+          error={Boolean(errorMessage) || error}
+          helperText={errorMessage ?? helperText}
+          slotProps={{
+            ...slotProps,
+            htmlInput: {
+              ...(isGrouped && { inputMode: 'decimal' }),
+              ...(type === 'number' && { min, max }),
+              ...slotProps?.htmlInput,
+            },
+          }}
+        />
+      </Column>
     );
   }
 );

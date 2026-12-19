@@ -14,7 +14,7 @@ import { forwardRef, type ReactElement, type ReactNode, type Ref, useId } from '
 import { useLabels } from '../../core/labels/MyUIProvider';
 import { useIsSmallScreen } from '../hooks/breakpoints';
 import { Row } from '../layout/Row';
-import { duration, radius } from '../theme/tokens';
+import { radius } from '../theme/tokens';
 import type { ThemeColor } from '../utils/color';
 import { mergeSx } from '../utils/sx';
 
@@ -45,19 +45,21 @@ const FadeTransition = forwardRef(
 FadeTransition.displayName = 'FadeTransition';
 
 const ACTIONS = '& .MuiDialogActions-root';
+const FADE_MS = 250;
 
 const SHEET_STYLE: SxProps<Theme> = {
   borderTopLeftRadius: radius.dialog,
   borderTopRightRadius: radius.dialog,
   borderBottomLeftRadius: 0,
   borderBottomRightRadius: 0,
+  outline: 'none',
   pb: 'calc(24px + env(safe-area-inset-bottom))',
   px: 2,
   maxHeight: '92vh',
   overflowY: 'auto',
   [ACTIONS]: { width: '100%', pt: 1.5, pb: 0, px: 0 },
   [`${ACTIONS} > .MuiStack-root`]: { width: '100%', m: 0, px: 0, pb: 0 },
-  [`${ACTIONS} .MuiButton-root`]: { flex: 1, minWidth: 0 },
+  [`${ACTIONS} .MuiButton-root`]: { flex: 1, minWidth: 0, py: 1.25 },
   // The primary action is twice as wide as the secondary one.
   [`${ACTIONS} .MuiButton-contained`]: { flex: 2 },
 };
@@ -136,7 +138,7 @@ export const AppDialog = ({
       slots={{ transition: FadeTransition }}
       {...props}
       slotProps={{
-        transition: { timeout: duration.base },
+        transition: { timeout: FADE_MS },
         backdrop: {
           sx: {
             backgroundColor: alpha(theme.palette.common.black, 0.5),
@@ -145,7 +147,13 @@ export const AppDialog = ({
         },
         ...slotProps,
       }}
-      sx={mergeSx({ '& .MuiDialog-paper': { py: 1, px: 1 } }, sx)}
+      sx={mergeSx(
+        {
+          '& .MuiDialog-container, & .MuiDialog-paper': { outline: 'none' },
+          '& .MuiDialog-paper': { borderRadius: radius.row, py: 1, px: 1 },
+        },
+        sx
+      )}
       open={isOpen}
       onClose={closeDialog}
       onClick={event => {
@@ -154,7 +162,7 @@ export const AppDialog = ({
       }}
     >
       <DialogTitle id={titleId} component="h2" sx={{ p: 1, paddingInlineEnd: 6 }}>
-        <Row spacing={1} alignItems="center">
+        <Row spacing={1} alignItems="flex-end">
           {Icon && <Icon sx={{ fontSize: 28, color: titleIconColor }} />}
           <Typography variant="h6" component="span" fontWeight={600} fontSize="1.1rem">
             {title}
@@ -164,7 +172,7 @@ export const AppDialog = ({
       <IconButton
         onClick={closeDialog}
         aria-label={labels.close}
-        sx={{ position: 'absolute', right: 8, top: 8, color: 'text.secondary' }}
+        sx={{ position: 'absolute', right: 8, top: 8, color: 'grey.500' }}
       >
         <CloseIcon />
       </IconButton>
