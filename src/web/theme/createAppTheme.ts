@@ -105,6 +105,14 @@ const buildComponents = (mode: ColorMode, paperColor: string): ThemeOptions['com
           '&.MuiInputBase-multiline': { height: 'auto' },
         },
         sizeSmall: { height: sizes.inputHeightSmall },
+        // The browser's up/down arrows on number fields clash with the design; typing is the input.
+        input: {
+          '&[type=number]': { MozAppearance: 'textfield' },
+          '&::-webkit-outer-spin-button, &::-webkit-inner-spin-button': {
+            WebkitAppearance: 'none',
+            margin: 0,
+          },
+        },
       },
     },
     MuiFilledInput: {

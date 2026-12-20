@@ -19,6 +19,9 @@ history; where no reason was recorded, none is given.
   leaves an empty band under the days. Why: MUI keeps room for six weeks. Native: its calendar
   already sizes to the month.
 
+- Fixed: number fields no longer show the browser's up/down arrows. Why: they clashed with the design
+  (Lyra's amount field). Native: its fields never had them.
+
 ## 0.18.0 (2026-12-20)
 
 Lyra moves its day selector, swipe-to-delete and edit/delete buttons to MyUI.
