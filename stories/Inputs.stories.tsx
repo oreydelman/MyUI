@@ -58,7 +58,7 @@ export const TextInputStory: StoryObj = {
   render: () => (
     <Form values={{ title: '', count: 15000, notes: '' }}>
       <TextInput name="title" label="Title" required />
-      <TextInput name="count" label="Quantity" type="number" thousandSeparators />
+      <TextInput name="count" label="Quantity" type="number" thousandSeparators min={0} />
       <TextInput name="notes" label="Notes" multiline minRows={3} />
     </Form>
   ),

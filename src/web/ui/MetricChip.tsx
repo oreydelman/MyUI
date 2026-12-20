@@ -6,6 +6,7 @@ import { forwardRef, type MouseEvent, type ReactNode } from 'react';
 
 import { metricChipTint } from '../../core/theme/tokens';
 import { resolveThemeColor, type ThemeColor } from '../utils/color';
+import { stopReactPropagation } from '../utils/events';
 import { mergeSx } from '../utils/sx';
 
 export type MetricChipProps = Omit<ChipProps, 'color' | 'icon' | 'label'> & {
@@ -38,12 +39,13 @@ export const MetricChip = forwardRef<HTMLDivElement, MetricChipProps>(
         icon={Icon ? <Icon /> : undefined}
         label={isLtr ? <span dir="ltr">{label}</span> : label}
         // A chip that explains itself keeps its clicks, as on native, so it never opens the card
-        // it sits in.
+        // it sits in. It stops in capture with the browser-level stop: an onClick would make the
+        // chip look clickable, and a React-only stop in capture does not reach the bubbling phase.
         onClickCapture={tooltip && !onClick ? event => event.stopPropagation() : undefined}
         onClick={
           onClick &&
           ((event: MouseEvent<HTMLDivElement>) => {
-            event.stopPropagation();
+            stopReactPropagation(event);
             onClick(event);
           })
         }

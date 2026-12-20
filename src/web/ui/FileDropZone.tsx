@@ -8,6 +8,7 @@ import { type DragEvent, type ReactNode, useRef, useState } from 'react';
 
 import { useLabels } from '../../core/labels/MyUIProvider';
 import { duration, media, radius } from '../theme/tokens';
+import { stopReactPropagation } from '../utils/events';
 import { mergeSx } from '../utils/sx';
 
 export type FileDropZoneProps = Omit<BoxProps, 'onDrop' | 'title'> & {
@@ -165,7 +166,7 @@ export const FileDropZone = ({
           size="small"
           disabled={isDisabled}
           onClick={event => {
-            event.stopPropagation();
+            stopReactPropagation(event);
             open();
           }}
         >

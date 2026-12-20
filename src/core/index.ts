@@ -5,9 +5,12 @@ export {
   parseDraftNumber,
   sanitizeDecimalInput,
 } from './forms/numberFormat';
+export type { StepBounds } from './forms/stepNumber';
+export { canStep, stepNumber } from './forms/stepNumber';
 export { useDebouncedValue } from './hooks/useDebouncedValue';
 export { useMinLoadingDuration } from './hooks/useMinLoadingDuration';
 export { useOpen } from './hooks/useOpen';
+export { usePressRepeat } from './hooks/usePressRepeat';
 export type { UndoableAction, UseUndoableActionOptions } from './hooks/useUndoableAction';
 export { useUndoableAction } from './hooks/useUndoableAction';
 export * from './labels';

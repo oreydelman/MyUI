@@ -1,7 +1,16 @@
-import { Button, DialogActions, DialogContent, Typography } from '@mui/material';
+import {
+  Button,
+  Card,
+  CardActionArea,
+  DialogActions,
+  DialogContent,
+  Typography,
+} from '@mui/material';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 
+import { RHFDatePicker } from '../src/web/date';
 import { AppDialog, ConfirmDialog, FormDialog } from '../src/web/dialogs';
 import { useOpen } from '../src/web/hooks';
 import { TextInput } from '../src/web/inputs';
@@ -72,7 +81,42 @@ const ConfirmDialogDemo = () => {
   );
 };
 
+const DialogInCardDemo = () => {
+  const [isOpen, open, close] = useOpen(false);
+  const [cardClicks, setCardClicks] = useState(0);
+  const methods = useForm({ defaultValues: { due: '' } });
+
+  return (
+    <FormProvider {...methods}>
+      <Card sx={{ maxWidth: 320 }}>
+        <CardActionArea
+          sx={{ p: 2 }}
+          onClick={() => {
+            setCardClicks(count => count + 1);
+            open();
+          }}
+        >
+          <Typography>Card clicks: {cardClicks}</Typography>
+        </CardActionArea>
+        <AppDialog isOpen={isOpen} closeDialog={close} title="Pick a date">
+          <DialogContent>
+            <Typography sx={{ mb: 2 }}>
+              Open the calendar, then tap elsewhere in the dialog: it closes, and the card count
+              stays the same.
+            </Typography>
+            <RHFDatePicker name="due" label="Due date" />
+          </DialogContent>
+        </AppDialog>
+      </Card>
+    </FormProvider>
+  );
+};
+
 export const AppDialogStory: StoryObj = { name: 'AppDialog', render: () => <AppDialogDemo /> };
+export const DialogInCardStory: StoryObj = {
+  name: 'AppDialog inside a card',
+  render: () => <DialogInCardDemo />,
+};
 export const FormDialogStory: StoryObj = { name: 'FormDialog', render: () => <FormDialogDemo /> };
 export const ConfirmDialogStory: StoryObj = {
   name: 'ConfirmDialog',

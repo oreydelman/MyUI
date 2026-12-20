@@ -4,6 +4,7 @@ import { forwardRef } from 'react';
 
 import { useLabels } from '../../core/labels/MyUIProvider';
 import { radius, sizes } from '../theme/tokens';
+import { stopReactPropagation } from '../utils/events';
 import { mergeSx } from '../utils/sx';
 
 export type MenuTriggerButtonProps = IconButtonProps;
@@ -26,7 +27,7 @@ export const MenuTriggerButton = forwardRef<HTMLButtonElement, MenuTriggerButton
         aria-haspopup="menu"
         {...props}
         onClick={event => {
-          event.stopPropagation();
+          stopReactPropagation(event);
           onClick?.(event);
         }}
         sx={mergeSx(

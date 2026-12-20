@@ -6,6 +6,37 @@ history; where no reason was recorded, none is given.
 
 ## Unreleased
 
+## 0.18.1 (2026-12-20)
+
+- Fixed: a date picker, popper or other "close on outside tap" popup opened inside `AppDialog` or
+  `FormDialog` now closes when you tap elsewhere in the dialog. Why: the dialog stopped every click
+  with React's `stopPropagation`, which also stops the browser event, so the popup's document
+  listener never heard the tap (Lyra's recurring date pills stayed open and stacked). The dialog,
+  `ActionMenu`, `MenuTriggerButton`, `InfoTooltip`, `EditDeleteButtons`, `FileDropZone` and a
+  clickable `MetricChip` now keep the click from the card around them but let the page see it.
+  Native: no change needed, its dialogs never stopped taps.
+- Fixed: the date calendar (date pickers, `DaySelector`) fits the month: a five-week month no longer
+  leaves an empty band under the days. Why: MUI keeps room for six weeks. Native: its calendar
+  already sizes to the month.
+
+- Fixed: number fields no longer show the browser's up/down arrows. Why: they clashed with the design
+  (Lyra's amount field). Native: its fields never had them.
+
+- Fixed: `FormDialog` keeps its buttons in view: the fields scroll, the actions stay. A child can
+  scroll alone (a `ScrollableColumn` with `flex: 1, minHeight: 0`) while fields above it stay put.
+  Why: a long form scrolled the whole dialog, buttons included. Native already worked this way.
+
+- Fixed: `ScrollableColumn` scrolls its rows instead of squeezing them into each other when it is
+  shorter than its content. Why: in a form that scrolls only part of its fields, the fields
+  overlapped. Native: a ScrollView never squeezes its content.
+
+- Added: number fields (`TextInput type="number"`, native `NumberInput`) have their own up and down
+  arrows, styled with the theme and greyed out at `min`/`max`. They step by
+  `slotProps.htmlInput.step` (native: `step`), or 1. Holding an arrow keeps stepping, slowly at
+  first, then faster up to a top speed (shared `usePressRepeat`). Turn them off with `stepper={false}`. New
+  labels: `increase`, `decrease`. Why: the browser's arrows were hidden for clashing with the
+  design, but stepping is still useful.
+
 ## 0.18.0 (2026-12-20)
 
 Lyra moves its day selector, swipe-to-delete and edit/delete buttons to MyUI.

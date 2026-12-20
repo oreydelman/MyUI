@@ -1,4 +1,5 @@
 import { alpha, createTheme, type Theme, type ThemeOptions } from '@mui/material/styles';
+import type {} from '@mui/x-date-pickers/themeAugmentation';
 
 import { surfaces } from '../../core/theme/surfaces';
 import type { BrandPalette, ColorMode } from './brand';
@@ -104,6 +105,14 @@ const buildComponents = (mode: ColorMode, paperColor: string): ThemeOptions['com
           '&.MuiInputBase-multiline': { height: 'auto' },
         },
         sizeSmall: { height: sizes.inputHeightSmall },
+        // The browser's up/down arrows on number fields clash with the design; typing is the input.
+        input: {
+          '&[type=number]': { MozAppearance: 'textfield' },
+          '&::-webkit-outer-spin-button, &::-webkit-inner-spin-button': {
+            WebkitAppearance: 'none',
+            margin: 0,
+          },
+        },
       },
     },
     MuiFilledInput: {
@@ -189,6 +198,21 @@ const buildComponents = (mode: ColorMode, paperColor: string): ThemeOptions['com
         root: { padding: 8 },
         track: { borderRadius: 12 },
         thumb: { boxShadow: '0 2px 4px rgba(0, 0, 0, 0.2)' },
+      },
+    },
+    // MUI keeps room for six weeks in every month; a five-week month left an empty band under the days.
+    MuiDateCalendar: {
+      styleOverrides: { root: { height: 'auto' } },
+    },
+    MuiDayCalendar: {
+      styleOverrides: {
+        // The month grids are stacked absolutely for the slide, so the shown month sets the height
+        // and only the one sliding out stays absolute.
+        slideTransition: {
+          minHeight: 'auto',
+          '& > *': { position: 'relative' },
+          '& > .MuiPickersSlideTransition-slideExit': { position: 'absolute' },
+        },
       },
     },
   };

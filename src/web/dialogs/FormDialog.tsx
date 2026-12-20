@@ -3,12 +3,13 @@ import Button from '@mui/material/Button';
 import CircularProgress from '@mui/material/CircularProgress';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { type FieldValues, useFormContext } from 'react-hook-form';
 
 import { useLabels } from '../../core/labels/MyUIProvider';
 import { usePendingSubmit } from '../../core/usePendingSubmit';
 import { Column } from '../layout/Column';
+import { stopReactPropagation } from '../utils/events';
 import { AppDialog, type BaseDialogProps } from './AppDialog';
 
 export interface FormDialogProps<T extends FieldValues> extends BaseDialogProps {
@@ -29,6 +30,15 @@ export interface FormDialogProps<T extends FieldValues> extends BaseDialogProps 
   onSubmitError?: (error: unknown) => void;
   maxWidth?: Breakpoint;
 }
+
+// The form fills the dialog, so its content scrolls under fixed actions and a child that should
+// scroll alone (a `ScrollableColumn` with `flex: 1, minHeight: 0`) gets the remaining height.
+const FORM_STYLE: CSSProperties = {
+  display: 'flex',
+  flexDirection: 'column',
+  flex: '1 1 auto',
+  minHeight: 0,
+};
 
 /**
  * A create or edit form in an `AppDialog`. Must be inside a react-hook-form `FormProvider`.
@@ -74,14 +84,17 @@ export const FormDialog = <T extends FieldValues>({
     >
       <form
         noValidate
+        style={FORM_STYLE}
         onSubmit={event => {
           // A form dialog opened from inside another form must not submit that one too.
-          event.stopPropagation();
+          stopReactPropagation(event);
           void handleSubmit(data => run(() => onSubmit(data)))(event);
         }}
       >
-        <DialogContent sx={{ pt: 1 }}>
-          <Column spacing={2}>{children}</Column>
+        <DialogContent sx={{ pt: 1, display: 'flex', flexDirection: 'column' }}>
+          <Column spacing={2} sx={{ flex: '1 1 auto', minHeight: 0 }}>
+            {children}
+          </Column>
         </DialogContent>
         <DialogActions>
           <Button onClick={closeForm} variant="outlined" disabled={isBusy}>

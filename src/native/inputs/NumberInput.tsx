@@ -7,7 +7,9 @@ import {
   parseDraftNumber,
   sanitizeDecimalInput,
 } from '../../core/forms/numberFormat';
+import { canStep, stepNumber } from '../../core/forms/stepNumber';
 import { Input, type InputProps } from './Input';
+import { NumberStepper } from './NumberStepper';
 
 export interface NumberInputProps extends Omit<
   InputProps,
@@ -18,6 +20,11 @@ export interface NumberInputProps extends Omit<
   onChange: (value: number | null) => void;
   /** Group thousands while typing. The value stays a number. */
   thousandSeparators?: boolean;
+  /** Up and down arrows at the end, stepping by `step` within `min` and `max`. */
+  stepper?: boolean;
+  step?: number;
+  min?: number;
+  max?: number;
 }
 
 /**
@@ -30,9 +37,32 @@ export interface NumberInputProps extends Omit<
 export const NumberInput: ForwardRefExoticComponent<
   NumberInputProps & RefAttributes<TextInputInstance>
 > = forwardRef<TextInputInstance, NumberInputProps>(
-  ({ value, onChange, thousandSeparators = false, onChangeText, onBlur, ...props }, ref) => {
+  (
+    {
+      value,
+      onChange,
+      thousandSeparators = false,
+      stepper = true,
+      step,
+      min,
+      max,
+      endAdornment,
+      onChangeText,
+      onBlur,
+      ...props
+    },
+    ref
+  ) => {
     // What is being typed, so "1." and "-" survive until they become a number.
     const [draft, setDraft] = useState<string | null>(null);
+
+    const stepBounds = { step, min, max };
+    const showStepper = stepper && props.editable !== false;
+
+    const stepValue = (direction: 1 | -1) => {
+      setDraft(null);
+      onChange(stepNumber(value, direction, stepBounds));
+    };
 
     const displayValue = () => {
       // A value changed from outside (a reset, a clamp) wins over the draft.
@@ -53,6 +83,20 @@ export const NumberInput: ForwardRefExoticComponent<
         keyboardType="decimal-pad"
         {...props}
         value={displayValue()}
+        endAdornment={
+          showStepper ? (
+            <>
+              {endAdornment}
+              <NumberStepper
+                onStep={stepValue}
+                canIncrease={canStep(value, 1, stepBounds)}
+                canDecrease={canStep(value, -1, stepBounds)}
+              />
+            </>
+          ) : (
+            endAdornment
+          )
+        }
         onChangeText={text => {
           const sanitized = sanitizeDecimalInput(text);
 

@@ -135,6 +135,11 @@ In the tables, "root" means `@oreydelman/myui` or the named subpath; other value
 
 Render dialogs only while open: `{isOpen && <XDialog … />}`.
 
+A dialog inside a clickable card never triggers the card, and a date picker, menu or popper
+opened inside a dialog closes on a tap elsewhere. `FormDialog` keeps its buttons in view; to scroll only
+part of a form, give that part a `ScrollableColumn` with `flex: 1, minHeight: 0`. Don't add `stopPropagation` around them: it hides
+the tap from those popups.
+
 | Name            | Use when                                                  | Key props                                                                                                                   | Don't use for                          |
 | --------------- | --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
 | `AppDialog`     | content panels: dialog on desktop, bottom sheet on mobile | `isOpen`, `closeDialog`, `title`, `titleIcon?`, `forceDialog?`, `maxWidth?`; children are `DialogContent` / `DialogActions` | confirmations, simple forms            |
@@ -146,18 +151,18 @@ Render dialogs only while open: `{isOpen && <XDialog … />}`.
 All `RHF*` fields and `TextInput` need a surrounding react-hook-form `FormProvider`. With a schema
 resolver, don't also pass `required` / `rules`.
 
-| Name                | Use when                                   | Key props                                                                                                            | Don't use for                                 |
-| ------------------- | ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
-| `TextInput`         | any typed field                            | `name`, `label`, `required?`, `type?`, `min?`/`max?`, `minLength?`/`maxLength?`, `thousandSeparators?`, `multiline?` | fields outside a form (MUI `TextField`)       |
-| `RHFSelect`         | pick one from a list                       | `name`, `options: { value, label, content? }[]`                                                                      | 2–4 options (`RHFToggleGroup`)                |
-| `RHFGroupedSelect`  | pick one from grouped options              | `groups: { label?, options }[]`                                                                                      |                                               |
-| `RHFSwitch`         | boolean setting in a form                  | `name`, `label`, `helper?`                                                                                           | immediate settings (`SettingsRow` + `Switch`) |
-| `ToggleGroup`       | 2–4 short options, controlled (no form)    | `options: { value, label, icon?, color? }[]`, `value`, `onChange`                                                    | form fields (`RHFToggleGroup`)                |
-| `RHFToggleGroup`    | 2–4 short options                          | `name`, `options: { value, label, icon?, color? }[]`                                                                 | view switching                                |
-| `RHFIconPicker`     | storing an icon name                       | `name`, `icons: Record<string, Icon>`                                                                                |                                               |
-| `SegmentedToggle`   | view options (not form data)               | `options`, `value`, `onChange`, `ariaLabel`, `equalWidth`                                                            | form values, status filters                   |
-| `MultiSelectChip`   | filtering by several values                | `label`, `items`, `selectedIds`, `onChange`                                                                          | form fields                                   |
-| `buildGroupedItems` | headers and dividers for `MultiSelectChip` | `(groups)`                                                                                                           |                                               |
+| Name                | Use when                                   | Key props                                                                                                                        | Don't use for                                 |
+| ------------------- | ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
+| `TextInput`         | any typed field                            | `name`, `label`, `required?`, `type?`, `min?`/`max?`, `minLength?`/`maxLength?`, `thousandSeparators?`, `stepper?`, `multiline?` | fields outside a form (MUI `TextField`)       |
+| `RHFSelect`         | pick one from a list                       | `name`, `options: { value, label, content? }[]`                                                                                  | 2–4 options (`RHFToggleGroup`)                |
+| `RHFGroupedSelect`  | pick one from grouped options              | `groups: { label?, options }[]`                                                                                                  |                                               |
+| `RHFSwitch`         | boolean setting in a form                  | `name`, `label`, `helper?`                                                                                                       | immediate settings (`SettingsRow` + `Switch`) |
+| `ToggleGroup`       | 2–4 short options, controlled (no form)    | `options: { value, label, icon?, color? }[]`, `value`, `onChange`                                                                | form fields (`RHFToggleGroup`)                |
+| `RHFToggleGroup`    | 2–4 short options                          | `name`, `options: { value, label, icon?, color? }[]`                                                                             | view switching                                |
+| `RHFIconPicker`     | storing an icon name                       | `name`, `icons: Record<string, Icon>`                                                                                            |                                               |
+| `SegmentedToggle`   | view options (not form data)               | `options`, `value`, `onChange`, `ariaLabel`, `equalWidth`                                                                        | form values, status filters                   |
+| `MultiSelectChip`   | filtering by several values                | `label`, `items`, `selectedIds`, `onChange`                                                                                      | form fields                                   |
+| `buildGroupedItems` | headers and dividers for `MultiSelectChip` | `(groups)`                                                                                                                       |                                               |
 
 ## Date (`/date`)
 
