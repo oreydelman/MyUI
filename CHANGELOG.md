@@ -15,6 +15,9 @@ history; where no reason was recorded, none is given.
   `ActionMenu`, `MenuTriggerButton`, `InfoTooltip`, `EditDeleteButtons`, `FileDropZone` and a
   clickable `MetricChip` now keep the click from the card around them but let the page see it.
   Native: no change needed, its dialogs never stopped taps.
+- Fixed: the date calendar (date pickers, `DaySelector`) fits the month: a five-week month no longer
+  leaves an empty band under the days. Why: MUI keeps room for six weeks. Native: its calendar
+  already sizes to the month.
 
 ## 0.18.0 (2026-12-20)
 
