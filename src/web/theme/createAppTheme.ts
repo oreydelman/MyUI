@@ -197,7 +197,15 @@ const buildComponents = (mode: ColorMode, paperColor: string): ThemeOptions['com
       styleOverrides: { root: { height: 'auto' } },
     },
     MuiDayCalendar: {
-      styleOverrides: { slideTransition: { minHeight: 'auto' } },
+      styleOverrides: {
+        // The month grids are stacked absolutely for the slide, so the shown month sets the height
+        // and only the one sliding out stays absolute.
+        slideTransition: {
+          minHeight: 'auto',
+          '& > *': { position: 'relative' },
+          '& > .MuiPickersSlideTransition-slideExit': { position: 'absolute' },
+        },
+      },
     },
   };
 };
