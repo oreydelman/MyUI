@@ -1,5 +1,12 @@
 import TextField, { type TextFieldProps } from '@mui/material/TextField';
-import { type ChangeEvent, forwardRef, useImperativeHandle, useRef, useState } from 'react';
+import {
+  type ChangeEvent,
+  forwardRef,
+  type ReactNode,
+  useImperativeHandle,
+  useRef,
+  useState,
+} from 'react';
 import { type RegisterOptions, useController } from 'react-hook-form';
 
 import {
@@ -8,9 +15,11 @@ import {
   parseDraftNumber,
   sanitizeDecimalInput,
 } from '../../core/forms/numberFormat';
+import { canStep, stepNumber } from '../../core/forms/stepNumber';
 import { useFieldRules } from '../../core/forms/useFieldRules';
 import { useLabels } from '../../core/labels/MyUIProvider';
 import { Column } from '../layout/Column';
+import { NumberStepper } from './NumberStepper';
 
 export type TextInputProps = Omit<TextFieldProps, 'name' | 'required' | 'label' | 'inputRef'> & {
   /** Field path in the surrounding react-hook-form form. */
@@ -28,6 +37,8 @@ export type TextInputProps = Omit<TextFieldProps, 'name' | 'required' | 'label' 
   rules?: RegisterOptions;
   /** For `type="number"`: group thousands while typing. The form value stays a number. */
   thousandSeparators?: boolean;
+  /** For `type="number"`: up and down arrows at the end. Steps by `slotProps.htmlInput.step`, or 1. */
+  stepper?: boolean;
 };
 
 /**
@@ -49,6 +60,7 @@ export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
       maxLength,
       rules,
       thousandSeparators = false,
+      stepper = true,
       type,
       fullWidth = true,
       helperText,
@@ -101,6 +113,30 @@ export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
       onChange?.(event);
     };
 
+    const htmlInputProps = slotProps?.htmlInput as { step?: number | string } | undefined;
+    const stepBounds = { min, max, step: Number(htmlInputProps?.step) || 1 };
+    const currentNumber = typeof field.value === 'number' ? field.value : null;
+    const showStepper = type === 'number' && stepper && !props.disabled;
+
+    const stepValue = (direction: 1 | -1) => {
+      setDraft(null);
+      field.onChange(stepNumber(currentNumber, direction, stepBounds));
+    };
+
+    const inputSlotProps = slotProps?.input as { endAdornment?: ReactNode } | undefined;
+    const endAdornment = showStepper ? (
+      <>
+        {inputSlotProps?.endAdornment}
+        <NumberStepper
+          onStep={stepValue}
+          canIncrease={canStep(currentNumber, 1, stepBounds)}
+          canDecrease={canStep(currentNumber, -1, stepBounds)}
+        />
+      </>
+    ) : (
+      inputSlotProps?.endAdornment
+    );
+
     const displayValue = () => {
       if (!isGrouped) {
         return field.value ?? '';
@@ -135,6 +171,7 @@ export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
           helperText={errorMessage ?? helperText}
           slotProps={{
             ...slotProps,
+            input: { ...inputSlotProps, endAdornment },
             htmlInput: {
               ...(isGrouped && { inputMode: 'decimal' }),
               ...(type === 'number' && { min, max }),

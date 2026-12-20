@@ -48,6 +48,27 @@ describe('TextInput', () => {
     expect(form().getValues('count')).toBeNull();
   });
 
+  it('steps a number with its own arrows, stopping at the bounds', async () => {
+    const { form } = renderInForm(
+      <TextInput name="count" label="Count" type="number" min={0} max={2} />
+    );
+
+    expect(screen.getByRole('button', { name: 'Decrease' })).not.toBeDisabled();
+    await userEvent.click(screen.getByRole('button', { name: 'Increase' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Increase' }));
+    expect(form().getValues('count')).toBe(2);
+    expect(screen.getByRole('button', { name: 'Increase' })).toBeDisabled();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Decrease' }));
+    expect(form().getValues('count')).toBe(1);
+  });
+
+  it('leaves the arrows off when asked', () => {
+    renderInForm(<TextInput name="count" label="Count" type="number" stepper={false} />);
+
+    expect(screen.queryByRole('button', { name: 'Increase' })).toBeNull();
+  });
+
   it('groups thousands without changing the stored number', async () => {
     const { form } = renderInForm(
       <TextInput name="count" label="Count" type="number" thousandSeparators />

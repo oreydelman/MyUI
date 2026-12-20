@@ -30,6 +30,12 @@ history; where no reason was recorded, none is given.
   shorter than its content. Why: in a form that scrolls only part of its fields, the fields
   overlapped. Native: a ScrollView never squeezes its content.
 
+- Added: number fields (`TextInput type="number"`, native `NumberInput`) have their own up and down
+  arrows, styled with the theme and greyed out at `min`/`max`. They step by
+  `slotProps.htmlInput.step` (native: `step`), or 1. Turn them off with `stepper={false}`. New
+  labels: `increase`, `decrease`. Why: the browser's arrows were hidden for clashing with the
+  design, but stepping is still useful.
+
 ## 0.18.0 (2026-12-20)
 
 Lyra moves its day selector, swipe-to-delete and edit/delete buttons to MyUI.

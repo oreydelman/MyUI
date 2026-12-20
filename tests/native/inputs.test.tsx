@@ -70,6 +70,17 @@ describe('NumberInput', () => {
     );
   };
 
+  it('steps with its arrows, stopping at the bounds', async () => {
+    const onStep = jest.fn();
+    await renderNative(<NumberInput label="Count" value={1} onChange={onStep} min={0} max={1} />);
+
+    await fireEvent.press(screen.getByLabelText('Decrease'));
+    expect(onStep).toHaveBeenLastCalledWith(0);
+    expect(screen.getByLabelText('Increase').props.accessibilityState).toMatchObject({
+      disabled: true,
+    });
+  });
+
   it('groups thousands while typing and reports numbers', async () => {
     await renderNative(<Harness />);
     const field = screen.getByLabelText('Amount');

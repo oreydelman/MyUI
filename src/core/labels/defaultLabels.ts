@@ -41,6 +41,8 @@ export interface MyUILabels {
   previousYear: string;
   nextYear: string;
   openCalendar: string;
+  increase: string;
+  decrease: string;
   required: (field: string) => string;
   minValue: (field: string, min: number) => string;
   maxValue: (field: string, max: number) => string;
@@ -97,6 +99,8 @@ export const defaultLabels: MyUILabels = {
   previousYear: 'Previous year',
   nextYear: 'Next year',
   openCalendar: 'Open calendar',
+  increase: 'Increase',
+  decrease: 'Decrease',
   required: field => `${named(field)} is required`,
   minValue: (field, min) => `${named(field)} must be at least ${min}`,
   maxValue: (field, max) => `${named(field)} must be at most ${max}`,
