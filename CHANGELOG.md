@@ -6,6 +6,16 @@ history; where no reason was recorded, none is given.
 
 ## Unreleased
 
+## 0.18.1 (2026-12-20)
+
+- Fixed: a date picker, popper or other "close on outside tap" popup opened inside `AppDialog` or
+  `FormDialog` now closes when you tap elsewhere in the dialog. Why: the dialog stopped every click
+  with React's `stopPropagation`, which also stops the browser event, so the popup's document
+  listener never heard the tap (Lyra's recurring date pills stayed open and stacked). The dialog,
+  `ActionMenu`, `MenuTriggerButton`, `InfoTooltip`, `EditDeleteButtons`, `FileDropZone` and a
+  clickable `MetricChip` now keep the click from the card around them but let the page see it.
+  Native: no change needed, its dialogs never stopped taps.
+
 ## 0.18.0 (2026-12-20)
 
 Lyra moves its day selector, swipe-to-delete and edit/delete buttons to MyUI.

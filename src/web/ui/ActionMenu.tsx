@@ -8,6 +8,8 @@ import { useTheme } from '@mui/material/styles';
 import Tooltip from '@mui/material/Tooltip';
 import { type MouseEvent, type ReactNode } from 'react';
 
+import { stopReactPropagation } from '../utils/events';
+
 export interface ActionMenuItem {
   label: string;
   onClick: () => void;
@@ -44,7 +46,7 @@ export const ActionMenu = ({ open, onClose, items, header, ...menuProps }: Actio
       open={open}
       onClose={onClose}
       // Clicks must not reach a clickable card that contains the menu.
-      onClick={event => event.stopPropagation()}
+      onClick={stopReactPropagation}
       {...menuProps}
     >
       {header && (

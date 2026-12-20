@@ -9,6 +9,7 @@ import { type FieldValues, useFormContext } from 'react-hook-form';
 import { useLabels } from '../../core/labels/MyUIProvider';
 import { usePendingSubmit } from '../../core/usePendingSubmit';
 import { Column } from '../layout/Column';
+import { stopReactPropagation } from '../utils/events';
 import { AppDialog, type BaseDialogProps } from './AppDialog';
 
 export interface FormDialogProps<T extends FieldValues> extends BaseDialogProps {
@@ -76,7 +77,7 @@ export const FormDialog = <T extends FieldValues>({
         noValidate
         onSubmit={event => {
           // A form dialog opened from inside another form must not submit that one too.
-          event.stopPropagation();
+          stopReactPropagation(event);
           void handleSubmit(data => run(() => onSubmit(data)))(event);
         }}
       >

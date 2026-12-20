@@ -16,6 +16,7 @@ import { useIsSmallScreen } from '../hooks/breakpoints';
 import { Row } from '../layout/Row';
 import { radius } from '../theme/tokens';
 import type { ThemeColor } from '../utils/color';
+import { stopReactPropagation } from '../utils/events';
 import { mergeSx } from '../utils/sx';
 
 export interface BaseDialogProps {
@@ -110,7 +111,7 @@ export const AppDialog = ({
         }}
         sx={{ zIndex: theme.zIndex.modal }}
         // Dialogs rendered inside clickable cards must not trigger them.
-        onClick={event => event.stopPropagation()}
+        onClick={stopReactPropagation}
       >
         <Box
           aria-hidden
@@ -157,7 +158,7 @@ export const AppDialog = ({
       open={isOpen}
       onClose={closeDialog}
       onClick={event => {
-        event.stopPropagation();
+        stopReactPropagation(event);
         onClick?.(event);
       }}
     >

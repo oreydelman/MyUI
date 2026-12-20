@@ -229,6 +229,15 @@ describe('cards, menus and rows', () => {
     expect(remove).toHaveBeenCalledOnce();
     expect(edit).not.toHaveBeenCalled();
 
+    const onPage = vi.fn();
+    document.addEventListener('click', onPage);
+    await userEvent.click(screen.getByRole('button', { name: 'More actions' }));
+    document.removeEventListener('click', onPage);
+    // A menu trigger keeps the card closed, but an open popover elsewhere must still close.
+    expect(onPage).toHaveBeenCalled();
+    expect(edit).not.toHaveBeenCalled();
+    await userEvent.keyboard('{Escape}');
+
     screen.getByRole('button', { name: 'Cat' }).focus();
     await userEvent.keyboard('{Enter}');
     expect(edit).toHaveBeenCalledOnce();

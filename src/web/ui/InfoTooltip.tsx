@@ -8,6 +8,7 @@ import { type ReactNode, useState } from 'react';
 import { useLabels } from '../../core/labels/MyUIProvider';
 import { useIsMobile } from '../hooks/breakpoints';
 import { duration, infoTooltipColors, radius, sizes } from '../theme/tokens';
+import { stopReactPropagation } from '../utils/events';
 
 const ICON_SIZES = { small: 20, medium: 24 } as const;
 
@@ -66,7 +67,7 @@ export const InfoTooltip = ({
       <ButtonBase
         aria-label={label ?? labels.help}
         onClick={event => {
-          event.stopPropagation();
+          stopReactPropagation(event);
           setIsOpen(previous => !previous);
         }}
         sx={{

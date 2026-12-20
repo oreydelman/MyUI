@@ -5,6 +5,7 @@ import type { MouseEvent } from 'react';
 
 import { useLabels } from '../../core/labels/MyUIProvider';
 import { Row, type RowProps } from '../layout/Row';
+import { stopReactPropagation } from '../utils/events';
 
 export interface EditDeleteButtonsProps extends Omit<RowProps, 'children'> {
   /** Leave out to show only the delete button. */
@@ -37,7 +38,7 @@ export const EditDeleteButtons = ({
   const deleteText = deleteLabel ?? labels.delete;
 
   const runAlone = (action: () => void) => (event: MouseEvent) => {
-    event.stopPropagation();
+    stopReactPropagation(event);
     action();
   };
 

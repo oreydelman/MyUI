@@ -40,6 +40,30 @@ describe('AppDialog', () => {
     );
     expect(screen.getByRole('button', { name: 'Close' })).toBeInTheDocument();
   });
+
+  it.each([1280, 390])(
+    'keeps clicks from the card it sits in, but the page still sees them (%ipx)',
+    async width => {
+      setViewport(width);
+      const onCard = vi.fn();
+      const onPage = vi.fn();
+      document.addEventListener('click', onPage);
+
+      renderUI(
+        // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions
+        <div onClick={onCard}>
+          <AppDialog isOpen closeDialog={() => {}} title="Share">
+            <button type="button">Inside</button>
+          </AppDialog>
+        </div>
+      );
+      await userEvent.click(screen.getByRole('button', { name: 'Inside' }));
+      document.removeEventListener('click', onPage);
+
+      expect(onCard).not.toHaveBeenCalled();
+      expect(onPage).toHaveBeenCalled();
+    }
+  );
 });
 
 describe('ConfirmDialog', () => {
