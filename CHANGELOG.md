@@ -22,6 +22,10 @@ history; where no reason was recorded, none is given.
 - Fixed: number fields no longer show the browser's up/down arrows. Why: they clashed with the design
   (Lyra's amount field). Native: its fields never had them.
 
+- Fixed: `FormDialog` keeps its buttons in view: the fields scroll, the actions stay. A child can
+  scroll alone (a `ScrollableColumn` with `flex: 1, minHeight: 0`) while fields above it stay put.
+  Why: a long form scrolled the whole dialog, buttons included. Native already worked this way.
+
 ## 0.18.0 (2026-12-20)
 
 Lyra moves its day selector, swipe-to-delete and edit/delete buttons to MyUI.

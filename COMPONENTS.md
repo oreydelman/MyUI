@@ -136,7 +136,8 @@ In the tables, "root" means `@oreydelman/myui` or the named subpath; other value
 Render dialogs only while open: `{isOpen && <XDialog … />}`.
 
 A dialog inside a clickable card never triggers the card, and a date picker, menu or popper
-opened inside a dialog closes on a tap elsewhere. Don't add `stopPropagation` around them: it hides
+opened inside a dialog closes on a tap elsewhere. `FormDialog` keeps its buttons in view; to scroll only
+part of a form, give that part a `ScrollableColumn` with `flex: 1, minHeight: 0`. Don't add `stopPropagation` around them: it hides
 the tap from those popups.
 
 | Name            | Use when                                                  | Key props                                                                                                                   | Don't use for                          |
