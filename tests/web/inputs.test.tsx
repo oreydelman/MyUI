@@ -2,7 +2,7 @@ import HomeIcon from '@mui/icons-material/Home';
 import PetsIcon from '@mui/icons-material/Pets';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
-import { act, screen } from '@testing-library/react';
+import { act, fireEvent, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import dayjs from 'dayjs';
 import { createRef } from 'react';
@@ -61,6 +61,29 @@ describe('TextInput', () => {
 
     await userEvent.click(screen.getByRole('button', { name: 'Decrease' }));
     expect(form().getValues('count')).toBe(1);
+  });
+
+  it('keeps stepping, faster, while an arrow is held', () => {
+    vi.useFakeTimers();
+    onTestFinished(() => {
+      vi.useRealTimers();
+    });
+    const { form } = renderInForm(<TextInput name="count" label="Count" type="number" />);
+    const increase = screen.getByRole('button', { name: 'Increase' });
+
+    fireEvent.pointerDown(increase);
+    expect(form().getValues('count')).toBe(1);
+
+    act(() => vi.advanceTimersByTime(400));
+    expect(form().getValues('count')).toBe(2);
+
+    // Each repeat comes sooner than the last.
+    [150, 128, 109].forEach(interval => act(() => vi.advanceTimersByTime(interval)));
+    expect(form().getValues('count')).toBe(5);
+
+    fireEvent.pointerUp(increase);
+    act(() => vi.advanceTimersByTime(1000));
+    expect(form().getValues('count')).toBe(5);
   });
 
   it('leaves the arrows off when asked', () => {

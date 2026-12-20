@@ -32,7 +32,8 @@ history; where no reason was recorded, none is given.
 
 - Added: number fields (`TextInput type="number"`, native `NumberInput`) have their own up and down
   arrows, styled with the theme and greyed out at `min`/`max`. They step by
-  `slotProps.htmlInput.step` (native: `step`), or 1. Turn them off with `stepper={false}`. New
+  `slotProps.htmlInput.step` (native: `step`), or 1. Holding an arrow keeps stepping, slowly at
+  first, then faster up to a top speed (shared `usePressRepeat`). Turn them off with `stepper={false}`. New
   labels: `increase`, `decrease`. Why: the browser's arrows were hidden for clashing with the
   design, but stepping is still useful.
 

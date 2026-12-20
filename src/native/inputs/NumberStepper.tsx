@@ -1,5 +1,7 @@
+import { useEffect, useRef } from 'react';
 import { Pressable, View } from 'react-native';
 
+import { usePressRepeat } from '../../core/hooks/usePressRepeat';
 import { useLabels } from '../../core/labels/MyUIProvider';
 import { Icon } from '../primitives/Icon';
 import { useTheme } from '../theme/AppThemeProvider';
@@ -18,6 +20,16 @@ const HIT_SLOP = { top: 6, bottom: 6, left: 8, right: 8 };
 export const NumberStepper = ({ onStep, canIncrease, canDecrease }: NumberStepperProps) => {
   const theme = useTheme();
   const labels = useLabels();
+  const { start, stop } = usePressRepeat();
+  // Each repeat steps from the latest value, not the one the press started on.
+  const latestStep = useRef(onStep);
+  latestStep.current = onStep;
+
+  useEffect(() => {
+    if (!canIncrease || !canDecrease) {
+      stop();
+    }
+  }, [canIncrease, canDecrease, stop]);
 
   const renderButton = (direction: 1 | -1, enabled: boolean) => (
     <Pressable
@@ -26,7 +38,8 @@ export const NumberStepper = ({ onStep, canIncrease, canDecrease }: NumberSteppe
       accessibilityState={{ disabled: !enabled }}
       disabled={!enabled}
       hitSlop={HIT_SLOP}
-      onPress={() => onStep(direction)}
+      onPressIn={() => start(() => latestStep.current(direction))}
+      onPressOut={stop}
       style={({ pressed }) => ({
         width: 28,
         height: 20,
