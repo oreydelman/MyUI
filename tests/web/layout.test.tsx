@@ -52,6 +52,16 @@ describe('layout primitives', () => {
     expect(screen.getByText('scroll')).toHaveStyle({ overflowX: 'auto', overflowY: 'auto' });
   });
 
+  it('scrolls its rows instead of squeezing them when it is shorter than its content', () => {
+    renderUI(
+      <ScrollableColumn maxHeight={50}>
+        <div>first row</div>
+      </ScrollableColumn>
+    );
+
+    expect(screen.getByText('first row')).toHaveStyle({ flexShrink: '0' });
+  });
+
   it('lets a plain sx clear its responsive padding', () => {
     // jsdom ignores @media when computing styles, so read the rules emitted for the element.
     const cssFor = (element: HTMLElement) =>

@@ -22,6 +22,8 @@ export const ScrollableColumn = forwardRef<HTMLDivElement, ScrollableColumnProps
       overflowY: 'auto',
       overflowX: 'hidden',
       pr: { xs: 0, md: 1 },
+      // Content taller than the column scrolls; flex would otherwise squeeze the rows into each other.
+      '& > *': { flexShrink: 0 },
     } as const;
     // A plain sx object replaces the defaults key by key, so `pr: 0` also clears the responsive
     // `md` padding instead of losing to its media query.

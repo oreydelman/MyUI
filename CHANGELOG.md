@@ -26,6 +26,10 @@ history; where no reason was recorded, none is given.
   scroll alone (a `ScrollableColumn` with `flex: 1, minHeight: 0`) while fields above it stay put.
   Why: a long form scrolled the whole dialog, buttons included. Native already worked this way.
 
+- Fixed: `ScrollableColumn` scrolls its rows instead of squeezing them into each other when it is
+  shorter than its content. Why: in a form that scrolls only part of its fields, the fields
+  overlapped. Native: a ScrollView never squeezes its content.
+
 ## 0.18.0 (2026-12-20)
 
 Lyra moves its day selector, swipe-to-delete and edit/delete buttons to MyUI.
