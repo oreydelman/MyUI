@@ -70,6 +70,7 @@ Path alias: `@/` → `src/`.
 | Top bar | 54 |
 | Sidebar header | 56 |
 | Sidebar width open / collapsed | 255 / 64 |
+| Phone drawer width | 246 |
 | Bottom nav (+ safe area) / center FAB | 60 / 56 |
 | Sidebar row desktop / mobile | 40 / 44 |
 | Icon frame small / medium | 28 (icon 16) / 40 (icon 20) |
@@ -954,7 +955,7 @@ export default NavBar;
 | Part | Spec |
 |---|---|
 | Container (desktop) | `Paper elevation={0}`, radius 0, 1px end border, width 255 ↔ 64 animated |
-| Container (mobile) | `SwipeableDrawer`, swipe edge 24px, always "expanded" |
+| Container (mobile) | `SwipeableDrawer`, width 246, swipe edge 24px, always "expanded"; a released swipe slides on from where the finger let go |
 | Column order | header (56px: logo 32 + wordmark, bottom border; close X `< sm`) → context switcher (optional) → scrollable nav → promo card (optional) → footer (feedback row, divider, avatar → user menu, legal links) |
 | Collapsed | logo 40 only; icons centered; tooltips `placement="right"`; section headers replaced by dividers; all groups open; footer stacks theme, language, avatar |
 | Nav row | desktop 40px with 2px vertical gap, `px: 1`; mobile 44px, padding `4px 8px`; radius 12; icon slot 24 + `mr: 1`; nested `pl: 4` |

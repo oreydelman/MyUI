@@ -6,6 +6,18 @@ history; where no reason was recorded, none is given.
 
 ## Unreleased
 
+## 0.21.1 (2026-12-22)
+
+- Fixed: the web phone drawer no longer flashes fully open when a swipe is let go. A part-way swipe
+  now slides back from where the finger let go, a swipe that closes it slides out from there, and a
+  swipe that opens it slides on from there. Why: MUI's `Slide` measures the drawer with its
+  position cleared before sliding, and the browser started every slide from fully open (Lyra on
+  Android: the drawer snapped open for a moment, then vanished). Native: its drawer has its own
+  swipe code and never did this.
+- Changed: the phone drawer is 246 wide, down from 255 (web and native, new `sizes.drawerWidth`).
+  The desktop sidebar stays 255. Why: Or wants it a little narrower; 246 still keeps Lyra's
+  "Terms of Service • Privacy Policy" row on one line in English (its longest language).
+
 ## 0.21.0 (2026-12-22)
 
 - Added: `SettingsDialog` (web and native), Lyra's settings window: sections at the side with the

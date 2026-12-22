@@ -53,6 +53,8 @@ export const sizes = {
   compactControl: 30,
   menuTrigger: 32,
   sidebarWidth: 255,
+  /** The phone drawer: narrower than the sidebar, still fits Lyra's footer links on one line. */
+  drawerWidth: 246,
   sidebarCollapsedWidth: 64,
   bottomNavHeight: 60,
   fab: 56,

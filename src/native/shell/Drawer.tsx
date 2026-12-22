@@ -95,7 +95,7 @@ export const Drawer = ({
   const { start } = useSideInsets();
   const { collapsed, toggle } = useCollapsedSections(storage, storageKey);
   const { isMounted, progress, reduceMotion } = useDrawerTransition(isOpen);
-  const width = theme.sizes.sidebarWidth + start;
+  const width = theme.sizes.drawerWidth + start;
   const closeDrag = useCloseDrag({
     progress,
     width,

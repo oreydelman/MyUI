@@ -13,6 +13,7 @@ import { DesktopNavigation } from './DesktopNavigation';
 import { DrawerNavigation } from './DrawerNavigation';
 import { SidebarContext } from './SidebarContext';
 import { type SidebarBrand, SidebarHeader } from './SidebarHeader';
+import { useSwipeReleasePosition } from './useSwipeReleasePosition';
 
 export interface SidebarProps {
   sections: NavSection[];
@@ -56,6 +57,7 @@ export const Sidebar = ({
   const isSmallScreen = useIsSmallScreen();
   const labels = useLabels();
   const isExpanded = isSmallScreen || expanded;
+  const slideFromRelease = useSwipeReleasePosition();
 
   const context = useMemo(
     () => ({
@@ -94,7 +96,10 @@ export const Sidebar = ({
         swipeAreaWidth={24}
         disableDiscovery={false}
         keepMounted
-        slotProps={{ paper: { sx: { width: sizes.sidebarWidth, borderRadius: 0 } } }}
+        slotProps={{
+          paper: { sx: { width: sizes.drawerWidth, borderRadius: 0 } },
+          transition: slideFromRelease,
+        }}
       >
         {content}
       </SwipeableDrawer>

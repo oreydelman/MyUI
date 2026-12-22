@@ -1,6 +1,6 @@
 import HomeIcon from '@mui/icons-material/Home';
 import SettingsIcon from '@mui/icons-material/Settings';
-import { render, screen, waitFor, within } from '@testing-library/react';
+import { render, renderHook, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { Route, Routes } from 'react-router-dom';
@@ -22,6 +22,7 @@ import {
   usePrimaryAction,
 } from '../../src/web/shell';
 import { getActiveRowTop } from '../../src/web/shell/sidebar/highlight';
+import { useSwipeReleasePosition } from '../../src/web/shell/sidebar/useSwipeReleasePosition';
 import { AppThemeProvider } from '../../src/web/theme';
 import { renderUI, setViewport } from './utils';
 
@@ -198,6 +199,63 @@ describe('shell parts', () => {
     setViewport(720);
     renderUI(ui);
     expect(screen.queryByRole('button', { name: 'Close menu' })).not.toBeInTheDocument();
+  });
+
+  it('makes the phone drawer narrower than the sidebar', () => {
+    setViewport(390);
+    renderUI(
+      <Sidebar
+        sections={navigation.sidebar}
+        mobileOpen
+        onMobileOpen={() => {}}
+        onMobileClose={() => {}}
+      />
+    );
+
+    const paper = document.querySelector('.MuiDrawer-paper');
+
+    expect(paper).not.toBeNull();
+    expect(getComputedStyle(paper as Element).width).toBe('246px');
+  });
+
+  it('starts the drawer slide from where a swipe let go', () => {
+    const { result } = renderHook(() => useSwipeReleasePosition());
+    const paper = document.createElement('div');
+    const slideStarts: string[] = [];
+    Object.defineProperty(paper, 'offsetWidth', {
+      get: () => {
+        slideStarts.push(`${paper.style.transform} / ${paper.style.transition}`);
+
+        return 246;
+      },
+    });
+    result.current.onEnter(paper);
+    paper.style.transform = 'translate(164px, 0px)';
+
+    document.dispatchEvent(new Event('touchend'));
+    // What MUI's Slide leaves on the paper as it starts to slide out.
+    paper.style.transform = 'translateX(246px)';
+    paper.style.transition = 'transform 195ms';
+    result.current.onExiting(paper);
+
+    expect(slideStarts).toEqual(['translate(164px, 0px) / none']);
+    expect(paper.style.transform).toBe('translateX(246px)');
+    expect(paper.style.transition).toBe('transform 195ms');
+  });
+
+  it('leaves a slide alone when no swipe just ended', async () => {
+    const { result } = renderHook(() => useSwipeReleasePosition());
+    const paper = document.createElement('div');
+    result.current.onEnter(paper);
+    paper.style.transform = 'translate(164px, 0px)';
+    document.dispatchEvent(new Event('touchend'));
+    await new Promise(resolve => requestAnimationFrame(resolve));
+
+    paper.style.transform = 'none';
+    result.current.onEntering(paper);
+
+    expect(paper.style.transform).toBe('none');
+    expect(paper.style.transition).toBe('');
   });
 
   it('NavBar offers the drawer on mobile', async () => {
