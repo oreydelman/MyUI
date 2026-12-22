@@ -99,7 +99,7 @@ export const SegmentedToggle = <TValue extends string>({
         {
           gap: theme.spacing(0.5),
           padding: theme.spacing(0.5),
-          borderRadius: theme.radius.pill,
+          borderRadius: theme.radius.row,
           backgroundColor: alpha(theme.colors.text.secondary, 0.08),
         },
         style,
@@ -115,7 +115,7 @@ export const SegmentedToggle = <TValue extends string>({
             width,
             top: target.y,
             height: target.height,
-            borderRadius: theme.radius.pill,
+            borderRadius: theme.radius.control,
             backgroundColor: highlight,
           }}
         />
@@ -142,7 +142,7 @@ export const SegmentedToggle = <TValue extends string>({
                 // icon alone gets a square.
                 minWidth: isIconOnly ? theme.sizes.touchTarget : MIN_OPTION_WIDTH,
                 paddingHorizontal: theme.spacing(isIconOnly ? 0.75 : 1.5),
-                borderRadius: theme.radius.pill,
+                borderRadius: theme.radius.control,
                 // Until the segments are measured, the selected one carries the highlight itself.
                 backgroundColor: isSelected && !target ? highlight : 'transparent',
               },

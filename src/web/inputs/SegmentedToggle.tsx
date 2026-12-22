@@ -106,7 +106,7 @@ export const SegmentedToggle = <TValue extends string>({
           p: '4px',
           width: 'fit-content',
           position: 'relative',
-          borderRadius: radius.pill,
+          borderRadius: radius.row,
           bgcolor: theme => alpha(theme.palette.text.secondary, 0.08),
           // Equal columns in a box that fits its content are all as wide as the widest one.
           ...(equalWidth && {
@@ -125,7 +125,7 @@ export const SegmentedToggle = <TValue extends string>({
           style={box}
           sx={{
             position: 'absolute',
-            borderRadius: radius.pill,
+            borderRadius: radius.control,
             bgcolor: theme => alpha(theme.palette.primary.main, 0.16),
             transition: slide,
             [media.reducedMotion]: { transition: 'none' },
@@ -158,7 +158,7 @@ export const SegmentedToggle = <TValue extends string>({
               minWidth: isIconOnly ? 36 : 72,
               py: 0.5,
               gap: 0.75,
-              borderRadius: radius.pill,
+              borderRadius: radius.control,
               typography: 'body2',
               fontSize: '0.8125rem',
               fontWeight: 600,
