@@ -1,3 +1,4 @@
+import type { SvgIconComponent } from '@mui/icons-material';
 import Box from '@mui/material/Box';
 import ButtonBase from '@mui/material/ButtonBase';
 import { alpha } from '@mui/material/styles';
@@ -9,7 +10,12 @@ import { mergeSx } from '../utils/sx';
 
 export interface SegmentedOption<TValue extends string> {
   value: TValue;
+  /** Also the option's accessible name and tooltip when only the icon shows. */
   label: string;
+  /** Shown before the label, or alone with `iconOnly`. */
+  icon?: SvgIconComponent;
+  /** Shows only the icon; the label stays the accessible name. */
+  iconOnly?: boolean;
 }
 
 export interface SegmentedToggleProps<TValue extends string> extends Omit<
@@ -31,11 +37,16 @@ const slide = ['left', 'width']
   .join(', ');
 
 /**
- * A view switch (range, sort, layout) with 2–4 short options. Not a form field.
+ * A view switch (range, sort, layout) with a few short options, as words or icons. Not a form
+ * field.
  *
  * @example
  * <SegmentedToggle ariaLabel="Range" value={range} onChange={setRange}
  *   options={[{ value: 'week', label: 'Week' }, { value: 'month', label: 'Month' }]} />
+ *
+ * @example Icons only (the label is the accessible name and tooltip)
+ * <SegmentedToggle ariaLabel="View" value={view} onChange={setView}
+ *   options={[{ value: 'list', label: 'List', icon: ViewListOutlined, iconOnly: true }]} />
  */
 export const SegmentedToggle = <TValue extends string>({
   options,
@@ -123,6 +134,8 @@ export const SegmentedToggle = <TValue extends string>({
       )}
       {options.map(option => {
         const isSelected = value === option.value;
+        const Icon = option.icon;
+        const isIconOnly = Boolean(option.iconOnly && Icon);
 
         return (
           <ButtonBase
@@ -135,12 +148,16 @@ export const SegmentedToggle = <TValue extends string>({
               }
             }}
             aria-pressed={isSelected}
+            aria-label={isIconOnly ? option.label : undefined}
+            title={isIconOnly ? option.label : undefined}
             onClick={() => onChange(option.value)}
             sx={{
-              px: 1.5,
-              // A very short label ("Or") still gets an option that looks like the others.
-              minWidth: 72,
+              px: isIconOnly ? 0.75 : 1.5,
+              // A very short label ("Or") still gets an option that looks like the others; an icon
+              // alone gets a square.
+              minWidth: isIconOnly ? 36 : 72,
               py: 0.5,
+              gap: 0.75,
               borderRadius: radius.pill,
               typography: 'body2',
               fontSize: '0.8125rem',
@@ -152,11 +169,15 @@ export const SegmentedToggle = <TValue extends string>({
               bgcolor: theme =>
                 isSelected && !box ? alpha(theme.palette.primary.main, 0.16) : 'transparent',
               transition,
-              [media.coarsePointer]: { minHeight: sizes.touchTarget },
+              [media.coarsePointer]: {
+                minHeight: sizes.touchTarget,
+                ...(isIconOnly && { minWidth: sizes.touchTarget }),
+              },
               [media.reducedMotion]: { transition: 'none' },
             }}
           >
-            {option.label}
+            {Icon && <Icon sx={{ fontSize: 20 }} />}
+            {!isIconOnly && option.label}
           </ButtonBase>
         );
       })}

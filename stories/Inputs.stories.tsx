@@ -1,7 +1,10 @@
+import GridViewOutlined from '@mui/icons-material/GridViewOutlined';
 import HomeIcon from '@mui/icons-material/Home';
 import PetsIcon from '@mui/icons-material/Pets';
 import TrendingDownIcon from '@mui/icons-material/TrendingDown';
 import TrendingUpIcon from '@mui/icons-material/TrendingUp';
+import ViewAgendaOutlined from '@mui/icons-material/ViewAgendaOutlined';
+import ViewListOutlined from '@mui/icons-material/ViewListOutlined';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import type { Meta, StoryObj } from '@storybook/react-vite';
@@ -169,6 +172,28 @@ export const SegmentedToggleEqualWidthStory: StoryObj = {
 export const SegmentedToggleStory: StoryObj = {
   name: 'SegmentedToggle',
   render: () => <Segmented />,
+};
+
+const IconSegmented = () => {
+  const [view, setView] = useState<'cards' | 'grid' | 'list'>('cards');
+
+  return (
+    <SegmentedToggle
+      ariaLabel="View"
+      value={view}
+      onChange={setView}
+      options={[
+        { value: 'cards', label: 'Cards', icon: ViewAgendaOutlined, iconOnly: true },
+        { value: 'grid', label: 'Grid', icon: GridViewOutlined, iconOnly: true },
+        { value: 'list', label: 'List', icon: ViewListOutlined, iconOnly: true },
+      ]}
+    />
+  );
+};
+
+export const SegmentedToggleIconsStory: StoryObj = {
+  name: 'SegmentedToggle icons only',
+  render: () => <IconSegmented />,
 };
 
 const MultiSelect = () => {

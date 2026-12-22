@@ -7,49 +7,49 @@ Every component accepts `sx` (or the underlying MUI props) unless noted. Props w
 
 ## Decision guide
 
-| I need…                                            | Use                                                                        |
-| -------------------------------------------------- | -------------------------------------------------------------------------- |
-| a horizontal / vertical flex container             | `Row` / `Column`                                                           |
-| something centered in the free space               | `Center`                                                                   |
-| the page container                                 | `PageLayout`                                                               |
-| the whole app frame (sidebar, top bar, bottom nav) | `AppLayout` (`/shell`)                                                     |
-| a page title, a create action, top-bar controls    | `usePageHeader`, `usePrimaryAction`, `useNavBarActions`, `useNavBarCenter` |
-| theme, dark/light, RTL                             | `AppThemeProvider` (`/theme`)                                              |
-| a form field                                       | `TextInput`                                                                |
-| a form dropdown                                    | `RHFSelect` (grouped: `RHFGroupedSelect`)                                  |
-| a form on/off value                                | `RHFSwitch`                                                                |
-| a form choice between 2–4 options                  | `RHFToggleGroup`                                                           |
-| a form date or month                               | `RHFDatePicker` (`/date`)                                                  |
-| a form icon choice                                 | `RHFIconPicker`                                                            |
-| a view switch (range, sort) that isn't form data   | `SegmentedToggle`                                                          |
-| a status filter over a list                        | `FilterChips`                                                              |
-| a multi-value filter                               | `MultiSelectChip`                                                          |
-| to browse by month / day                           | `MonthSelector` / `DaySelector` (`/date`)                                  |
-| a create or edit form in a popup                   | `FormDialog`                                                               |
-| a "are you sure?"                                  | `ConfirmDialog`                                                            |
-| any other popup or panel                           | `AppDialog`                                                                |
-| undo instead of confirm (cheap, frequent delete)   | `useUndoableAction` + `UndoSnackbar`                                       |
-| to say an action worked or failed                  | `useSnackbar`                                                              |
-| "nothing here yet" / "no results"                  | `EmptyState`                                                               |
-| "couldn't load"                                    | `ErrorState`                                                               |
-| "loading" in a data region                         | `ListSkeleton` / `CardGridSkeleton`, or `Skeleton` shapes                  |
-| "loading" while the app boots                      | `LoadingScreen`                                                            |
-| a crash screen                                     | `ErrorBoundary` (+ `ErrorFallback`)                                        |
-| a grid of editable things                          | `CardGrid` + `ClickableCard` + `AddTile`                                   |
-| a controlled choice between 2–4 options            | `ToggleGroup`                                                              |
-| the signed-in user's avatar, name and actions      | `AccountMenu`                                                              |
-| a "⋮" menu                                         | `MenuTriggerButton` + `ActionMenu`                                         |
-| a list row                                         | `ListRow` + `IconFrame`                                                    |
-| a titled dashboard card                            | `SectionCard` + `ViewAllLink`                                              |
-| a settings screen                                  | `SettingsGroup` + `SettingsRow`, `ExpandableSection`                       |
-| a status or figure badge                           | `MetricChip`                                                               |
-| a one-tap preset                                   | `QuickPickChip`                                                            |
-| a person's photo, initials or icon                 | `Avatar`                                                                   |
-| a title or name edited in place                    | `EditableText`                                                             |
-| edit and delete at the end of a card or row        | `EditDeleteButtons`                                                        |
-| to add files (drop or choose)                      | `FileDropZone`                                                             |
-| an inline explanation                              | `InfoTooltip`                                                              |
-| a floating create button on desktop                | `ActionFab`                                                                |
+| I need…                                                  | Use                                                                        |
+| -------------------------------------------------------- | -------------------------------------------------------------------------- |
+| a horizontal / vertical flex container                   | `Row` / `Column`                                                           |
+| something centered in the free space                     | `Center`                                                                   |
+| the page container                                       | `PageLayout`                                                               |
+| the whole app frame (sidebar, top bar, bottom nav)       | `AppLayout` (`/shell`)                                                     |
+| a page title, a create action, top-bar controls          | `usePageHeader`, `usePrimaryAction`, `useNavBarActions`, `useNavBarCenter` |
+| theme, dark/light, RTL                                   | `AppThemeProvider` (`/theme`)                                              |
+| a form field                                             | `TextInput`                                                                |
+| a form dropdown                                          | `RHFSelect` (grouped: `RHFGroupedSelect`)                                  |
+| a form on/off value                                      | `RHFSwitch`                                                                |
+| a form choice between 2–4 options                        | `RHFToggleGroup`                                                           |
+| a form date or month                                     | `RHFDatePicker` (`/date`)                                                  |
+| a form icon choice                                       | `RHFIconPicker`                                                            |
+| a view switch (range, sort, layout icons), not form data | `SegmentedToggle`                                                          |
+| a status filter over a list                              | `FilterChips`                                                              |
+| a multi-value filter                                     | `MultiSelectChip`                                                          |
+| to browse by month / day                                 | `MonthSelector` / `DaySelector` (`/date`)                                  |
+| a create or edit form in a popup                         | `FormDialog`                                                               |
+| a "are you sure?"                                        | `ConfirmDialog`                                                            |
+| any other popup or panel                                 | `AppDialog`                                                                |
+| undo instead of confirm (cheap, frequent delete)         | `useUndoableAction` + `UndoSnackbar`                                       |
+| to say an action worked or failed                        | `useSnackbar`                                                              |
+| "nothing here yet" / "no results"                        | `EmptyState`                                                               |
+| "couldn't load"                                          | `ErrorState`                                                               |
+| "loading" in a data region                               | `ListSkeleton` / `CardGridSkeleton`, or `Skeleton` shapes                  |
+| "loading" while the app boots                            | `LoadingScreen`                                                            |
+| a crash screen                                           | `ErrorBoundary` (+ `ErrorFallback`)                                        |
+| a grid of editable things                                | `CardGrid` + `ClickableCard` + `AddTile`                                   |
+| a controlled choice between 2–4 options                  | `ToggleGroup`                                                              |
+| the signed-in user's avatar, name and actions            | `AccountMenu`                                                              |
+| a "⋮" menu                                               | `MenuTriggerButton` + `ActionMenu`                                         |
+| a list row                                               | `ListRow` + `IconFrame`                                                    |
+| a titled dashboard card                                  | `SectionCard` + `ViewAllLink`                                              |
+| a settings screen                                        | `SettingsGroup` + `SettingsRow`, `ExpandableSection`                       |
+| a status or figure badge                                 | `MetricChip`                                                               |
+| a one-tap preset                                         | `QuickPickChip`                                                            |
+| a person's photo, initials or icon                       | `Avatar`                                                                   |
+| a title or name edited in place                          | `EditableText`                                                             |
+| edit and delete at the end of a card or row              | `EditDeleteButtons`                                                        |
+| to add files (drop or choose)                            | `FileDropZone`                                                             |
+| an inline explanation                                    | `InfoTooltip`                                                              |
+| a floating create button on desktop                      | `ActionFab`                                                                |
 
 A data component renders its states in this order: **loading → error → empty → content**.
 
@@ -160,7 +160,7 @@ resolver, don't also pass `required` / `rules`.
 | `ToggleGroup`       | 2–4 short options, controlled (no form)    | `options: { value, label, icon?, color? }[]`, `value`, `onChange`                                                                | form fields (`RHFToggleGroup`)                |
 | `RHFToggleGroup`    | 2–4 short options                          | `name`, `options: { value, label, icon?, color? }[]`                                                                             | view switching                                |
 | `RHFIconPicker`     | storing an icon name                       | `name`, `icons: Record<string, Icon>`                                                                                            |                                               |
-| `SegmentedToggle`   | view options (not form data)               | `options`, `value`, `onChange`, `ariaLabel`, `equalWidth`                                                                        | form values, status filters                   |
+| `SegmentedToggle`   | view options (not form data)               | `options` (`icon?`, `iconOnly?`), `value`, `onChange`, `ariaLabel`, `equalWidth`                                                 | form values, status filters                   |
 | `MultiSelectChip`   | filtering by several values                | `label`, `items`, `selectedIds`, `onChange`                                                                                      | form fields                                   |
 | `buildGroupedItems` | headers and dividers for `MultiSelectChip` | `(groups)`                                                                                                                       |                                               |
 

@@ -38,7 +38,8 @@ export interface SegmentedToggleProps<TValue extends string> extends Omit<ViewPr
 }
 
 /**
- * A view switch (range, sort, layout) with 2–4 short options. Not a form field.
+ * A view switch (range, sort, layout) with a few short options, as words or icons. Not a form
+ * field.
  *
  * @example
  * <SegmentedToggle ariaLabel="Range" value={range} onChange={setRange}
@@ -121,6 +122,7 @@ export const SegmentedToggle = <TValue extends string>({
       ) : null}
       {options.map(option => {
         const isSelected = value === option.value;
+        const isIconOnly = Boolean(option.iconOnly && option.icon);
 
         return (
           <Pressable
@@ -136,9 +138,10 @@ export const SegmentedToggle = <TValue extends string>({
               styles.segment,
               {
                 minHeight: theme.sizes.touchTarget,
-                // A very short label ("Or") still gets an option that looks like the others.
-                minWidth: MIN_OPTION_WIDTH,
-                paddingHorizontal: theme.spacing(1.5),
+                // A very short label ("Or") still gets an option that looks like the others; an
+                // icon alone gets a square.
+                minWidth: isIconOnly ? theme.sizes.touchTarget : MIN_OPTION_WIDTH,
+                paddingHorizontal: theme.spacing(isIconOnly ? 0.75 : 1.5),
                 borderRadius: theme.radius.pill,
                 // Until the segments are measured, the selected one carries the highlight itself.
                 backgroundColor: isSelected && !target ? highlight : 'transparent',
@@ -163,7 +166,7 @@ export const SegmentedToggle = <TValue extends string>({
                   color={isSelected ? 'primary' : 'text.secondary'}
                 />
               ) : null}
-              {option.iconOnly && option.icon ? null : (
+              {isIconOnly ? null : (
                 <AppText
                   variant="body2"
                   weight="semibold"
