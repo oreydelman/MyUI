@@ -8,3 +8,6 @@ export {
 } from './AppDialog';
 export type { ConfirmDialogProps } from './ConfirmDialog';
 export { ConfirmDialog } from './ConfirmDialog';
+export type { SettingsDialogProps, SettingsSection } from './SettingsDialog';
+export { SettingsDialog } from './SettingsDialog';
+export { settingsIcons } from './settingsIcons';

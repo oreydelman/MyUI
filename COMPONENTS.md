@@ -7,49 +7,50 @@ Every component accepts `sx` (or the underlying MUI props) unless noted. Props w
 
 ## Decision guide
 
-| I need…                                                  | Use                                                                        |
-| -------------------------------------------------------- | -------------------------------------------------------------------------- |
-| a horizontal / vertical flex container                   | `Row` / `Column`                                                           |
-| something centered in the free space                     | `Center`                                                                   |
-| the page container                                       | `PageLayout`                                                               |
-| the whole app frame (sidebar, top bar, bottom nav)       | `AppLayout` (`/shell`)                                                     |
-| a page title, a create action, top-bar controls          | `usePageHeader`, `usePrimaryAction`, `useNavBarActions`, `useNavBarCenter` |
-| theme, dark/light, RTL                                   | `AppThemeProvider` (`/theme`)                                              |
-| a form field                                             | `TextInput`                                                                |
-| a form dropdown                                          | `RHFSelect` (grouped: `RHFGroupedSelect`)                                  |
-| a form on/off value                                      | `RHFSwitch`                                                                |
-| a form choice between 2–4 options                        | `RHFToggleGroup`                                                           |
-| a form date or month                                     | `RHFDatePicker` (`/date`)                                                  |
-| a form icon choice                                       | `RHFIconPicker`                                                            |
-| a view switch (range, sort, layout icons), not form data | `SegmentedToggle`                                                          |
-| a status filter over a list                              | `FilterChips`                                                              |
-| a multi-value filter                                     | `MultiSelectChip`                                                          |
-| to browse by month / day                                 | `MonthSelector` / `DaySelector` (`/date`)                                  |
-| a create or edit form in a popup                         | `FormDialog`                                                               |
-| a "are you sure?"                                        | `ConfirmDialog`                                                            |
-| any other popup or panel                                 | `AppDialog`                                                                |
-| undo instead of confirm (cheap, frequent delete)         | `useUndoableAction` + `UndoSnackbar`                                       |
-| to say an action worked or failed                        | `useSnackbar`                                                              |
-| "nothing here yet" / "no results"                        | `EmptyState`                                                               |
-| "couldn't load"                                          | `ErrorState`                                                               |
-| "loading" in a data region                               | `ListSkeleton` / `CardGridSkeleton`, or `Skeleton` shapes                  |
-| "loading" while the app boots                            | `LoadingScreen`                                                            |
-| a crash screen                                           | `ErrorBoundary` (+ `ErrorFallback`)                                        |
-| a grid of editable things                                | `CardGrid` + `ClickableCard` + `AddTile`                                   |
-| a controlled choice between 2–4 options                  | `ToggleGroup`                                                              |
-| the signed-in user's avatar, name and actions            | `AccountMenu`                                                              |
-| a "⋮" menu                                               | `MenuTriggerButton` + `ActionMenu`                                         |
-| a list row                                               | `ListRow` + `IconFrame`                                                    |
-| a titled dashboard card                                  | `SectionCard` + `ViewAllLink`                                              |
-| a settings screen                                        | `SettingsGroup` + `SettingsRow`, `ExpandableSection`                       |
-| a status or figure badge                                 | `MetricChip`                                                               |
-| a one-tap preset                                         | `QuickPickChip`                                                            |
-| a person's photo, initials or icon                       | `Avatar`                                                                   |
-| a title or name edited in place                          | `EditableText`                                                             |
-| edit and delete at the end of a card or row              | `EditDeleteButtons`                                                        |
-| to add files (drop or choose)                            | `FileDropZone`                                                             |
-| an inline explanation                                    | `InfoTooltip`                                                              |
-| a floating create button on desktop                      | `ActionFab`                                                                |
+| I need…                                                  | Use                                                                                          |
+| -------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| a horizontal / vertical flex container                   | `Row` / `Column`                                                                             |
+| something centered in the free space                     | `Center`                                                                                     |
+| the page container                                       | `PageLayout`                                                                                 |
+| the whole app frame (sidebar, top bar, bottom nav)       | `AppLayout` (`/shell`)                                                                       |
+| a page title, a create action, top-bar controls          | `usePageHeader`, `usePrimaryAction`, `useNavBarActions`, `useNavBarCenter`                   |
+| theme, dark/light, RTL                                   | `AppThemeProvider` (`/theme`)                                                                |
+| a form field                                             | `TextInput`                                                                                  |
+| a form dropdown                                          | `RHFSelect` (grouped: `RHFGroupedSelect`)                                                    |
+| a form on/off value                                      | `RHFSwitch`                                                                                  |
+| `LanguageSelect`                                         | the language menu in settings, with flags                                                    | `label`, `value`, `languages: { code, label, flag }[]`, `onChange` | other choices (`RHFSelect`) |
+| a form choice between 2–4 options                        | `RHFToggleGroup`                                                                             |
+| a form date or month                                     | `RHFDatePicker` (`/date`)                                                                    |
+| a form icon choice                                       | `RHFIconPicker`                                                                              |
+| a view switch (range, sort, layout icons), not form data | `SegmentedToggle`                                                                            |
+| a status filter over a list                              | `FilterChips`                                                                                |
+| a multi-value filter                                     | `MultiSelectChip`                                                                            |
+| to browse by month / day                                 | `MonthSelector` / `DaySelector` (`/date`)                                                    |
+| a create or edit form in a popup                         | `FormDialog`                                                                                 |
+| a "are you sure?"                                        | `ConfirmDialog`                                                                              |
+| any other popup or panel                                 | `AppDialog`                                                                                  |
+| undo instead of confirm (cheap, frequent delete)         | `useUndoableAction` + `UndoSnackbar`                                                         |
+| to say an action worked or failed                        | `useSnackbar`                                                                                |
+| "nothing here yet" / "no results"                        | `EmptyState`                                                                                 |
+| "couldn't load"                                          | `ErrorState`                                                                                 |
+| "loading" in a data region                               | `ListSkeleton` / `CardGridSkeleton`, or `Skeleton` shapes                                    |
+| "loading" while the app boots                            | `LoadingScreen`                                                                              |
+| a crash screen                                           | `ErrorBoundary` (+ `ErrorFallback`)                                                          |
+| a grid of editable things                                | `CardGrid` + `ClickableCard` + `AddTile`                                                     |
+| a controlled choice between 2–4 options                  | `ToggleGroup`                                                                                |
+| the signed-in user's avatar, name and actions            | `AccountMenu`                                                                                |
+| a "⋮" menu                                               | `MenuTriggerButton` + `ActionMenu`                                                           |
+| a list row                                               | `ListRow` + `IconFrame`                                                                      |
+| a titled dashboard card                                  | `SectionCard` + `ViewAllLink`                                                                |
+| a settings screen                                        | `SettingsDialog` with `SettingsGroup` + `SettingsRow`, `LanguageSelect`, `ExpandableSection` |
+| a status or figure badge                                 | `MetricChip`                                                                                 |
+| a one-tap preset                                         | `QuickPickChip`                                                                              |
+| a person's photo, initials or icon                       | `Avatar`                                                                                     |
+| a title or name edited in place                          | `EditableText`                                                                               |
+| edit and delete at the end of a card or row              | `EditDeleteButtons`                                                                          |
+| to add files (drop or choose)                            | `FileDropZone`                                                                               |
+| an inline explanation                                    | `InfoTooltip`                                                                                |
+| a floating create button on desktop                      | `ActionFab`                                                                                  |
 
 A data component renders its states in this order: **loading → error → empty → content**.
 
@@ -140,11 +141,12 @@ opened inside a dialog closes on a tap elsewhere. `FormDialog` keeps its buttons
 part of a form, give that part a `ScrollableColumn` with `flex: 1, minHeight: 0`. Don't add `stopPropagation` around them: it hides
 the tap from those popups.
 
-| Name            | Use when                                                  | Key props                                                                                                                   | Don't use for                          |
-| --------------- | --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
-| `AppDialog`     | content panels: dialog on desktop, bottom sheet on mobile | `isOpen`, `closeDialog`, `title`, `titleIcon?`, `forceDialog?`, `maxWidth?`; children are `DialogContent` / `DialogActions` | confirmations, simple forms            |
-| `FormDialog`    | create / edit forms (inside `FormProvider`)               | `title`, `onSubmit` (throw or return `false` to stay open), `isUpdateForm?`, `submitLabel?`, `isPending?`                   | multi-step flows (compose `AppDialog`) |
-| `ConfirmDialog` | delete, leave, remove, "are you sure"                     | `title`, `description?`, `onConfirm`, `confirmLabel?`, `confirmColor?`, `isPending?`, `titleIcon?`, `children?`             | forms; cheap deletes (use undo)        |
+| Name             | Use when                                                  | Key props                                                                                                                   | Don't use for                          |
+| ---------------- | --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
+| `AppDialog`      | content panels: dialog on desktop, bottom sheet on mobile | `isOpen`, `closeDialog`, `title`, `titleIcon?`, `forceDialog?`, `maxWidth?`; children are `DialogContent` / `DialogActions` | confirmations, simple forms            |
+| `FormDialog`     | create / edit forms (inside `FormProvider`)               | `title`, `onSubmit` (throw or return `false` to stay open), `isUpdateForm?`, `submitLabel?`, `isPending?`                   | multi-step flows (compose `AppDialog`) |
+| `ConfirmDialog`  | delete, leave, remove, "are you sure"                     | `title`, `description?`, `onConfirm`, `confirmLabel?`, `confirmColor?`, `isPending?`, `titleIcon?`, `children?`             | forms; cheap deletes (use undo)        |
+| `SettingsDialog` | an app\'s settings, in sections                           | `title`, `sections: { id, label, icon, content }[]`, `initialSection?`                                                      | one short form (`FormDialog`)          |
 
 ## Inputs (root, `/inputs`)
 
@@ -157,6 +159,7 @@ resolver, don't also pass `required` / `rules`.
 | `RHFSelect`         | pick one from a list                       | `name`, `options: { value, label, content? }[]`                                                                                  | 2–4 options (`RHFToggleGroup`)                |
 | `RHFGroupedSelect`  | pick one from grouped options              | `groups: { label?, options }[]`                                                                                                  |                                               |
 | `RHFSwitch`         | boolean setting in a form                  | `name`, `label`, `helper?`                                                                                                       | immediate settings (`SettingsRow` + `Switch`) |
+| `LanguageSelect`    | the language menu in settings, with flags  | `label`, `value`, `languages: { code, label, flag }[]`, `onChange`                                                               | other choices (`RHFSelect`)                   |
 | `ToggleGroup`       | 2–4 short options, controlled (no form)    | `options: { value, label, icon?, color? }[]`, `value`, `onChange`                                                                | form fields (`RHFToggleGroup`)                |
 | `RHFToggleGroup`    | 2–4 short options                          | `name`, `options: { value, label, icon?, color? }[]`                                                                             | view switching                                |
 | `RHFIconPicker`     | storing an icon name                       | `name`, `icons: Record<string, Icon>`                                                                                            |                                               |

@@ -124,29 +124,31 @@ top padding.
 
 Render dialogs only while open. Dialogs draw above toasts.
 
-| Name                                       | Use when                      | Key props                                                           |
-| ------------------------------------------ | ----------------------------- | ------------------------------------------------------------------- |
-| `AppDialog`                                | sheet below 900, dialog above | `isOpen`, `closeDialog`, `title`, `forceDialog`, `maxWidth`         |
-| `DialogContent`, `DialogActions`           | its body and buttons          |                                                                     |
-| `useDialogActionStyle`, `useDialogVariant` | sizing buttons in a sheet     | `useDialogActionStyle(isPrimary)`                                   |
-| `ConfirmDialog`                            | confirmations                 | `title`, `description`, `onConfirm`, `confirmLabel`, `confirmColor` |
+| Name                                       | Use when                        | Key props                                                                                            |
+| ------------------------------------------ | ------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `AppDialog`                                | sheet below 900, dialog above   | `isOpen`, `closeDialog`, `title`, `forceDialog`, `maxWidth`                                          |
+| `DialogContent`, `DialogActions`           | its body and buttons            |                                                                                                      |
+| `useDialogActionStyle`, `useDialogVariant` | sizing buttons in a sheet       | `useDialogActionStyle(isPrimary)`                                                                    |
+| `ConfirmDialog`                            | confirmations                   | `title`, `description`, `onConfirm`, `confirmLabel`, `confirmColor`                                  |
+| `SettingsDialog`                           | an app\'s settings, in sections | `title`, `sections` (`id`, `label`, `icon`, `content`), `initialSection`; icons from `settingsIcons` |
 
 ## Inputs (`/native`, controlled)
 
 Fields take `label`, `error`, `helperText`, `containerStyle`, `size` (`small` for dense forms).
 
-| Name                                   | Use when                  | Key props                                                                                                                     |
-| -------------------------------------- | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| `Input`                                | free text                 | RN `TextInput` props, `startAdornment`, `endAdornment`                                                                        |
-| `NumberInput`                          | numbers, up to 2 decimals | `value: number \| null`, `onChange`, `thousandSeparators`                                                                     |
-| `SelectInput`                          | one of a list             | `value`, `onChange`, `options` or `groups`, `presentation` (`sheet` / `dropdown`), `variant` (`field` / `text`), `searchable` |
-| `SwitchInput`                          | on/off                    | `label`, `helper`, `value`, `onChange`                                                                                        |
-| `ToggleGroup`                          | 2–4 form choices          | `options`, `value`, `onChange`                                                                                                |
-| `SegmentedToggle`                      | view switch               | `options` (`icon?`, `iconOnly?`), `value`, `onChange`, `equalWidth`                                                           |
-| `MultiSelectChip`, `buildGroupedItems` | multi-value filter        | `items`, `selectedIds`, `onChange`                                                                                            |
-| `IconPickerInput`                      | storing an icon name      | `icons`, `value`, `onChange`                                                                                                  |
-| `DateInput`                            | date or month             | `value` (`YYYY-MM-DD`), `monthYearOnly`, `minDate`, `maxDate`, `formatValue`                                                  |
-| `MonthSelector`, `DaySelector`         | stepping through periods  | `value`, `onChange`, `formatLabel`                                                                                            |
+| Name                                   | Use when                                  | Key props                                                                                                                     |
+| -------------------------------------- | ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `Input`                                | free text                                 | RN `TextInput` props, `startAdornment`, `endAdornment`                                                                        |
+| `NumberInput`                          | numbers, up to 2 decimals                 | `value: number \| null`, `onChange`, `thousandSeparators`                                                                     |
+| `SelectInput`                          | one of a list                             | `value`, `onChange`, `options` or `groups`, `presentation` (`sheet` / `dropdown`), `variant` (`field` / `text`), `searchable` |
+| `LanguageSelect`                       | the language menu in settings, with flags | `label`, `value`, `languages` (`code`, `label`, `flag`), `onChange`                                                           |
+| `SwitchInput`                          | on/off                                    | `label`, `helper`, `value`, `onChange`                                                                                        |
+| `ToggleGroup`                          | 2–4 form choices                          | `options`, `value`, `onChange`                                                                                                |
+| `SegmentedToggle`                      | view switch                               | `options` (`icon?`, `iconOnly?`), `value`, `onChange`, `equalWidth`                                                           |
+| `MultiSelectChip`, `buildGroupedItems` | multi-value filter                        | `items`, `selectedIds`, `onChange`                                                                                            |
+| `IconPickerInput`                      | storing an icon name                      | `icons`, `value`, `onChange`                                                                                                  |
+| `DateInput`                            | date or month                             | `value` (`YYYY-MM-DD`), `monthYearOnly`, `minDate`, `maxDate`, `formatValue`                                                  |
+| `MonthSelector`, `DaySelector`         | stepping through periods                  | `value`, `onChange`, `formatLabel`                                                                                            |
 
 Month and weekday names follow the device locale; pass the formatters to follow the app's language.
 `NumberInput`'s keyboard has no minus key on iOS: override `keyboardType` for negatives.

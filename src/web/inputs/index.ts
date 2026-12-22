@@ -1,5 +1,7 @@
 export type { RHFIconPickerProps } from './iconPicker/RHFIconPicker';
 export { RHFIconPicker } from './iconPicker/RHFIconPicker';
+export type { LanguageOption, LanguageSelectProps } from './LanguageSelect';
+export { LanguageSelect } from './LanguageSelect';
 export type { MultiSelectGroup, MultiSelectItem } from './multiSelect/buildGroupedItems';
 export { buildGroupedItems } from './multiSelect/buildGroupedItems';
 export type { MultiSelectChipProps } from './multiSelect/MultiSelectChip';

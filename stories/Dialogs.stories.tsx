@@ -1,3 +1,5 @@
+import HubOutlinedIcon from '@mui/icons-material/HubOutlined';
+import TuneIcon from '@mui/icons-material/Tune';
 import {
   Button,
   Card,
@@ -11,9 +13,10 @@ import { useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 
 import { RHFDatePicker } from '../src/web/date';
-import { AppDialog, ConfirmDialog, FormDialog } from '../src/web/dialogs';
+import { AppDialog, ConfirmDialog, FormDialog, SettingsDialog } from '../src/web/dialogs';
 import { useOpen } from '../src/web/hooks';
-import { TextInput } from '../src/web/inputs';
+import { LanguageSelect, TextInput } from '../src/web/inputs';
+import { SettingsGroup, SettingsRow } from '../src/web/ui';
 
 const meta: Meta = { title: 'Dialogs/Components' };
 
@@ -112,6 +115,56 @@ const DialogInCardDemo = () => {
   );
 };
 
+const SettingsDialogDemo = () => {
+  const [isOpen, open, close] = useOpen(true);
+  const [language, setLanguage] = useState('en');
+
+  return (
+    <>
+      <Button onClick={open}>Settings</Button>
+      {isOpen && (
+        <SettingsDialog
+          isOpen
+          closeDialog={close}
+          title="Settings"
+          sections={[
+            {
+              id: 'general',
+              label: 'General',
+              icon: TuneIcon,
+              content: (
+                <SettingsGroup title="General">
+                  <SettingsRow label="Language">
+                    <LanguageSelect
+                      label="Language"
+                      value={language}
+                      onChange={setLanguage}
+                      languages={[
+                        { code: 'en', label: 'English', flag: 'GB' },
+                        { code: 'he', label: 'עברית', flag: 'IL' },
+                      ]}
+                    />
+                  </SettingsRow>
+                </SettingsGroup>
+              ),
+            },
+            {
+              id: 'apps',
+              label: 'Connected apps',
+              icon: HubOutlinedIcon,
+              content: <Typography>Nothing is connected yet.</Typography>,
+            },
+          ]}
+        />
+      )}
+    </>
+  );
+};
+
+export const SettingsDialogStory: StoryObj = {
+  name: 'SettingsDialog',
+  render: () => <SettingsDialogDemo />,
+};
 export const AppDialogStory: StoryObj = { name: 'AppDialog', render: () => <AppDialogDemo /> };
 export const DialogInCardStory: StoryObj = {
   name: 'AppDialog inside a card',
