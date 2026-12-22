@@ -43,6 +43,13 @@ export const EmptyStateStory: StoryObj = {
         title="Nothing matches"
         action={{ label: 'Show all', onClick: () => {}, variant: 'outlined' }}
       />
+      <EmptyState
+        icon={TaskIcon}
+        title="No documents yet"
+        description="Drop files here, or choose them."
+        action={{ label: 'Upload a file', onClick: () => {} }}
+        onDropFiles={() => {}}
+      />
       <EmptyState variant="inline" icon={TaskIcon} title="All done" />
     </Column>
   ),

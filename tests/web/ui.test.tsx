@@ -397,6 +397,17 @@ describe('people and files', () => {
     expect(onChange).toHaveBeenCalledTimes(1);
   });
 
+  it('EmptyState hands over dropped files when it takes them', () => {
+    const onDropFiles = vi.fn();
+    renderUI(<EmptyState icon={PetsIcon} title="No pets" onDropFiles={onDropFiles} />);
+    const file = new File(['x'], 'a.pdf', { type: 'application/pdf' });
+
+    fireEvent.drop(screen.getByText('No pets'), {
+      dataTransfer: { files: [file], types: ['Files'] },
+    });
+    expect(onDropFiles).toHaveBeenCalledWith([file]);
+  });
+
   it('FileDropZone hands over dropped files', () => {
     const onFiles = vi.fn();
     renderUI(<FileDropZone onFiles={onFiles} />);

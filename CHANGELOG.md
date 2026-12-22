@@ -6,6 +6,14 @@ history; where no reason was recorded, none is given.
 
 ## Unreleased
 
+## 0.19.0 (2026-12-22)
+
+- Added: `EmptyState` (web and native) takes `onDropFiles`: the whole panel becomes a drop area for
+  files, with `FileDropZone`'s 2px dashed outline that turns primary while files are dragged over
+  it. Computers only (a mouse or trackpad); on a phone or tablet it keeps the plain look. Why:
+  Terra's empty sections offer "Upload a file" and "Enter by hand", and Or wants files dropped
+  straight on them, without a second drop box. `FileDropZone` now shares the same drop handling.
+
 ## 0.18.1 (2026-12-20)
 
 - Fixed: a date picker, popper or other "close on outside tap" popup opened inside `AppDialog` or

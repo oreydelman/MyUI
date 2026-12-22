@@ -2,13 +2,15 @@ import type { SvgIconComponent } from '@mui/icons-material';
 import Button, { type ButtonProps } from '@mui/material/Button';
 import Card, { type CardProps } from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
+import { alpha, type Theme } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
 import type { ReactNode } from 'react';
 
 import { Column } from '../layout/Column';
 import { Row } from '../layout/Row';
-import { radius } from '../theme/tokens';
+import { duration, media, radius } from '../theme/tokens';
 import { mergeSx } from '../utils/sx';
+import { useFileDropTarget } from './useFileDropTarget';
 
 export interface EmptyStateAction {
   label: string;
@@ -37,6 +39,11 @@ export interface EmptyStateProps extends Omit<CardProps, 'title' | 'variant'> {
   align?: 'center' | 'start';
   /** Extra content under the action, or a custom action instead of `action`. */
   children?: ReactNode;
+  /**
+   * Makes the whole panel a drop area for files, with `FileDropZone`'s dashed outline and
+   * highlight. Computers only: on a touch screen it keeps the plain look.
+   */
+  onDropFiles?: (files: File[]) => void;
 }
 
 /**
@@ -56,10 +63,13 @@ export const EmptyState = ({
   variant = 'page',
   align = 'center',
   children,
+  onDropFiles,
   sx,
   ...props
 }: EmptyStateProps) => {
   const isPage = variant === 'page';
+  const drop = useFileDropTarget(onDropFiles);
+  const dropSx = drop.canDrop ? getDropSx(drop.isOver) : undefined;
   const isStart = align === 'start';
 
   const content = (
@@ -103,7 +113,12 @@ export const EmptyState = ({
 
   if (!isPage) {
     return (
-      <Column flex={1} justifyContent="center" sx={mergeSx({ py: 3 }, sx)}>
+      <Column
+        flex={1}
+        justifyContent="center"
+        {...drop.handlers}
+        sx={mergeSx({ py: 3 }, dropSx, sx)}
+      >
         {content}
       </Column>
     );
@@ -112,6 +127,7 @@ export const EmptyState = ({
   return (
     <Card
       {...props}
+      {...drop.handlers}
       sx={mergeSx(
         {
           border: '1px dashed',
@@ -120,6 +136,7 @@ export const EmptyState = ({
           boxShadow: 'none',
           flexShrink: 0,
         },
+        dropSx,
         sx
       )}
     >
@@ -131,3 +148,15 @@ export const EmptyState = ({
     </Card>
   );
 };
+
+/** The same outline and highlight as `FileDropZone`, so a drop area always looks like one. */
+const getDropSx = (isOver: boolean) => (theme: Theme) => ({
+  // A mouse or trackpad: a computer, where files can be dragged in.
+  '@media (pointer: fine)': {
+    border: `2px dashed ${isOver ? theme.palette.primary.main : theme.palette.divider}`,
+    borderRadius: `${radius.control}px`,
+    ...(isOver && { bgcolor: alpha(theme.palette.primary.main, 0.1) }),
+    transition: `background-color ${duration.fast}ms, border-color ${duration.fast}ms`,
+  },
+  [media.reducedMotion]: { transition: 'none' },
+});

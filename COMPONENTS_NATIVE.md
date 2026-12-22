@@ -167,32 +167,32 @@ All take `name`, `required`, `rules`, inside a `FormProvider`.
 
 ## UI
 
-| Name                                                | Use when                 | Key props                                                                          |
-| --------------------------------------------------- | ------------------------ | ---------------------------------------------------------------------------------- |
-| `EmptyState`                                        | no data                  | `icon`, `title`, `description`, `action` (`buttonProps`), `isMuted`, `variant`     |
-| `ErrorState`                                        | loading failed           | `message`, `onRetry`                                                               |
-| `ErrorBoundary`, `ErrorFallback`                    | crashes                  | `fallback`, `onError`, `onReload`                                                  |
-| `Skeleton`                                          | one loading shape        | `width`, `height`, `radius` (theme name or number; `pill` on a square: circle)     |
-| `ListSkeleton`, `CardGridSkeleton`                  | loading                  | `rows` / `count`, `columns`                                                        |
-| `LoadingScreen`, `PulseIcon`                        | app boot                 | `icon`, `caption`                                                                  |
-| `SnackbarProvider`, `useSnackbar`                   | toasts                   | `alertSuccess`, `alertError`, `alertWarning`, `alertInfo`                          |
-| `UndoSnackbar`                                      | undo                     | `open`, `actionKey`, `message`, `onUndo`, `onExpire`, `bottomOffset`               |
-| `IconFrame`                                         | tinted or raised tile    | `icon`, `color`, `size`, `variant`                                                 |
-| `ListRow`                                           | one row                  | `title`, `subtitle`, `icon`, `value`, `onPress`, `endAction`                       |
-| `SectionCard`, `ViewAllLink`                        | titled section           | `title`, `action` / `onPress`                                                      |
-| `CardGrid`, `ClickableCard`                         | entity cards             | `columns` / `onPress`, `action`, `accentColor`, `isHighlighted`                    |
-| `AddTile`                                           | dashed add tile or bar   | `label`, `onPress`, `variant`, `description`, `icon`                               |
-| `AccountMenu`                                       | the signed-in user       | `name`, `email`, `photoUri`, `badge`, `items`, `isCompact`                         |
-| `ActionMenu`, `MenuTriggerButton`                   | overflow actions         | `open`, `onClose`, `items`                                                         |
-| `SettingsGroup`, `SettingsRow`, `ExpandableSection` | settings                 | `title`, `label`, `helper`                                                         |
-| `FilterChips`, `QuickPickChip`, `MetricChip`        | chips                    |                                                                                    |
-| `InfoTooltip`                                       | "?" explanation          | `content`                                                                          |
-| `ActionFab`                                         | floating create button   | `onPress` or `actions`, `buttonProps`                                              |
-| `SwipeToDelete`                                     | swipe shortcut           | `onDelete`                                                                         |
-| `Avatar`                                            | a person's photo         | `uri`, `name`, `icon`, `color`, `size`, `isHighlighted`                            |
-| `EditableText`                                      | edit text in place       | `value`, `onChange`, `placeholder`, `variant`, `weight`, `maxLength`, `showPencil` |
-| `EditDeleteButtons`                                 | pencil and bin on a card | `onDelete`, `onEdit`, `editLabel`, `deleteLabel`, `disabled`                       |
-| `FileDropZone`                                      | add files                | `onPick`, `onDropFiles` (web), `title`, `hint`, `note`, `buttonLabel`              |
+| Name                                                | Use when                 | Key props                                                                                                         |
+| --------------------------------------------------- | ------------------------ | ----------------------------------------------------------------------------------------------------------------- |
+| `EmptyState`                                        | no data                  | `icon`, `title`, `description`, `action` (`buttonProps`), `isMuted`, `variant`, `onDropFiles` (web on a computer) |
+| `ErrorState`                                        | loading failed           | `message`, `onRetry`                                                                                              |
+| `ErrorBoundary`, `ErrorFallback`                    | crashes                  | `fallback`, `onError`, `onReload`                                                                                 |
+| `Skeleton`                                          | one loading shape        | `width`, `height`, `radius` (theme name or number; `pill` on a square: circle)                                    |
+| `ListSkeleton`, `CardGridSkeleton`                  | loading                  | `rows` / `count`, `columns`                                                                                       |
+| `LoadingScreen`, `PulseIcon`                        | app boot                 | `icon`, `caption`                                                                                                 |
+| `SnackbarProvider`, `useSnackbar`                   | toasts                   | `alertSuccess`, `alertError`, `alertWarning`, `alertInfo`                                                         |
+| `UndoSnackbar`                                      | undo                     | `open`, `actionKey`, `message`, `onUndo`, `onExpire`, `bottomOffset`                                              |
+| `IconFrame`                                         | tinted or raised tile    | `icon`, `color`, `size`, `variant`                                                                                |
+| `ListRow`                                           | one row                  | `title`, `subtitle`, `icon`, `value`, `onPress`, `endAction`                                                      |
+| `SectionCard`, `ViewAllLink`                        | titled section           | `title`, `action` / `onPress`                                                                                     |
+| `CardGrid`, `ClickableCard`                         | entity cards             | `columns` / `onPress`, `action`, `accentColor`, `isHighlighted`                                                   |
+| `AddTile`                                           | dashed add tile or bar   | `label`, `onPress`, `variant`, `description`, `icon`                                                              |
+| `AccountMenu`                                       | the signed-in user       | `name`, `email`, `photoUri`, `badge`, `items`, `isCompact`                                                        |
+| `ActionMenu`, `MenuTriggerButton`                   | overflow actions         | `open`, `onClose`, `items`                                                                                        |
+| `SettingsGroup`, `SettingsRow`, `ExpandableSection` | settings                 | `title`, `label`, `helper`                                                                                        |
+| `FilterChips`, `QuickPickChip`, `MetricChip`        | chips                    |                                                                                                                   |
+| `InfoTooltip`                                       | "?" explanation          | `content`                                                                                                         |
+| `ActionFab`                                         | floating create button   | `onPress` or `actions`, `buttonProps`                                                                             |
+| `SwipeToDelete`                                     | swipe shortcut           | `onDelete`                                                                                                        |
+| `Avatar`                                            | a person's photo         | `uri`, `name`, `icon`, `color`, `size`, `isHighlighted`                                                           |
+| `EditableText`                                      | edit text in place       | `value`, `onChange`, `placeholder`, `variant`, `weight`, `maxLength`, `showPencil`                                |
+| `EditDeleteButtons`                                 | pencil and bin on a card | `onDelete`, `onEdit`, `editLabel`, `deleteLabel`, `disabled`                                                      |
+| `FileDropZone`                                      | add files                | `onPick`, `onDropFiles` (web), `title`, `hint`, `note`, `buttonLabel`                                             |
 
 `SnackbarProvider`, `UndoSnackbar`, `ActionFab`, `LoadingScreen` and `ErrorFallback` position
 against their parent: place them at the app or screen root, not inside scrolling content.
