@@ -1,8 +1,9 @@
+import TuneIcon from '@mui/icons-material/Tune';
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
-import { AppDialog, ConfirmDialog, FormDialog } from '../../src/web/dialogs';
-import { TextInput } from '../../src/web/inputs';
+import { AppDialog, ConfirmDialog, FormDialog, SettingsDialog } from '../../src/web/dialogs';
+import { LanguageSelect, TextInput } from '../../src/web/inputs';
 import { renderInForm, renderUI, setViewport } from './utils';
 
 beforeEach(() => setViewport(1280));
@@ -151,5 +152,61 @@ describe('FormDialog', () => {
 
     expect(form().getValues('name')).toBe('');
     expect(close).toHaveBeenCalledOnce();
+  });
+});
+
+describe('SettingsDialog', () => {
+  const sections = [
+    { id: 'general', label: 'General', icon: TuneIcon, content: 'general content' },
+    { id: 'apps', label: 'Apps', icon: TuneIcon, content: 'apps content' },
+  ];
+
+  it.each([
+    [1280, 'button'],
+    [390, 'tab'],
+  ])('switches sections (%ipx, %s)', async (width, role) => {
+    setViewport(width);
+    renderUI(<SettingsDialog isOpen closeDialog={() => {}} title="Settings" sections={sections} />);
+    expect(screen.getByText('general content')).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole(role, { name: 'Apps' }));
+
+    expect(screen.getByText('apps content')).toBeInTheDocument();
+    expect(screen.queryByText('general content')).not.toBeInTheDocument();
+  });
+
+  it('opens on the asked section', () => {
+    renderUI(
+      <SettingsDialog
+        isOpen
+        closeDialog={() => {}}
+        title="Settings"
+        sections={sections}
+        initialSection="apps"
+      />
+    );
+    expect(screen.getByText('apps content')).toBeInTheDocument();
+  });
+});
+
+describe('LanguageSelect', () => {
+  it('picks a language', async () => {
+    const onChange = vi.fn();
+    renderUI(
+      <LanguageSelect
+        label="Language"
+        value="en"
+        onChange={onChange}
+        languages={[
+          { code: 'en', label: 'English', flag: 'GB' },
+          { code: 'he', label: 'Hebrew', flag: 'IL' },
+        ]}
+      />
+    );
+
+    await userEvent.click(screen.getByRole('combobox'));
+    await userEvent.click(screen.getByRole('option', { name: 'Hebrew' }));
+
+    expect(onChange).toHaveBeenCalledWith('he');
   });
 });

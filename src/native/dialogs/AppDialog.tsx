@@ -263,7 +263,7 @@ const styles = StyleSheet.create({
   sheet: { width: '100%', flexShrink: 1 },
   handle: { width: 36, height: 4, borderRadius: 2, alignSelf: 'center', marginTop: 12 },
   dialog: { width: '100%', maxHeight: '92%' },
-  header: { flexDirection: 'row', alignItems: 'flex-end' },
+  header: { flexDirection: 'row', alignItems: 'center' },
   title: { flex: 1 },
   actions: { flexDirection: 'row', justifyContent: 'flex-end', alignItems: 'center' },
 });

@@ -6,6 +6,18 @@ history; where no reason was recorded, none is given.
 
 ## Unreleased
 
+## 0.21.0 (2026-12-22)
+
+- Added: `SettingsDialog` (web and native), Lyra's settings window: sections at the side with the
+  chosen one beside them, at a fixed height; on phones a bottom sheet with the sections as tabs.
+  Apps pass the sections; native also exports `settingsIcons`, Lyra's section icons. Why: Terra and
+  Polaris each rebuilt it, while Vesta and Gemma had one flat list, so no two apps' settings looked
+  alike.
+- Added: `LanguageSelect` (web and native), Lyra's language menu with flags, for a `SettingsRow`.
+  Flags are built in for English (`GB`) and Hebrew (`IL`). Why: the apps used a two-way toggle.
+- Fixed: native `AppDialog` centers its title on the close button. Why: the title sat 8 points lower;
+  Lyra and the web version line them up.
+
 ## 0.20.1 (2026-12-22)
 
 - Changed: `SegmentedToggle` (web and native) is a rounded rectangle, not a pill: the track has a

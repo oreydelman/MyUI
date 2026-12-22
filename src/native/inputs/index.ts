@@ -10,6 +10,8 @@ export type { IconPickerInputProps } from './IconPickerInput';
 export { IconPickerInput } from './IconPickerInput';
 export type { InputProps } from './Input';
 export { Input } from './Input';
+export type { LanguageOption, LanguageSelectProps } from './LanguageSelect';
+export { LanguageSelect } from './LanguageSelect';
 export type { MonthSelectorProps } from './MonthSelector';
 export { MonthSelector } from './MonthSelector';
 export type { MultiSelectChipProps } from './MultiSelectChip';
