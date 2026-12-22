@@ -1,5 +1,8 @@
+import GridViewOutlined from '@mui/icons-material/GridViewOutlined';
 import HomeIcon from '@mui/icons-material/Home';
 import PetsIcon from '@mui/icons-material/Pets';
+import ViewAgendaOutlined from '@mui/icons-material/ViewAgendaOutlined';
+import ViewListOutlined from '@mui/icons-material/ViewListOutlined';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { act, fireEvent, screen } from '@testing-library/react';
@@ -182,6 +185,28 @@ describe('selects and toggles', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Banana' }));
 
     expect(onChange).toHaveBeenCalledWith('b');
+  });
+
+  it('SegmentedToggle with icons only keeps each label as the name', async () => {
+    const onChange = vi.fn();
+    renderUI(
+      <SegmentedToggle
+        ariaLabel="View"
+        value="list"
+        onChange={onChange}
+        options={[
+          { value: 'list', label: 'List', icon: ViewListOutlined, iconOnly: true },
+          { value: 'grid', label: 'Grid', icon: GridViewOutlined, iconOnly: true },
+          { value: 'cards', label: 'Cards', icon: ViewAgendaOutlined, iconOnly: true },
+        ]}
+      />
+    );
+
+    expect(screen.queryByText('Grid')).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'List' })).toHaveAttribute('aria-pressed', 'true');
+    await userEvent.click(screen.getByRole('button', { name: 'Cards' }));
+
+    expect(onChange).toHaveBeenCalledWith('cards');
   });
 
   it('MultiSelectChip toggles items', async () => {

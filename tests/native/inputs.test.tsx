@@ -264,6 +264,26 @@ describe('SegmentedToggle', () => {
     await fireEvent.press(button('Month'));
     expect(onChange).toHaveBeenCalledWith('month');
   });
+
+  it('shows icons alone and keeps each label as the name', async () => {
+    const onChange = jest.fn();
+    await renderNative(
+      <SegmentedToggle
+        ariaLabel="View"
+        value="timeline"
+        onChange={onChange}
+        options={[
+          { value: 'timeline', label: 'Timeline', icon: 'git-commit-outline', iconOnly: true },
+          { value: 'list', label: 'List', icon: 'list', iconOnly: true },
+        ]}
+      />
+    );
+
+    expect(screen.queryByText('List')).toBeNull();
+    expect(button('Timeline')).toBeSelected();
+    await fireEvent.press(button('List'));
+    expect(onChange).toHaveBeenCalledWith('list');
+  });
 });
 
 describe('MultiSelectChip', () => {

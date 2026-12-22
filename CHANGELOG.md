@@ -6,6 +6,13 @@ history; where no reason was recorded, none is given.
 
 ## Unreleased
 
+## 0.20.0 (2026-12-22)
+
+- Added: web `SegmentedToggle` options take `icon` and `iconOnly`, as native's already did. An
+  icon-only option shows just the icon, keeps its label as the accessible name and tooltip, and is
+  a square segment (web and native). Any number of options. Why: Polaris (cards, grid, list) and
+  Terra (timeline, list) each built their own icon view switch.
+
 ## 0.19.0 (2026-12-22)
 
 - Added: `EmptyState` (web and native) takes `onDropFiles`: the whole panel becomes a drop area for
