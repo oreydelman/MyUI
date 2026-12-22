@@ -1,5 +1,5 @@
-import { type ComponentRef, type ReactNode, useEffect, useRef, useState } from 'react';
-import { Platform, Pressable, type StyleProp, View, type ViewStyle } from 'react-native';
+import type { ReactNode } from 'react';
+import { Pressable, type StyleProp, type ViewStyle } from 'react-native';
 
 import { useLabels } from '../../core/labels/MyUIProvider';
 import { AppText } from '../primitives/AppText';
@@ -7,26 +7,9 @@ import { Button } from '../primitives/Button';
 import { Icon, type IconSource } from '../primitives/Icon';
 import { useTheme } from '../theme/AppThemeProvider';
 import { alpha } from '../theme/color';
+import { type DroppedFile, useFileDropTarget } from './useFileDropTarget';
 
-/**
- * A file dropped on the zone in a browser (Expo web). It is the browser's `File`; typed by the
- * fields apps read, because React Native has no DOM types.
- */
-export interface DroppedFile {
-  name: string;
-  size: number;
-  type: string;
-}
-
-interface DragEventLike {
-  preventDefault: () => void;
-  dataTransfer: { types: readonly string[]; files: ArrayLike<DroppedFile> } | null;
-}
-
-interface DropTarget {
-  addEventListener: (type: string, listener: (event: DragEventLike) => void) => void;
-  removeEventListener: (type: string, listener: (event: DragEventLike) => void) => void;
-}
+export type { DroppedFile } from './useFileDropTarget';
 
 export interface FileDropZoneProps {
   /** Opens the app's file picker (expo-document-picker, an input, a camera). */
@@ -68,67 +51,7 @@ export const FileDropZone = ({
 }: FileDropZoneProps) => {
   const theme = useTheme();
   const labels = useLabels();
-  const [isOver, setIsOver] = useState(false);
-  const ref = useRef<ComponentRef<typeof View>>(null);
-  const onDropRef = useRef(onDropFiles);
-  onDropRef.current = onDropFiles;
-  const canDrop = Platform.OS === 'web' && Boolean(onDropFiles) && !isDisabled;
-
-  useEffect(() => {
-    // On the web a View is a div: listen for drag events on it directly.
-    const node = ref.current as unknown as DropTarget | null;
-
-    if (!canDrop || !node?.addEventListener) {
-      return undefined;
-    }
-
-    // dragleave also fires when the pointer moves onto a child: count entries instead.
-    let depth = 0;
-    const hasFiles = (event: DragEventLike) => event.dataTransfer?.types.includes('Files') ?? false;
-    const enter = (event: DragEventLike) => {
-      if (!hasFiles(event)) {
-        return;
-      }
-
-      event.preventDefault();
-      depth += 1;
-      setIsOver(true);
-    };
-    const over = (event: DragEventLike) => {
-      if (hasFiles(event)) {
-        event.preventDefault();
-      }
-    };
-    const leave = () => {
-      depth = Math.max(0, depth - 1);
-
-      if (depth === 0) {
-        setIsOver(false);
-      }
-    };
-    const drop = (event: DragEventLike) => {
-      event.preventDefault();
-      depth = 0;
-      setIsOver(false);
-      const files = Array.from(event.dataTransfer?.files ?? []);
-
-      if (files.length > 0) {
-        onDropRef.current?.(files);
-      }
-    };
-
-    node.addEventListener('dragenter', enter);
-    node.addEventListener('dragover', over);
-    node.addEventListener('dragleave', leave);
-    node.addEventListener('drop', drop);
-
-    return () => {
-      node.removeEventListener('dragenter', enter);
-      node.removeEventListener('dragover', over);
-      node.removeEventListener('dragleave', leave);
-      node.removeEventListener('drop', drop);
-    };
-  }, [canDrop]);
+  const { ref, isOver } = useFileDropTarget(onDropFiles, isDisabled);
 
   const primary = theme.colors.primary.main;
 

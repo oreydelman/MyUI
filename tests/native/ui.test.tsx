@@ -634,6 +634,16 @@ describe('people and files', () => {
     expect(onChange).toHaveBeenCalledWith('New');
   });
 
+  it('EmptyState with onDropFiles still acts on a phone, where nothing can be dropped', async () => {
+    const onPress = jest.fn();
+    await renderNative(
+      <EmptyState title="No files" action={{ label: 'Upload', onPress }} onDropFiles={jest.fn()} />
+    );
+
+    await fireEvent.press(screen.getByText('Upload'));
+    expect(onPress).toHaveBeenCalled();
+  });
+
   it('FileDropZone opens the picker', async () => {
     const onPick = jest.fn();
     await renderNative(<FileDropZone onPick={onPick} />);

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { StyleSheet, View, type ViewProps } from 'react-native';
+import { StyleSheet, View, type ViewProps, type ViewStyle } from 'react-native';
 
 import { Column } from '../layout';
 import { AppText } from '../primitives/AppText';
@@ -7,6 +7,9 @@ import { Button, type ButtonProps } from '../primitives/Button';
 import { Card } from '../primitives/Card';
 import { Icon, type IconSource } from '../primitives/Icon';
 import { useTheme } from '../theme/AppThemeProvider';
+import { alpha } from '../theme/color';
+import type { NativeTheme } from '../theme/createNativeTheme';
+import { type DroppedFile, useFileDropTarget } from './useFileDropTarget';
 
 export interface EmptyStateAction {
   label: string;
@@ -34,6 +37,11 @@ export interface EmptyStateProps extends Omit<ViewProps, 'children'> {
   align?: 'center' | 'start';
   /** Extra content under the action, or a custom action instead of `action`. */
   children?: ReactNode;
+  /**
+   * Makes the whole panel a drop area for files, with `FileDropZone`'s dashed outline and
+   * highlight. Computer browsers only: on a phone it is ignored.
+   */
+  onDropFiles?: (files: DroppedFile[]) => void;
 }
 
 /**
@@ -53,10 +61,13 @@ export const EmptyState = ({
   variant = 'page',
   align = 'center',
   children,
+  onDropFiles,
   style,
   ...props
 }: EmptyStateProps) => {
   const theme = useTheme();
+  const drop = useFileDropTarget(onDropFiles);
+  const dropStyle = drop.canDrop ? getDropStyle(theme, drop.isOver) : undefined;
   const isPage = variant === 'page';
   const isStart = align === 'start';
 
@@ -101,7 +112,11 @@ export const EmptyState = ({
 
   if (!isPage) {
     return (
-      <View {...props} style={[styles.inline, { paddingVertical: theme.spacing(3) }, style]}>
+      <View
+        {...props}
+        ref={drop.ref}
+        style={[styles.inline, { paddingVertical: theme.spacing(3) }, dropStyle, style]}
+      >
         {content}
       </View>
     );
@@ -110,6 +125,7 @@ export const EmptyState = ({
   return (
     <Card
       {...props}
+      ref={drop.ref}
       style={[
         styles.page,
         {
@@ -118,6 +134,7 @@ export const EmptyState = ({
             ? { paddingVertical: theme.spacing(3), paddingHorizontal: theme.spacing(2.5) }
             : { paddingVertical: theme.spacing(5), paddingHorizontal: theme.spacing(3) }),
         },
+        dropStyle,
         style,
       ]}
     >
@@ -125,6 +142,15 @@ export const EmptyState = ({
     </Card>
   );
 };
+
+/** The same outline and highlight as `FileDropZone`, so a drop area always looks like one. */
+const getDropStyle = (theme: NativeTheme, isOver: boolean): ViewStyle => ({
+  borderWidth: 2,
+  borderStyle: 'dashed',
+  borderRadius: theme.radius.control,
+  borderColor: isOver ? theme.colors.primary.main : theme.colors.divider,
+  ...(isOver && { backgroundColor: alpha(theme.colors.primary.main, 0.1) }),
+});
 
 const styles = StyleSheet.create({
   halo: { width: 64, height: 64, borderRadius: 32, alignItems: 'center', justifyContent: 'center' },

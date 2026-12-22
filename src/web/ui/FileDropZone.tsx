@@ -4,12 +4,13 @@ import Box, { type BoxProps } from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import { alpha } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
-import { type DragEvent, type ReactNode, useRef, useState } from 'react';
+import { type ReactNode, useRef } from 'react';
 
 import { useLabels } from '../../core/labels/MyUIProvider';
 import { duration, media, radius } from '../theme/tokens';
 import { stopReactPropagation } from '../utils/events';
 import { mergeSx } from '../utils/sx';
+import { useFileDropTarget } from './useFileDropTarget';
 
 export type FileDropZoneProps = Omit<BoxProps, 'onDrop' | 'title'> & {
   /** The files chosen or dropped. */
@@ -53,10 +54,10 @@ export const FileDropZone = ({
 }: FileDropZoneProps) => {
   const labels = useLabels();
   const input = useRef<HTMLInputElement>(null);
-  const [isOver, setIsOver] = useState(false);
-  // dragleave also fires when the pointer moves onto a child: count entries instead.
-  const depth = useRef(0);
-  const hasFiles = (event: DragEvent) => event.dataTransfer.types.includes('Files');
+  const { handlers, isOver } = useFileDropTarget(
+    files => onFiles(isMultiple ? files : files.slice(0, 1)),
+    isDisabled
+  );
   const open = () => !isDisabled && input.current?.click();
 
   return (
@@ -72,37 +73,7 @@ export const FileDropZone = ({
           open();
         }
       }}
-      onDragEnter={event => {
-        if (isDisabled || !hasFiles(event)) {
-          return;
-        }
-
-        event.preventDefault();
-        depth.current += 1;
-        setIsOver(true);
-      }}
-      onDragOver={event => {
-        if (!isDisabled && hasFiles(event)) {
-          event.preventDefault();
-        }
-      }}
-      onDragLeave={() => {
-        depth.current = Math.max(0, depth.current - 1);
-
-        if (depth.current === 0) {
-          setIsOver(false);
-        }
-      }}
-      onDrop={event => {
-        event.preventDefault();
-        depth.current = 0;
-        setIsOver(false);
-        const files = Array.from(event.dataTransfer.files);
-
-        if (!isDisabled && files.length > 0) {
-          onFiles(isMultiple ? files : files.slice(0, 1));
-        }
-      }}
+      {...handlers}
       {...props}
       sx={mergeSx(
         theme => ({
