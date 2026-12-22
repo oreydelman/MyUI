@@ -6,6 +6,12 @@ history; where no reason was recorded, none is given.
 
 ## Unreleased
 
+## 0.20.1 (2026-12-22)
+
+- Changed: `SegmentedToggle` (web and native) is a rounded rectangle, not a pill: the track has a
+  12 radius and the highlight and options 8. Why: Lyra's segmented controls use those radii
+  (DESIGN_GUIDELINES), and Or wants the icon view switch less round.
+
 ## 0.20.0 (2026-12-22)
 
 - Added: web `SegmentedToggle` options take `icon` and `iconOnly`, as native's already did. An
