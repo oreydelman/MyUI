@@ -373,6 +373,7 @@ describe('drawer', () => {
     await press('button', 'Open menu');
 
     expect(screen.getByTestId('drawer')).toBeOnTheScreen();
+    expect(flatten('drawer').width).toBe(246);
     expect(screen.queryByRole('link', { name: 'Alpha' })).toBeNull();
     const links = screen.getAllByRole('link');
     expect(links[links.length - 1]).toHaveAccessibleName('Settings');

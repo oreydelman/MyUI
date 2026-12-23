@@ -27,8 +27,11 @@
   so `usePrimaryAction(() => …)` and inline JSX can't loop. The month-selector slot became a generic
   `useNavBarCenter(node)`.
 - **Navigation rows are real links** (Lyra calls `navigate`), so they have `href` and
-  `aria-current`. The drawer closes after a choice and is always 255 wide
-  (Lyra's followed its content, 230 to 248).
+  `aria-current`. The drawer closes after a choice and is always 246 wide
+  (Lyra's followed its content, 230 to 248), 9 narrower than the 255 sidebar.
+- **The web drawer slides from where a swipe let go.** MUI's `Slide` measures the paper with its
+  transform cleared before it slides, so a drawer released mid-swipe flashed fully open first
+  (`useSwipeReleasePosition` puts the release position back as the slide's start).
 - **`FormDialog` can stay open.** `onSubmit` may be async; the dialog closes on success, stays open
   when it throws or returns `false`. Lyra closes immediately.
 - **Mobile sheet:** every contained button gets double width, whatever its color.
