@@ -13,8 +13,9 @@ import { Fragment, useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 
 import { duration, easing, media, radius } from '../../theme/tokens';
-import { findActiveItem, type NavSection } from '../navigation';
+import { findActiveItem, isCollapsibleSection, type NavSection } from '../navigation';
 import { getActiveRowTop } from './highlight';
+import { SectionTitleToggle } from './SectionTitleToggle';
 import { useSidebar } from './SidebarContext';
 import { SidebarNavButton } from './SidebarNavButton';
 import { getDividerStyle, getHeaderStyle, getHighlightStyle, getRowStyle } from './styles';
@@ -37,7 +38,7 @@ const CollapsibleGroup = ({
   const { expanded } = useSidebar();
   const lastItemRef = useRef<HTMLDivElement>(null);
   const shouldReduceMotion = useReducedMotion();
-  const Icon = section.icon!;
+  const Icon = section.icon;
 
   useEffect(() => {
     if (!isOpen) {
@@ -59,32 +60,37 @@ const CollapsibleGroup = ({
   return (
     <li>
       <List disablePadding>
-        {expanded && (
-          <ListItem sx={getRowStyle('desktop')}>
-            <ListItemButton
-              aria-expanded={isOpen}
-              onClick={onToggle}
-              sx={{
-                borderRadius: radius.row,
-                height: '100%',
-                color: hasActiveItem ? 'primary.main' : 'text.primary',
-                transition: `color ${duration.base}ms ${easing.standard}`,
-              }}
-            >
-              <ListItemIcon sx={{ minWidth: 24, mr: 1 }}>
-                <Icon color={hasActiveItem ? 'primary' : 'inherit'} />
-              </ListItemIcon>
-              <ListItemText primary={section.title} slotProps={{ primary: { noWrap: true } }} />
-              <ExpandMoreIcon
+        {expanded &&
+          (Icon ? (
+            <ListItem sx={getRowStyle('desktop')}>
+              <ListItemButton
+                aria-expanded={isOpen}
+                onClick={onToggle}
                 sx={{
-                  transform: isOpen ? 'rotate(180deg)' : 'none',
-                  transition: `transform ${duration.base}ms ${easing.standard}`,
-                  [media.reducedMotion]: { transition: 'none' },
+                  borderRadius: radius.row,
+                  height: '100%',
+                  color: hasActiveItem ? 'primary.main' : 'text.primary',
+                  transition: `color ${duration.base}ms ${easing.standard}`,
                 }}
-              />
-            </ListItemButton>
-          </ListItem>
-        )}
+              >
+                <ListItemIcon sx={{ minWidth: 24, mr: 1 }}>
+                  <Icon color={hasActiveItem ? 'primary' : 'inherit'} />
+                </ListItemIcon>
+                <ListItemText primary={section.title} slotProps={{ primary: { noWrap: true } }} />
+                <ExpandMoreIcon
+                  sx={{
+                    transform: isOpen ? 'rotate(180deg)' : 'none',
+                    transition: `transform ${duration.base}ms ${easing.standard}`,
+                    [media.reducedMotion]: { transition: 'none' },
+                  }}
+                />
+              </ListItemButton>
+            </ListItem>
+          ) : (
+            <li>
+              <SectionTitleToggle title={section.title!} isOpen={isOpen} onToggle={onToggle} />
+            </li>
+          ))}
         <Collapse in={isOpen || !expanded} timeout="auto" unmountOnExit>
           <List disablePadding>
             {children}
@@ -121,9 +127,8 @@ export const DesktopNavigation = ({ sections }: { sections: NavSection[] }) => {
   );
   const hasActive = (section: NavSection) =>
     activeItem !== undefined && section.items.includes(activeItem);
-  const isGroup = (section: NavSection) => Boolean(section.title && section.icon);
   const { isToggledOpen, toggle } = useGroupToggles(
-    sections.find(section => isGroup(section) && hasActive(section))?.id,
+    sections.find(section => isCollapsibleSection(section) && hasActive(section))?.id,
     pathname
   );
 
@@ -132,7 +137,8 @@ export const DesktopNavigation = ({ sections }: { sections: NavSection[] }) => {
     sections,
     variant: 'desktop',
     expanded,
-    isSectionOpen: section => !expanded || !isGroup(section) || isToggledOpen(section.id),
+    isSectionOpen: section =>
+      !expanded || !isCollapsibleSection(section) || isToggledOpen(section.id),
     activeItem,
   });
 
@@ -142,7 +148,7 @@ export const DesktopNavigation = ({ sections }: { sections: NavSection[] }) => {
         key={item.route}
         item={item}
         isActive={item === activeItem}
-        isNested={isGroup(section)}
+        isNested={isCollapsibleSection(section) && section.icon !== undefined}
       />
     ));
 
@@ -153,7 +159,7 @@ export const DesktopNavigation = ({ sections }: { sections: NavSection[] }) => {
         {sections.map((section, index) => (
           <Fragment key={section.id}>
             {!expanded && index > 0 && <Divider component="li" sx={getDividerStyle()} />}
-            {isGroup(section) ? (
+            {isCollapsibleSection(section) ? (
               <CollapsibleGroup
                 section={section}
                 hasActiveItem={hasActive(section)}

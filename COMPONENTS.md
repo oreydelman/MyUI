@@ -129,8 +129,9 @@ In the tables, "root" means `@oreydelman/myui` or the named subpath; other value
 | `ThemeToggleButton`                        | a theme switch outside the top bar (login page) |                                                                                                                                          |                              |
 | `findActiveItem`, `isNavItemActive`        | your own nav highlighting                       |                                                                                                                                          |                              |
 
-`NavItem`: `{ title, icon, route, badge?, matchPrefix? }`. `NavSection`: `{ id, title?, icon?, items }`
-(title + icon = collapsible group on desktop).
+`NavItem`: `{ title, icon, route, badge?, matchPrefix? }`. `NavSection`: `{ id, title?, icon?, collapsible?, items }`.
+On desktop, title + icon = collapsible group with a row as its header; title + `collapsible` = small title with an
+arrow that opens and closes the section; title alone = small title.
 
 ## Dialogs (root, `/dialogs`)
 

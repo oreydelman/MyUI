@@ -330,6 +330,28 @@ describe('side panel sections', () => {
     await view.rerender(ui('/beta'));
     expect(screen.getByRole('link', { name: 'Beta' })).toBeSelected();
   });
+
+  it('opens and closes a titled section without an icon', async () => {
+    setViewport(1200);
+    const titleOnly: NavSection[] = [
+      { id: 'static', title: 'Static', items: [alpha] },
+      { id: 'more', title: 'More', collapsible: true, items: [beta] },
+    ];
+    const ui = (pathname: string) => (
+      <Sidebar sections={titleOnly} pathname={pathname} onNavigate={() => {}} />
+    );
+    const view = await renderNative(ui('/alpha'));
+
+    expect(screen.queryByRole('link', { name: 'Beta' })).toBeNull();
+    await press('button', 'More');
+    expect(screen.getByRole('link', { name: 'Beta' })).toBeOnTheScreen();
+    await press('button', 'More');
+    expect(screen.queryByRole('link', { name: 'Beta' })).toBeNull();
+
+    await view.rerender(ui('/beta'));
+    // 8 padding + 28 title + 44 row + 36 title toggle + 2 gap
+    expect(translate('nav-highlight', 'translateY')).toBe(118);
+  });
 });
 
 describe('side panel scrolling and footer', () => {

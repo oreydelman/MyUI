@@ -38,7 +38,8 @@ const navigation: AppNavigation = {
   sidebar: [
     { id: 'daily', items: [home, tasks] },
     { id: 'plan', title: 'Plan', items: [calendar] },
-    { id: 'manage', title: 'Manage', icon: SettingsIcon, items: [members, settings] },
+    { id: 'manage', title: 'Manage', icon: SettingsIcon, items: [members] },
+    { id: 'more', title: 'More', collapsible: true, items: [settings] },
   ],
   drawer: [{ id: 'manage', title: 'Manage', items: [settings] }],
   bottom: [home, tasks, calendar, members],

@@ -95,7 +95,9 @@ Icons are Ionicons names, or a function `({ color, size }) => node` (`IconSource
 | `ThemeToggleButton`                                                                       | a theme switch outside the header             |                                                                                                                                                           |
 
 `NavItem`: `{ title, icon, activeIcon?, route, badge?, matchPrefix? }`.
-`NavSection`: `{ id, title?, icon?, pinned?, items }`.
+`NavSection`: `{ id, title?, icon?, collapsible?, pinned?, items }`. On the wide side panel, title + icon =
+collapsible group with a row as its header; title + `collapsible` = small title with an arrow that opens
+and closes the section; title alone = small title.
 
 On phones the drawer also opens with a sideways swipe that starts 20 to 64 points in from the start
 edge (the edge itself is left to the system back gesture), and drags closed toward the start.

@@ -1,17 +1,14 @@
-import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import Box from '@mui/material/Box';
 import Collapse from '@mui/material/Collapse';
 import List from '@mui/material/List';
-import ListItemButton from '@mui/material/ListItemButton';
-import Typography from '@mui/material/Typography';
 import { useState } from 'react';
 import { useLocation } from 'react-router-dom';
 
-import { duration, easing, media } from '../../theme/tokens';
 import { findActiveItem, type NavSection } from '../navigation';
 import { getActiveRowTop } from './highlight';
+import { SectionTitleToggle } from './SectionTitleToggle';
 import { SidebarNavButton } from './SidebarNavButton';
-import { getHighlightStyle, getSectionToggleStyle } from './styles';
+import { getHighlightStyle } from './styles';
 
 const readCollapsed = (storageKey: string): string[] => {
   try {
@@ -77,24 +74,11 @@ export const DrawerNavigation = ({ sections, storageKey }: DrawerNavigationProps
         {sections.map(section =>
           section.title ? (
             <li key={section.id}>
-              <ListItemButton
-                aria-expanded={isOpen(section.id)}
-                onClick={() => toggle(section.id)}
-                sx={getSectionToggleStyle()}
-              >
-                <Typography variant="caption" fontWeight={600} color="text.secondary" noWrap>
-                  {section.title}
-                </Typography>
-                <ExpandMoreIcon
-                  sx={{
-                    fontSize: 18,
-                    color: 'text.secondary',
-                    transform: isOpen(section.id) ? 'rotate(180deg)' : 'none',
-                    transition: `transform ${duration.base}ms ${easing.standard}`,
-                    [media.reducedMotion]: { transition: 'none' },
-                  }}
-                />
-              </ListItemButton>
+              <SectionTitleToggle
+                title={section.title}
+                isOpen={isOpen(section.id)}
+                onToggle={() => toggle(section.id)}
+              />
               <Collapse in={isOpen(section.id)} unmountOnExit>
                 <List disablePadding>{renderItems(section)}</List>
               </Collapse>

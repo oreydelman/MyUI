@@ -11,10 +11,15 @@ export interface NavSection {
   /** Untitled sections are plain lists. */
   title?: string;
   /**
-   * On the wide side panel, a titled section with an icon is a collapsible group; without one the
-   * title is a static header. In the drawer every titled section is collapsible.
+   * On the wide side panel, a titled section with an icon is a collapsible group whose header looks
+   * like a row; without one the title is a small header.
    */
   icon?: IconSource;
+  /**
+   * On the wide side panel, the small header of a titled section opens and closes it. In the drawer
+   * every titled section does.
+   */
+  collapsible?: boolean;
   /** Sits at the bottom of the list, after every other section. */
   pinned?: boolean;
   items: NavItem[];

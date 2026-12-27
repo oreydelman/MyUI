@@ -1,6 +1,7 @@
 import { type ComponentRef, forwardRef, useEffect, useMemo, useState } from 'react';
 import { Animated, Easing, StyleSheet, type View, type ViewProps } from 'react-native';
 
+import { isCollapsibleSection } from '../../core/navigation';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import { useTheme } from '../theme/AppThemeProvider';
 import { findShellItem, type NavSection } from './navigation';
@@ -95,10 +96,10 @@ export const Sidebar = forwardRef<ComponentRef<typeof View>, SidebarProps>(
       sections.flatMap(section => section.items),
       pathname
     );
-    const isGroup = (section: NavSection) => Boolean(section.title && section.icon);
     const { openIds, toggle } = useGroupToggles(
-      sections.find(section => isGroup(section) && activeItem && section.items.includes(activeItem))
-        ?.id,
+      sections.find(
+        section => isCollapsibleSection(section) && activeItem && section.items.includes(activeItem)
+      )?.id,
       pathname
     );
 
@@ -137,7 +138,7 @@ export const Sidebar = forwardRef<ComponentRef<typeof View>, SidebarProps>(
               highlight={highlight}
               // The collapsed panel has no toggle rows, so every section shows its items there.
               isSectionOpen={section =>
-                !expanded || !isGroup(section) || openIds.includes(section.id)
+                !expanded || !isCollapsibleSection(section) || openIds.includes(section.id)
               }
               onToggleSection={toggle}
             />
