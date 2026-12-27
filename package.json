@@ -1,6 +1,7 @@
 {
   "name": "@oreydelman/myui",
   "version": "0.23.0",
+  "private": true,
   "description": "Private React and React Native component library for the Lyra product family.",
   "license": "UNLICENSED",
   "repository": {
@@ -163,9 +164,6 @@
     "CHANGELOG.md",
     "docs/USING_MYUI.md"
   ],
-  "publishConfig": {
-    "registry": "https://npm.pkg.github.com"
-  },
   "scripts": {
     "build": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && tsup",
     "dev": "tsup --watch",

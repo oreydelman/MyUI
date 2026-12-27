@@ -29,17 +29,10 @@ and where the two differ, MyUI changes. Examples and details are in [CLAUDE.md](
 Import from `@oreydelman/myui/native` (and `/native/forms` for react-hook-form). Needs React 19,
 React Native 0.88+, `@expo/vector-icons` and `react-native-safe-area-context`.
 
+Install it as described under [Install](#install), plus its two peers:
+
 ```powershell
-npm i github:oreydelman/MyUI#v0.6.0 @expo/vector-icons react-native-safe-area-context
-```
-
-**pnpm** blocks the build of a git package until you allow it. The first install fails and prints
-the exact entry, which includes the commit; add it to `pnpm-workspace.yaml` and install again. A
-new version needs a new entry.
-
-```yaml
-allowBuilds:
-  '@oreydelman/myui@git+https://github.com/oreydelman/MyUI.git#<commit>': true
+npm i @expo/vector-icons react-native-safe-area-context
 ```
 
 ```tsx
@@ -55,32 +48,17 @@ allowBuilds:
 For Hebrew on a device, set the direction with `I18nManager.forceRTL`; the provider follows it. The
 rest of this README is about the web version, except brand palettes (shared) and releasing.
 
-## Install (web)
+## Install
 
-### From git (works today)
+Every app installs the same ready-made file, attached to each GitHub release:
 
-```powershell
-npm i github:oreydelman/MyUI#v0.6.0
+```json
+"@oreydelman/myui": "https://github.com/oreydelman/MyUI/releases/download/v0.22.1/myui.tgz"
 ```
 
-npm clones the tag, installs the dev dependencies and runs `prepare` to build, so the first install
-takes a few minutes. The repo is public, so hosted builds (Vercel, CI) need no token.
-
-### From GitHub Packages (after a tag has been published)
-
-Add `.npmrc` next to the app's `package.json`:
-
-```ini
-@oreydelman:registry=https://npm.pkg.github.com
-//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
-```
-
-Set `NODE_AUTH_TOKEN` to a GitHub personal access token (classic) with `read:packages`. Never commit
-the token. Then:
-
-```powershell
-npm i @oreydelman/myui@0.6.0
-```
+It is already built and public: no token, no `.npmrc`, no pnpm `allowBuilds` entry. To upgrade, change
+the version in the URL and install again. Never use `github:oreydelman/MyUI#v…`: it downloads the source
+and all of MyUI's own tooling and builds it on every install.
 
 ## Peer dependencies (web)
 
@@ -233,7 +211,8 @@ npm run check
    git push origin main v0.2.1
    ```
 
-5. [The publish workflow](.github/workflows/publish.yml) checks that the tag matches
-   `package.json`, runs `check` and publishes to GitHub Packages. It uses only the built-in
-   `GITHUB_TOKEN`; no secrets to configure. A published version cannot be overwritten: bump again.
-6. Update consumers: change the `#v…` tag (git) or the version (registry).
+5. [The release workflow](.github/workflows/release.yml) checks that the tag matches
+   `package.json`, runs `check` and creates a GitHub release with the built package, `myui.tgz`. It uses
+   only the built-in `GITHUB_TOKEN`. Never replace the file of an existing release: apps lock its
+   checksum. Bump again instead.
+6. Update consumers: change the version in the URL (see [Install](#install)).

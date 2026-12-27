@@ -33,6 +33,13 @@ history; where no reason was recorded, none is given.
 - Added: `pressStyles` (`control`, `card`, `row`) and `pressTransition` on web, and `usePress` and
   `getPressTint` on native, to give an app's own pressable the same answer.
 
+## 0.22.1 (2026-12-27)
+
+- Changed: each release now carries the built package, `myui.tgz`, and every app installs that file by
+  its URL (see the README). Releases no longer publish to GitHub Packages; versions already there stay.
+  Components are unchanged. Why: a git install downloads the source and all of MyUI's tooling and builds
+  it in every app, and GitHub Packages needs a token on every machine and host even for a public package.
+
 ## 0.22.0 (2026-12-27)
 
 - Added: `NavSection` takes `collapsible` (web and native). On the wide sidebar, a titled section
