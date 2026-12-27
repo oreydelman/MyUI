@@ -4,7 +4,7 @@ Newest first. One entry per release, saying what was added, changed or fixed and
 not released yet goes under "Unreleased". Entries up to 0.5.2 were written afterwards from git
 history; where no reason was recorded, none is given.
 
-## Unreleased
+## 0.23.0 (2026-12-27)
 
 - Changed: `SwipeToDelete` (web and native) follows the finger all the way, grows its bin once
   letting go will delete, and deletes on a quick flick. The row then slides out and its gap closes
