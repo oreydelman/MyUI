@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { Animated, type LayoutRectangle, Pressable, StyleSheet, View } from 'react-native';
 
 import { useLabels } from '../../core/labels/MyUIProvider';
+import { isCollapsibleSection } from '../../core/navigation';
 import { AppText } from '../primitives/AppText';
 import { Divider } from '../primitives/Divider';
 import { Icon } from '../primitives/Icon';
@@ -24,8 +25,8 @@ export type NavHighlight = 'sliding' | 'simple';
 // Heights are fixed so the highlight can add up everything above the active row. Measuring each
 // row would miss moves: react-native-web only reports layout when a size changes.
 const ROW_METRICS = {
-  panel: { height: 40, gap: 2, headerHeight: 28 },
-  drawer: { height: 44, gap: 4, headerHeight: 36 },
+  panel: { height: 40, gap: 2, headerHeight: 28, titleToggleHeight: 36 },
+  drawer: { height: 44, gap: 4, headerHeight: 36, titleToggleHeight: 36 },
 } as const;
 
 const DIVIDER_HEIGHT = 9;
@@ -117,11 +118,13 @@ const SectionHeader = ({
 }: SectionHeaderProps) => {
   const theme = useTheme();
   const { isDrawer } = useSidebar();
-  const { height, gap, headerHeight } = ROW_METRICS[isDrawer ? 'drawer' : 'panel'];
-  // On the wide panel a collapsible group looks like a row; elsewhere it is a quiet caption.
-  const isRow = isCollapsible && !isDrawer;
+  const { height, gap, headerHeight, titleToggleHeight } =
+    ROW_METRICS[isDrawer ? 'drawer' : 'panel'];
+  // On the wide panel a group with an icon looks like a row; elsewhere it is a quiet caption.
+  const isRow = isCollapsible && !isDrawer && section.icon !== undefined;
+  const captionHeight = isCollapsible ? titleToggleHeight : headerHeight;
   const color = isRow ? (hasActiveItem ? 'primary' : 'text.primary') : 'text.secondary';
-  const blockHeight = isRow ? height + gap * 2 : headerHeight;
+  const blockHeight = isRow ? height + gap * 2 : captionHeight;
   const title = (
     <AppText
       variant={isRow ? 'body1' : 'caption'}
@@ -155,7 +158,7 @@ const SectionHeader = ({
         style={({ pressed }) => [
           styles.row,
           {
-            height: isRow ? height : headerHeight,
+            height: isRow ? height : captionHeight,
             borderRadius: theme.radius.row,
             gap: theme.spacing(1),
             paddingHorizontal: theme.spacing(2),
@@ -192,7 +195,8 @@ export const NavList = ({
   const [listHeight, setListHeight] = useState<number>();
   const revealBottom = useRevealBottom();
   const revealedIds = useRef(new Set<string>());
-  const { height, gap, headerHeight } = ROW_METRICS[isDrawer ? 'drawer' : 'panel'];
+  const { height, gap, headerHeight, titleToggleHeight } =
+    ROW_METRICS[isDrawer ? 'drawer' : 'panel'];
   const rowPitch = height + gap * 2;
 
   const ordered = [
@@ -204,7 +208,7 @@ export const NavList = ({
     pathname
   );
   const isCollapsible = (section: NavSection) =>
-    Boolean(section.title) && expanded && (isDrawer || Boolean(section.icon));
+    expanded && (isDrawer ? Boolean(section.title) : isCollapsibleSection(section));
   const hasDivider = (index: number) => !expanded && index > 0;
 
   const getHeaderHeight = (section: NavSection) => {
@@ -212,7 +216,11 @@ export const NavList = ({
       return 0;
     }
 
-    return !isDrawer && section.icon ? rowPitch : headerHeight;
+    if (!isCollapsible(section)) {
+      return headerHeight;
+    }
+
+    return !isDrawer && section.icon ? rowPitch : titleToggleHeight;
   };
 
   const getSectionHeight = (section: NavSection, index: number) =>
@@ -332,7 +340,7 @@ export const NavList = ({
                 key={item.route}
                 item={item}
                 isActive={item === activeItem}
-                isNested={!isDrawer && isCollapsible(section)}
+                isNested={!isDrawer && isCollapsible(section) && section.icon !== undefined}
                 // A pinned row has no highlight behind it until the list is measured.
                 hasOwnBackground={item === activeItem && activeTop === null}
                 onPress={() => onNavigate(item.route)}

@@ -1,11 +1,11 @@
-import type { NavItem, NavSection } from '../navigation';
+import { isCollapsibleSection, type NavItem, type NavSection } from '../navigation';
 
 export const LIST_PADDING = 8;
 
 // Heights are fixed so the sliding highlight can add up everything above the active row.
 export const ROW_METRICS = {
-  desktop: { height: 40, gap: 2, headerHeight: 28 },
-  drawer: { height: 44, gap: 4, headerHeight: 36 },
+  desktop: { height: 40, gap: 2, headerHeight: 28, titleToggleHeight: 36 },
+  drawer: { height: 44, gap: 4, headerHeight: 36, titleToggleHeight: 36 },
 } as const;
 
 export const DIVIDER_HEIGHT = 9;
@@ -20,6 +20,16 @@ interface ActiveRowTopParams {
   activeItem: NavItem | undefined;
 }
 
+const getHeaderHeight = (section: NavSection, variant: SidebarVariant) => {
+  const { height, gap, headerHeight, titleToggleHeight } = ROW_METRICS[variant];
+
+  if (variant === 'drawer' || !isCollapsibleSection(section)) {
+    return headerHeight;
+  }
+
+  return section.icon ? height + gap * 2 : titleToggleHeight;
+};
+
 /** Offset of the active row from the top of the list, or `null` when no visible row is active. */
 export const getActiveRowTop = ({
   sections,
@@ -28,7 +38,7 @@ export const getActiveRowTop = ({
   isSectionOpen,
   activeItem,
 }: ActiveRowTopParams): number | null => {
-  const { height, gap, headerHeight } = ROW_METRICS[variant];
+  const { height, gap } = ROW_METRICS[variant];
   const rowPitch = height + gap * 2;
   let top = LIST_PADDING;
 
@@ -38,9 +48,7 @@ export const getActiveRowTop = ({
     }
 
     if (expanded && section.title) {
-      const isToggleRow = variant === 'desktop' && section.icon !== undefined;
-
-      top += isToggleRow ? rowPitch : headerHeight;
+      top += getHeaderHeight(section, variant);
     }
 
     if (!isSectionOpen(section)) {

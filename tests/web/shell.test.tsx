@@ -107,6 +107,36 @@ describe('shell parts', () => {
     expect(screen.getByRole('link', { name: 'Members' })).toBeInTheDocument();
   });
 
+  it('opens and closes a titled section without an icon', async () => {
+    setViewport(1280);
+    const sections = [
+      { id: 'main', title: 'Main', items: [home] },
+      { id: 'more', title: 'More', collapsible: true, items: [members] },
+    ];
+    renderUI(
+      <Sidebar
+        sections={sections}
+        mobileOpen={false}
+        onMobileOpen={() => {}}
+        onMobileClose={() => {}}
+      />,
+      { route: '/home' }
+    );
+
+    const title = screen.getByRole('button', { name: 'More' });
+    expect(title).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByRole('button', { name: 'Main' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Members' })).not.toBeInTheDocument();
+
+    title.focus();
+    await userEvent.keyboard('{Enter}');
+    expect(title).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByRole('link', { name: 'Members' })).toBeInTheDocument();
+
+    await userEvent.click(title);
+    expect(title).toHaveAttribute('aria-expanded', 'false');
+  });
+
   it('remembers collapsed drawer sections', async () => {
     setViewport(390);
     renderUI(
@@ -137,6 +167,11 @@ describe('shell parts', () => {
     // 8 padding + two 44px rows + 44px toggle row + 2px gap
     expect(getActiveRowTop({ ...params, activeItem: members })).toBe(142);
     expect(getActiveRowTop({ ...params, activeItem: undefined })).toBeNull();
+
+    const titleOnly = { id: 'more', title: 'More', collapsible: true, items: [members] };
+
+    // 8 padding + 36px title toggle + 2px gap
+    expect(getActiveRowTop({ ...params, sections: [titleOnly], activeItem: members })).toBe(46);
   });
 
   it('prefers the most specific active route', () => {

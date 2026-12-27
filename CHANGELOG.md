@@ -6,6 +6,14 @@ history; where no reason was recorded, none is given.
 
 ## Unreleased
 
+## 0.22.0 (2026-12-27)
+
+- Added: `NavSection` takes `collapsible` (web and native). On the wide sidebar, a titled section
+  without an icon keeps its small title and gets an arrow that opens and closes it, as in the phone
+  drawer. It starts closed and opens for the current page, like a group with an icon, and its items
+  line up with the other sections. Why: Or wants Lyra's Manage and Admin to look like the Plan and
+  Growth titles and still collapse.
+
 ## 0.21.1 (2026-12-22)
 
 - Fixed: the web phone drawer no longer flashes fully open when a swipe is let go. A part-way swipe

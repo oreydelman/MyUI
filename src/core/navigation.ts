@@ -26,3 +26,13 @@ export const findActiveItem = <TItem extends RoutedItem>(
   items
     .filter(item => isNavItemActive(item, pathname))
     .sort((a, b) => (b.matchPrefix ?? b.route).length - (a.matchPrefix ?? a.route).length)[0];
+
+interface SectionHeaderConfig {
+  title?: string;
+  icon?: unknown;
+  collapsible?: boolean;
+}
+
+/** True when the wide sidebar gives the section a header that opens and closes it. */
+export const isCollapsibleSection = ({ title, icon, collapsible }: SectionHeaderConfig) =>
+  Boolean(title && (icon || collapsible));

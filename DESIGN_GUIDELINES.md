@@ -961,7 +961,7 @@ export default NavBar;
 | Nav row | desktop 40px with 2px vertical gap, `px: 1`; mobile 44px, padding `4px 8px`; radius 12; icon slot 24 + `mr: 1`; nested `pl: 4` |
 | Active | icon + label `primary.main`, plus **sliding highlight** (`action.selected`) behind the row. Hover shows `action.hover` only on inactive rows |
 | Badge | `Chip small`, 20px, 0.65rem, primary fill |
-| Sections | static header: `caption` 600 `text.secondary`, 28px, inline padding 24. Collapsible group: row with icon + expand chevron; title turns primary if a child is active; starts closed, auto-opens for the active page |
+| Sections | static header: `caption` 600 `text.secondary`, 28px, inline padding 24. Collapsible group: row with icon + expand chevron; title turns primary if a child is active; starts closed, auto-opens for the active page. Collapsible title: the static header with an 18px arrow at its end, 36px high; items aren't nested; opens and closes like the group |
 | Mobile drawer content | only what the bottom nav doesn't cover, in collapsible sections remembered in `localStorage` |
 | Logout | in the user menu, `error.main`, last, after a divider |
 
