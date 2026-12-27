@@ -7,6 +7,7 @@ import { AppText } from '../primitives/AppText';
 import { Divider } from '../primitives/Divider';
 import { Icon } from '../primitives/Icon';
 import { useTheme } from '../theme/AppThemeProvider';
+import { getPressTint } from '../theme/color';
 import { NavBadge } from './NavBadge';
 import {
   findShellItem,
@@ -72,7 +73,7 @@ const NavRow = ({ item, isActive, isNested, hasOwnBackground, onPress }: NavRowP
             backgroundColor: hasOwnBackground
               ? theme.colors.action.selected
               : pressed && !isActive
-                ? theme.colors.action.hover
+                ? getPressTint(theme)
                 : 'transparent',
           },
           !expanded && styles.centered,
@@ -162,7 +163,7 @@ const SectionHeader = ({
             borderRadius: theme.radius.row,
             gap: theme.spacing(1),
             paddingHorizontal: theme.spacing(2),
-            backgroundColor: pressed ? theme.colors.action.hover : 'transparent',
+            backgroundColor: pressed ? getPressTint(theme) : 'transparent',
           },
         ]}
       >

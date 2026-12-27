@@ -70,16 +70,17 @@ In the tables, "root" means `@oreydelman/myui` or the named subpath; other value
 
 ## Theme and labels
 
-| Name                                             | Import         | Use when                                               | Key props                                                              | Don't use for                             |
-| ------------------------------------------------ | -------------- | ------------------------------------------------------ | ---------------------------------------------------------------------- | ----------------------------------------- |
-| `AppThemeProvider`                               | `/theme`       | once, at the app root                                  | `brand`, `direction`, `lang?`, `storageKey`, `fonts?`, `themeOptions?` | scoping colors to one section             |
-| `useAppTheme`                                    | root, `/theme` | reading or changing the color mode                     | returns `mode`, `toggleColorMode`, `setColorMode`                      | reading theme tokens (use MUI `useTheme`) |
-| `createAppTheme`                                 | root, `/theme` | you need the MUI theme object (tests, custom provider) | `brand`, `mode`, `{ direction, fonts, themeOptions }`                  | normal apps (the provider calls it)       |
-| `defaultBrand`                                   | root, `/theme` | the Lyra palette, or a base to spread                  | type `BrandPalette`                                                    |                                           |
-| `resolveThemeColor`                              | root, `/theme` | turning `'success'` or an entity color into CSS        | `(theme, color)`                                                       | plain `sx` colors                         |
-| `radius`, `sizes`, `duration`, `easing`, `media` | root, `/theme` | matching the design tokens in custom UI                |                                                                        | colors                                    |
-| `MyUIProvider`                                   | root           | translating built-in strings                           | `labels`                                                               | text you pass as props                    |
-| `useLabels`                                      | root           | reusing a built-in string                              |                                                                        | app copy                                  |
+| Name                                             | Import         | Use when                                                     | Key props                                                                           | Don't use for                                         |
+| ------------------------------------------------ | -------------- | ------------------------------------------------------------ | ----------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| `AppThemeProvider`                               | `/theme`       | once, at the app root                                        | `brand`, `direction`, `lang?`, `storageKey`, `fonts?`, `themeOptions?`              | scoping colors to one section                         |
+| `useAppTheme`                                    | root, `/theme` | reading or changing the color mode                           | returns `mode`, `toggleColorMode`, `setColorMode`                                   | reading theme tokens (use MUI `useTheme`)             |
+| `createAppTheme`                                 | root, `/theme` | you need the MUI theme object (tests, custom provider)       | `brand`, `mode`, `{ direction, fonts, themeOptions }`                               | normal apps (the provider calls it)                   |
+| `defaultBrand`                                   | root, `/theme` | the Lyra palette, or a base to spread                        | type `BrandPalette`                                                                 |                                                       |
+| `resolveThemeColor`                              | root, `/theme` | turning `'success'` or an entity color into CSS              | `(theme, color)`                                                                    | plain `sx` colors                                     |
+| `radius`, `sizes`, `duration`, `easing`, `media` | root, `/theme` | matching the design tokens in custom UI                      |                                                                                     | colors                                                |
+| `pressStyles`, `pressTransition`                 | root, `/theme` | an app's own pressable that should answer like the library's | `pressStyles.control`, `.card`, `.row` in `sx`; `pressTransition` for the first two | MUI buttons, `ClickableCard`, `ListRow`: they have it |
+| `MyUIProvider`                                   | root           | translating built-in strings                                 | `labels`                                                                            | text you pass as props                                |
+| `useLabels`                                      | root           | reusing a built-in string                                    |                                                                                     | app copy                                              |
 
 ## Layout (root, `/layout`)
 
@@ -141,6 +142,9 @@ A dialog inside a clickable card never triggers the card, and a date picker, men
 opened inside a dialog closes on a tap elsewhere. `FormDialog` keeps its buttons in view; to scroll only
 part of a form, give that part a `ScrollableColumn` with `flex: 1, minHeight: 0`. Don't add `stopPropagation` around them: it hides
 the tap from those popups.
+
+A bottom sheet closes with a drag down or a flick, through `closeDialog`, like a tap outside. Give an
+element inside it that handles its own vertical drag `touch-action: none`.
 
 | Name             | Use when                                                  | Key props                                                                                                                   | Don't use for                          |
 | ---------------- | --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |

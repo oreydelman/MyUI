@@ -4,6 +4,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { AppText } from '../primitives/AppText';
 import { Icon } from '../primitives/Icon';
 import { useTheme } from '../theme/AppThemeProvider';
+import { getPressTint } from '../theme/color';
 import { alpha } from '../theme/color';
 
 interface OptionRowProps {
@@ -46,7 +47,7 @@ export const OptionRow = ({
           backgroundColor: isSelected
             ? alpha(theme.colors.primary.main, 0.16)
             : pressed
-              ? theme.colors.action.hover
+              ? getPressTint(theme)
               : 'transparent',
         },
       ]}

@@ -1,7 +1,6 @@
-import { createContext, type ReactNode, useContext, useEffect, useState } from 'react';
+import { createContext, type ReactNode, useContext } from 'react';
 import {
   Animated,
-  Easing,
   KeyboardAvoidingView,
   Modal,
   Platform,
@@ -15,6 +14,7 @@ import {
 } from 'react-native';
 
 import { useLabels } from '../../core/labels/MyUIProvider';
+import { SHEET_DRAG } from '../../core/motion/sheetDrag';
 import { dialogCloseColor } from '../../core/theme/tokens';
 import { useIsSmallScreen } from '../hooks/breakpoints';
 import { useBackLayer } from '../hooks/useBackLayer';
@@ -26,6 +26,7 @@ import { IconButton } from '../primitives/IconButton';
 import { useTheme } from '../theme/AppThemeProvider';
 import type { ThemeColor } from '../theme/createNativeTheme';
 import { getDirectionProps } from '../theme/directionProps';
+import { useSheetMotion } from './useSheetMotion';
 
 export interface BaseDialogProps {
   isOpen: boolean;
@@ -45,7 +46,13 @@ export interface AppDialogProps extends BaseDialogProps {
 }
 
 const MAX_WIDTHS = { xs: 444, sm: 600, md: 900 } as const;
-const SHEET_OFFSET = 320;
+
+// Keeps a phone browser from scrolling the page under the drag.
+const WEB_HANDLE_STYLE = {
+  cursor: 'grab',
+  touchAction: 'none',
+  userSelect: 'none',
+} as unknown as ViewStyle;
 
 const DialogVariantContext = createContext<'sheet' | 'dialog'>('dialog');
 
@@ -98,39 +105,9 @@ export const DialogActions = ({ style, ...props }: ViewProps) => {
 export const useDialogActionStyle = (isPrimary: boolean): ViewStyle | undefined =>
   useDialogVariant() === 'sheet' ? { flex: isPrimary ? 2 : 1 } : undefined;
 
-const SheetEntrance = ({ children }: { children: ReactNode }) => {
-  const theme = useTheme();
-  const reduceMotion = useReducedMotion();
-  const [offset] = useState(() => new Animated.Value(SHEET_OFFSET));
-
-  useEffect(() => {
-    if (reduceMotion) {
-      offset.setValue(0);
-
-      return;
-    }
-
-    const animation = Animated.timing(offset, {
-      toValue: 0,
-      duration: theme.duration.base,
-      easing: Easing.out(Easing.cubic),
-      useNativeDriver: true,
-    });
-
-    animation.start();
-
-    return () => animation.stop();
-  }, [offset, reduceMotion, theme.duration.base]);
-
-  return (
-    <Animated.View style={[styles.sheetFrame, { transform: [{ translateY: offset }] }]}>
-      {children}
-    </Animated.View>
-  );
-};
-
 /**
- * The app's dialog: a bottom sheet below 900 points, centered above. Render it only while open.
+ * The app's dialog: a bottom sheet below 900 points, centered above. The sheet drags by its handle
+ * and closes with a flick. Render it only while open.
  *
  * @example
  * {isOpen && (
@@ -155,6 +132,11 @@ export const AppDialog = ({
   const insets = useInsets();
   const reduceMotion = useReducedMotion();
   const isSheet = useIsSmallScreen() && !forceDialog;
+
+  const { offset, backdropOpacity, measureSheet, panHandlers } = useSheetMotion(
+    isOpen && isSheet,
+    closeDialog
+  );
 
   useBackLayer(isOpen, closeDialog, { native: false });
   const direction = getDirectionProps(theme.direction);
@@ -182,15 +164,20 @@ export const AppDialog = ({
           isSheet ? styles.sheetPosition : [styles.dialogPosition, { padding: theme.spacing(2) }],
         ]}
       >
-        <Pressable
-          testID="dialog-backdrop"
-          accessibilityLabel={labels.close}
-          onPress={closeDialog}
-          style={[StyleSheet.absoluteFill, { backgroundColor: theme.colors.backdrop }]}
-        />
+        <Animated.View style={[StyleSheet.absoluteFill, isSheet && { opacity: backdropOpacity }]}>
+          <Pressable
+            testID="dialog-backdrop"
+            accessibilityLabel={labels.close}
+            onPress={closeDialog}
+            style={[StyleSheet.absoluteFill, { backgroundColor: theme.colors.backdrop }]}
+          />
+        </Animated.View>
         <DialogVariantContext.Provider value={isSheet ? 'sheet' : 'dialog'}>
           {isSheet ? (
-            <SheetEntrance>
+            <Animated.View
+              onLayout={measureSheet}
+              style={[styles.sheetFrame, { transform: [{ translateY: offset }] }]}
+            >
               <View
                 testID="bottom-sheet"
                 accessibilityViewIsModal
@@ -208,14 +195,19 @@ export const AppDialog = ({
                 ]}
               >
                 <View
+                  {...panHandlers}
+                  testID="sheet-handle"
                   style={[
-                    styles.handle,
-                    { backgroundColor: theme.colors.divider, marginBottom: theme.spacing(2) },
+                    styles.handleArea,
+                    { marginHorizontal: -theme.spacing(2), paddingBottom: theme.spacing(2) },
                   ]}
-                />
+                >
+                  <View style={[styles.handle, { backgroundColor: theme.colors.divider }]} />
+                </View>
                 {children}
               </View>
-            </SheetEntrance>
+              <View style={[styles.liftFill, { backgroundColor: theme.colors.background.paper }]} />
+            </Animated.View>
           ) : (
             <View
               testID="dialog"
@@ -261,7 +253,18 @@ const styles = StyleSheet.create({
   // the sheet's own height on the web: the last 8% was cut and a strip of the page showed below.
   sheetFrame: { flexShrink: 1, maxHeight: '92%' },
   sheet: { width: '100%', flexShrink: 1 },
-  handle: { width: 36, height: 4, borderRadius: 2, alignSelf: 'center', marginTop: 12 },
+  // The bar is thin, so the whole strip around it takes the drag.
+  handleArea: { paddingTop: 12, ...Platform.select({ web: WEB_HANDLE_STYLE }) },
+  handle: { width: 36, height: 4, borderRadius: 2, alignSelf: 'center' },
+  // Lifting the sheet would show the page under it; its own color fills the gap.
+  liftFill: {
+    position: 'absolute',
+    top: '100%',
+    start: 0,
+    end: 0,
+    height: SHEET_DRAG.maxLift,
+    pointerEvents: 'none',
+  },
   dialog: { width: '100%', maxHeight: '92%' },
   header: { flexDirection: 'row', alignItems: 'center' },
   title: { flex: 1 },

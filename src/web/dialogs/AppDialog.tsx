@@ -18,6 +18,7 @@ import { radius } from '../theme/tokens';
 import type { ThemeColor } from '../utils/color';
 import { stopReactPropagation } from '../utils/events';
 import { mergeSx } from '../utils/sx';
+import { useSheetDrag } from './useSheetDrag';
 
 export interface BaseDialogProps {
   isOpen: boolean;
@@ -58,6 +59,8 @@ const SHEET_STYLE: SxProps<Theme> = {
   px: 2,
   maxHeight: '92vh',
   overflowY: 'auto',
+  // Reaching the end of the content must not start the browser's pull to refresh.
+  overscrollBehavior: 'contain',
   [ACTIONS]: { width: '100%', pt: 1.5, pb: 0, px: 0 },
   [`${ACTIONS} > .MuiStack-root`]: { width: '100%', m: 0, px: 0, pb: 0 },
   [`${ACTIONS} .MuiButton-root`]: { flex: 1, minWidth: 0, py: 1.25 },
@@ -65,9 +68,20 @@ const SHEET_STYLE: SxProps<Theme> = {
   [`${ACTIONS} .MuiButton-contained`]: { flex: 2 },
 };
 
+// The bar is thin, so the whole strip around it takes the drag. It reaches the sheet's edges.
+const HANDLE_STYLE: SxProps<Theme> = {
+  flexShrink: 0,
+  mx: -2,
+  pt: 1.5,
+  pb: 2,
+  cursor: 'grab',
+  touchAction: 'pan-x',
+  '&:active': { cursor: 'grabbing' },
+};
+
 /**
- * The app's dialog: centered from `md` up, a bottom sheet below it. Render it only while open and
- * order actions as cancel, then primary.
+ * The app's dialog: centered from `md` up, a bottom sheet below it. The sheet follows a drag down
+ * and closes with a flick. Render it only while open and order actions as cancel, then primary.
  *
  * @example
  * {isOpen && (
@@ -95,7 +109,10 @@ export const AppDialog = ({
   const labels = useLabels();
   const titleId = useId();
 
-  if (isSmallScreen && !forceDialog) {
+  const isSheet = isSmallScreen && !forceDialog;
+  const { sheetRef, handleRef } = useSheetDrag(isOpen && isSheet, closeDialog);
+
+  if (isSheet) {
     return (
       <Drawer
         anchor="bottom"
@@ -103,6 +120,7 @@ export const AppDialog = ({
         onClose={closeDialog}
         slotProps={{
           paper: {
+            ref: sheetRef,
             role: 'dialog',
             'aria-modal': true,
             'aria-label': title,
@@ -113,19 +131,11 @@ export const AppDialog = ({
         // Dialogs rendered inside clickable cards must not trigger them.
         onClick={stopReactPropagation}
       >
-        <Box
-          aria-hidden
-          sx={{
-            width: 36,
-            height: 4,
-            flexShrink: 0,
-            bgcolor: 'divider',
-            borderRadius: radius.pill,
-            mx: 'auto',
-            mt: 1.5,
-            mb: 2,
-          }}
-        />
+        <Box ref={handleRef} aria-hidden sx={HANDLE_STYLE}>
+          <Box
+            sx={{ width: 36, height: 4, mx: 'auto', bgcolor: 'divider', borderRadius: radius.pill }}
+          />
+        </Box>
         {children}
       </Drawer>
     );

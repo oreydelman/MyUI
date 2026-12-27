@@ -5,6 +5,7 @@ import type { ReactNode } from 'react';
 
 import { Column } from '../layout/Column';
 import { Row } from '../layout/Row';
+import { pressStyles } from '../theme/press';
 import { duration, easing, radius, sizes } from '../theme/tokens';
 import { mergeSx } from '../utils/sx';
 
@@ -75,6 +76,7 @@ export const ListRow = ({ title, subtitle, icon, value, onClick, endAction, sx }
           transition: `background-color ${duration.base}ms ${easing.standard}`,
           '&:hover, &.Mui-focusVisible': { backgroundColor: 'action.hover' },
         },
+        pressStyles.row,
         sx
       )}
     >

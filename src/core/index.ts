@@ -28,5 +28,5 @@ export {
 export type { BrandColor, ColorMode, CoreBrandPalette, CoreModePalette } from './theme/brand';
 export { defaultBrand } from './theme/defaultBrand';
 export { surfaces } from './theme/surfaces';
-export { breakpoints, duration, radiusValues, sizes, SPACING_UNIT } from './theme/tokens';
+export { breakpoints, duration, press, radiusValues, sizes, SPACING_UNIT } from './theme/tokens';
 export { usePendingSubmit } from './usePendingSubmit';
