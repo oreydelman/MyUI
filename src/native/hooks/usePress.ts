@@ -6,12 +6,10 @@ import { press } from '../../core/theme/tokens';
 import { useTheme } from '../theme/AppThemeProvider';
 import { useReducedMotion } from './useReducedMotion';
 
-/** Past the target and back, as the web's `easing.spring`. */
 const RELEASE_BOUNCE = 0.3;
 
 /**
- * Shrinks a button or card while pressed and pops it back. Put `scaleStyle` on an `Animated` view
- * and `pressHandlers` on the `Pressable`.
+ * Shrinks a button or card while pressed and pops it back.
  *
  * @example
  * const { isPressed, scaleStyle, pressHandlers } = usePress('card', props);
@@ -42,7 +40,6 @@ export const usePress = (
       return;
     }
 
-    // Nothing to come back from when it first appears.
     if (!isDown && !wasPressed.current) {
       return;
     }

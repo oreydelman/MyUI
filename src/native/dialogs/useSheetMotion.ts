@@ -12,7 +12,6 @@ import { toSpringPhysics } from '../../core/motion/spring';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import { useTheme } from '../theme/AppThemeProvider';
 
-/** Where the sheet starts its way in, and its height until it is measured. */
 const START_OFFSET = 320;
 
 /**
@@ -57,7 +56,6 @@ export const useSheetMotion = (isOpen: boolean, closeSheet: () => void) => {
     let grabbedAt = 0;
     let movedAt = 0;
 
-    /** `speed` is in points per ms, as gestures report it. */
     const settle = (speed = 0) => {
       if (latest.current.reduceMotion) {
         offset.setValue(0);
@@ -76,7 +74,6 @@ export const useSheetMotion = (isOpen: boolean, closeSheet: () => void) => {
     const finishClosing = () => {
       latest.current.closeSheet();
       requestAnimationFrame(() => {
-        // The app kept it open, for example while a form is being saved.
         if (latest.current.isOpen) {
           settle();
         }
@@ -94,7 +91,6 @@ export const useSheetMotion = (isOpen: boolean, closeSheet: () => void) => {
         toValue: latest.current.height,
         velocity: speed * 1000,
         ...toSpringPhysics(SHEET_CLOSE_SPRING),
-        // Off the screen the last slow part is invisible, so it must not delay the close.
         restDisplacementThreshold: 1,
         restSpeedThreshold: 100,
         useNativeDriver: true,
@@ -105,7 +101,6 @@ export const useSheetMotion = (isOpen: boolean, closeSheet: () => void) => {
       onStartShouldSetPanResponder: () => true,
       onPanResponderGrant: () => {
         grabbedAt = 0;
-        // It may still be moving: take it from where it is.
         offset.stopAnimation(position => {
           grabbedAt = position;
         });

@@ -10,7 +10,6 @@ import {
 import { getSpringState, type Spring } from '../../core/motion/spring';
 
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
-/** Enough to fill `SHEET_DRAG.flickWindow` on a 120Hz screen. */
 const MAX_SAMPLES = 12;
 
 interface Point {
@@ -20,7 +19,6 @@ interface Point {
 
 interface Drag {
   from: Point;
-  /** Finger height at which the sheet would be at rest. Set once the touch counts as a drag. */
   restY: number | null;
   samples: { y: number; time: number }[];
 }
@@ -37,7 +35,6 @@ const getAncestors = (target: EventTarget | null, sheet: HTMLElement) => {
   return ancestors;
 };
 
-/** Sliders, sortable rows and drawing areas opt out of browser gestures; a sheet leaves them too. */
 const handlesOwnDrag = (element: Element) => getComputedStyle(element).touchAction === 'none';
 
 const isBeingEdited = (element: Element) =>
@@ -66,7 +63,6 @@ const getVelocity = ({ samples }: Drag, now: number) => {
     return 0;
   }
 
-  // On a slow phone the moves come far apart, so the one before the last always counts.
   const first =
     samples.find(({ time }) => last.time - time <= SHEET_DRAG.flickWindow && time < last.time) ??
     samples.at(-2);
@@ -75,9 +71,7 @@ const getVelocity = ({ samples }: Drag, now: number) => {
 };
 
 /**
- * Lets a bottom sheet be dragged and flicked closed. It writes to the elements directly, so a move
- * never re-renders. Touches drag from anywhere, except where the content still has room to scroll
- * up; a mouse drags from the handle. Put the refs on the sheet's paper and its handle.
+ * Lets a bottom sheet be dragged and flicked closed.
  *
  * @example
  * const { sheetRef, handleRef } = useSheetDrag(isOpen, closeSheet);
@@ -99,7 +93,6 @@ export const useSheetDrag = (isOpen: boolean, closeSheet: () => void) => {
     const backdrop = sheet.parentElement?.querySelector<HTMLElement>(':scope > .MuiBackdrop-root');
     const surface = getComputedStyle(sheet);
     const restShadow = surface.boxShadow === 'none' ? '' : `, ${surface.boxShadow}`;
-    // Lifting the sheet would show the page under it; its own color fills the gap.
     const liftedShadow = `0 ${SHEET_DRAG.maxLift}px 0 ${surface.backgroundColor}${restShadow}`;
     let drag: Drag | null = null;
     let frame = 0;
@@ -168,7 +161,6 @@ export const useSheetDrag = (isOpen: boolean, closeSheet: () => void) => {
           sheet.style.visibility = 'hidden';
           latest.current.closeSheet();
           frame = requestAnimationFrame(() => {
-            // The app kept it open, for example while a form is being saved.
             if (latest.current.isOpen) {
               sheet.style.visibility = '';
               settle();
@@ -183,7 +175,6 @@ export const useSheetDrag = (isOpen: boolean, closeSheet: () => void) => {
     };
 
     const pickUp = (current: Drag, y: number) => {
-      // It may still be moving: take it from where it is.
       cancelAnimationFrame(frame);
       current.restY = y - getOffset(sheet);
     };
@@ -221,7 +212,6 @@ export const useSheetDrag = (isOpen: boolean, closeSheet: () => void) => {
       const touch = event.touches[0];
 
       if (event.touches.length > 1 || !touch) {
-        // A second finger ends the drag where it is.
         end(event.timeStamp);
 
         return;
@@ -247,7 +237,6 @@ export const useSheetDrag = (isOpen: boolean, closeSheet: () => void) => {
       if (drag.restY === null) {
         const down = y - drag.from.y;
         const sideways = Math.abs(x - drag.from.x);
-        // Up belongs to the content's scrolling. With nothing to scroll, the sheet itself resists.
         const isForSheet =
           down > 0
             ? scrollers.every(element => element.scrollTop <= 0)
@@ -325,7 +314,6 @@ export const useSheetDrag = (isOpen: boolean, closeSheet: () => void) => {
     };
   }, [sheet, handle, isOpen]);
 
-  // Opened again before the slide out finished: the same element is still there, hidden.
   useEffect(() => {
     if (sheet && isOpen) {
       sheet.style.visibility = '';

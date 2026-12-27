@@ -45,16 +45,12 @@ export const slideIn = { distance: 44, duration: 260 } as const;
 
 export const rowEntrance = { duration: 340, tintDuration: 1100, tintOpacity: 0.24 } as const;
 
-/** How things answer a finger: buttons and cards shrink, rows tint, the rest dims. */
 export const press = {
   controlScale: 0.96,
   cardScale: 0.98,
-  /** Under the shrink. */
   brightness: 0.88,
-  /** Primary over a pressed row. */
   tintAlpha: 0.16,
   dimOpacity: 0.7,
-  /** In is near instant, so the answer comes with the touch. Letting go pops back over `slow`. */
   inDuration: 90,
 } as const;
 

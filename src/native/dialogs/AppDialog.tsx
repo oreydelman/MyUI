@@ -47,7 +47,6 @@ export interface AppDialogProps extends BaseDialogProps {
 
 const MAX_WIDTHS = { xs: 444, sm: 600, md: 900 } as const;
 
-// Keeps a phone browser from scrolling the page under the drag.
 const WEB_HANDLE_STYLE = {
   cursor: 'grab',
   touchAction: 'none',
@@ -253,10 +252,8 @@ const styles = StyleSheet.create({
   // the sheet's own height on the web: the last 8% was cut and a strip of the page showed below.
   sheetFrame: { flexShrink: 1, maxHeight: '92%' },
   sheet: { width: '100%', flexShrink: 1 },
-  // The bar is thin, so the whole strip around it takes the drag.
   handleArea: { paddingTop: 12, ...Platform.select({ web: WEB_HANDLE_STYLE }) },
   handle: { width: 36, height: 4, borderRadius: 2, alignSelf: 'center' },
-  // Lifting the sheet would show the page under it; its own color fills the gap.
   liftFill: {
     position: 'absolute',
     top: '100%',

@@ -4,11 +4,10 @@ import { duration, easing, media, press } from './tokens';
 
 const IN = { transitionDuration: `${press.inDuration}ms` };
 
-// A press on a control inside a card or row is that control's, so what holds it stays still.
 const PRESSED = '&:active:not(:has(button:active, a:active, input:active, [role="button"]:active))';
 
 /**
- * Add it to the `transition` of anything that uses `pressStyles.control` or `.card`: the pop back.
+ * The pop back after a press, for the `transition` of `pressStyles.control` or `.card`.
  *
  * @example
  * transition: `border-color 200ms ease, ${pressTransition}`
@@ -26,8 +25,7 @@ const shrink = (selector: string, scale: number) => ({
 });
 
 /**
- * How a pressed thing answers, for `sx`. Buttons and cards shrink; a row tints, because a full-width
- * row that shrinks looks broken. MUI buttons, `ClickableCard` and `ListRow` already have it.
+ * Press feedback for `sx`: buttons and cards shrink, rows tint.
  *
  * @example
  * <Box onClick={open} sx={[{ cursor: 'pointer' }, pressStyles.row]} />

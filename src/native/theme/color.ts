@@ -46,6 +46,5 @@ export const contrastText = (background: string) => {
 /** For shadows that stay black in every color mode. */
 export const fixedColors = { black: '#000000' } as const;
 
-/** Background of a pressed row: a full-width row that shrinks looks broken, so it tints. */
 export const getPressTint = (theme: NativeTheme): string =>
   alpha(theme.colors.primary.main, press.tintAlpha);
