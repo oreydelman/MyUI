@@ -1,17 +1,15 @@
-name: Publish
+name: Release
 
-# Publishes to GitHub Packages when a version tag is pushed. Uses only the built-in GITHUB_TOKEN.
 on:
   push:
     tags:
       - 'v*'
 
 permissions:
-  contents: read
-  packages: write
+  contents: write
 
 jobs:
-  publish:
+  release:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -20,8 +18,6 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          registry-url: https://npm.pkg.github.com
-          scope: '@oreydelman'
 
       - name: Check that the tag matches package.json
         run: |
@@ -35,6 +31,12 @@ jobs:
 
       - run: npm run check
 
-      - run: npm publish
+      - name: Pack the built package
+        run: |
+          npm pack --ignore-scripts
+          mv oreydelman-myui-*.tgz myui.tgz
+
+      - name: Create the release
+        run: gh release create "$GITHUB_REF_NAME" myui.tgz --verify-tag --title "$GITHUB_REF_NAME" --notes "See CHANGELOG.md."
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
