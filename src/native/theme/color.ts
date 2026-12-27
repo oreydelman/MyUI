@@ -1,3 +1,5 @@
+import { press } from '../../core/theme/tokens';
+import type { NativeTheme } from './createNativeTheme';
 const parse = (color: string): [number, number, number] | null => {
   const hex = /^#([0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i.exec(color.trim());
 
@@ -43,3 +45,7 @@ export const contrastText = (background: string) => {
 
 /** For shadows that stay black in every color mode. */
 export const fixedColors = { black: '#000000' } as const;
+
+/** Background of a pressed row: a full-width row that shrinks looks broken, so it tints. */
+export const getPressTint = (theme: NativeTheme): string =>
+  alpha(theme.colors.primary.main, press.tintAlpha);

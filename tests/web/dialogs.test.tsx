@@ -1,6 +1,7 @@
 import TuneIcon from '@mui/icons-material/Tune';
-import { screen, waitFor } from '@testing-library/react';
+import { fireEvent, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import type { ReactNode } from 'react';
 
 import { AppDialog, ConfirmDialog, FormDialog, SettingsDialog } from '../../src/web/dialogs';
 import { LanguageSelect, TextInput } from '../../src/web/inputs';
@@ -65,6 +66,95 @@ describe('AppDialog', () => {
       expect(onPage).toHaveBeenCalled();
     }
   );
+});
+
+describe('dragging the bottom sheet', () => {
+  const HEIGHT = 400;
+
+  beforeEach(() => {
+    setViewport(390);
+    // jsdom has no layout and leaves transforms as written.
+    vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(HEIGHT);
+    vi.stubGlobal(
+      'DOMMatrixReadOnly',
+      class {
+        m42: number;
+        constructor(transform: string) {
+          this.m42 = Number(/translateY\((.+)px\)/.exec(transform)?.[1] ?? 0);
+        }
+      }
+    );
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+  });
+
+  const renderSheet = (content: ReactNode = 'body') => {
+    const close = vi.fn();
+    renderUI(
+      <AppDialog isOpen closeDialog={close} title="Share">
+        {content}
+      </AppDialog>
+    );
+
+    return { close, sheet: screen.getByRole('dialog', { name: 'Share' }) };
+  };
+
+  /** Holds still before letting go, so only the distance counts. */
+  const drag = async (element: Element, distance: number) => {
+    fireEvent.touchStart(element, { touches: [{ clientX: 0, clientY: 100 }] });
+    // The touch counts as a drag from its first real move, so that one doesn't shift the sheet.
+    fireEvent.touchMove(element, { touches: [{ clientX: 0, clientY: 110 }] });
+    fireEvent.touchMove(element, { touches: [{ clientX: 0, clientY: 110 + distance }] });
+    await new Promise(resolve => setTimeout(resolve, 100));
+    fireEvent.touchEnd(element);
+  };
+
+  it('closes past half its height', async () => {
+    const { close, sheet } = renderSheet();
+    await drag(sheet, 250);
+
+    await waitFor(() => expect(close).toHaveBeenCalledOnce());
+  });
+
+  it('comes back when the app keeps it open', async () => {
+    const { close, sheet } = renderSheet();
+    await drag(sheet, 250);
+    await waitFor(() => expect(close).toHaveBeenCalledOnce());
+
+    await waitFor(() => expect(sheet.style.transform).toBe(''), { timeout: 2000 });
+    expect(sheet).toBeVisible();
+  });
+
+  it('springs back from a short drag', async () => {
+    const { close, sheet } = renderSheet();
+    await drag(sheet, 60);
+
+    await waitFor(() => expect(sheet.style.transform).toBe(''), { timeout: 2000 });
+    expect(close).not.toHaveBeenCalled();
+  });
+
+  it('closes with a quick flick, even a short one', async () => {
+    const { close, sheet } = renderSheet();
+    fireEvent.touchStart(sheet, { touches: [{ clientX: 0, clientY: 100 }] });
+    await new Promise(resolve => setTimeout(resolve, 16));
+    fireEvent.touchMove(sheet, { touches: [{ clientX: 0, clientY: 130 }] });
+    await new Promise(resolve => setTimeout(resolve, 16));
+    fireEvent.touchMove(sheet, { touches: [{ clientX: 0, clientY: 160 }] });
+    fireEvent.touchEnd(sheet);
+
+    await waitFor(() => expect(close).toHaveBeenCalledOnce());
+  });
+
+  it('leaves drags on an element that handles its own', async () => {
+    const { sheet } = renderSheet(<div data-testid="slider" style={{ touchAction: 'none' }} />);
+    await drag(screen.getByTestId('slider'), 250);
+
+    expect(sheet.style.boxShadow).toBe('');
+    expect(sheet.style.transform).not.toContain('translateY(250px)');
+  });
 });
 
 describe('ConfirmDialog', () => {

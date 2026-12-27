@@ -1,5 +1,6 @@
 import { type ComponentRef, forwardRef, type ReactNode } from 'react';
 import {
+  Animated,
   Pressable,
   type PressableProps,
   type StyleProp,
@@ -9,6 +10,7 @@ import {
 } from 'react-native';
 
 import { useIsMobile } from '../hooks/breakpoints';
+import { usePress } from '../hooks/usePress';
 import { useTheme } from '../theme/AppThemeProvider';
 import { alpha } from '../theme/color';
 import { resolveThemeColor, type ThemeColor } from '../theme/createNativeTheme';
@@ -39,13 +41,14 @@ export interface ClickableCardProps extends Omit<PressableProps, 'children' | 's
  */
 export const ClickableCard = forwardRef<ComponentRef<typeof View>, ClickableCardProps>(
   ({ accentColor = 'primary', isHighlighted = false, action, children, style, ...props }, ref) => {
+    const { scaleStyle, pressHandlers } = usePress('card', props);
     const theme = useTheme();
     const isMobile = useIsMobile();
     const padding = theme.spacing(isMobile ? 2 : 2.5);
     const accent = resolveThemeColor(theme, accentColor);
 
     return (
-      <View
+      <Animated.View
         style={[
           styles.card,
           {
@@ -54,10 +57,17 @@ export const ClickableCard = forwardRef<ComponentRef<typeof View>, ClickableCard
             backgroundColor: isHighlighted ? alpha(accent, 0.1) : theme.colors.background.paper,
             boxShadow: theme.shadows[1],
           },
+          scaleStyle,
           style,
         ]}
       >
-        <Pressable ref={ref} accessibilityRole="button" {...props} style={styles.body}>
+        <Pressable
+          ref={ref}
+          accessibilityRole="button"
+          {...props}
+          {...pressHandlers}
+          style={styles.body}
+        >
           {({ pressed }) => (
             <>
               <View style={{ padding }}>{children}</View>
@@ -72,7 +82,7 @@ export const ClickableCard = forwardRef<ComponentRef<typeof View>, ClickableCard
         {action !== undefined && (
           <View style={{ paddingTop: padding, paddingEnd: padding }}>{action}</View>
         )}
-      </View>
+      </Animated.View>
     );
   }
 );

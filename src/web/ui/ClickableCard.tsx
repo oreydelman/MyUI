@@ -3,6 +3,7 @@ import CardContent from '@mui/material/CardContent';
 import { alpha, useTheme } from '@mui/material/styles';
 import { forwardRef, type ReactNode } from 'react';
 
+import { pressStyles, pressTransition } from '../theme/press';
 import { duration, easing, media } from '../theme/tokens';
 import { resolveThemeColor, type ThemeColor } from '../utils/color';
 import { mergeSx } from '../utils/sx';
@@ -17,9 +18,12 @@ export type ClickableCardProps = Omit<CardProps, 'onClick'> & {
   children: ReactNode;
 };
 
-const transition = ['transform', 'border-color']
-  .map(property => `${property} ${duration.base}ms ${easing.standard}`)
-  .join(', ');
+const transition = [
+  ...['transform', 'border-color'].map(
+    property => `${property} ${duration.base}ms ${easing.standard}`
+  ),
+  pressTransition,
+].join(', ');
 
 /**
  * An entity card: click to edit, with secondary actions behind a `MenuTriggerButton` inside it.
@@ -61,7 +65,7 @@ export const ClickableCard = forwardRef<HTMLDivElement, ClickableCardProps>(
             [media.canHover]: {
               '&:hover': { transform: 'translateY(-2px)', borderColor: accent },
             },
-            [media.reducedMotion]: { transition: 'none' },
+            ...pressStyles.card,
           },
           sx
         )}

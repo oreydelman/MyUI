@@ -1519,7 +1519,7 @@ export default BottomNav;
 | 250ms | `ease` | bottom-nav icon/label color, logo hover; dialog fade (MUI) |
 | 300ms | `cubic-bezier(0.4, 0, 0.2, 1)` | sidebar width, sidebar sliding highlight |
 | spring | `stiffness 460, damping 34, mass 0.9` | bottom-nav pill |
-| MUI default | `Collapse` (300ms or `timeout="auto"`), `Drawer`, `Menu`, `Popover`, `Tooltip`, ripple | not customized |
+| MUI default | `Collapse` (300ms or `timeout="auto"`), `Drawer`, `Menu`, `Popover`, `Tooltip` | not customized |
 
 ### 5.2 Navigation motion
 
@@ -1532,7 +1532,7 @@ The top bar itself has **no animation**: it is a static frosted surface; its ico
 | Center "+" | press: `scale(0.92)` keeping the 18px raise, 200ms | §4.7 |
 | Sidebar collapse | width 255 ↔ 64, 300ms | §4.6 |
 | Sidebar highlight | pill slides vertically with `translateY`, 300ms; fades out (opacity) when no match | §4.6 |
-| Sidebar row | text/icon color 200ms; MUI ripple | §4.6 |
+| Sidebar row | text/icon color 200ms; press tints | §4.6 |
 | Collapsible nav group | `<Collapse in={isOpen} timeout="auto" unmountOnExit>`; after 320ms scroll the last child into view (`behavior: 'smooth', block: 'nearest'`) | |
 | Section chevron | `rotate(180deg)`, 200ms (some places swap ExpandMore/ExpandLess instead) | §6.10 |
 | Mobile drawer | MUI swipe-to-open/close; backdrop transition disabled except on iOS | §4.6 |
@@ -1542,10 +1542,13 @@ The top bar itself has **no animation**: it is a static frosted surface; its ico
 
 | Button | Rest → hover → press |
 |---|---|
-| `contained` | flat → up 1px + `0 8px 16px` shadow → returns to 0. 200ms, from the theme |
+| `contained` | flat → up 1px + `0 8px 16px` shadow → returns to 0, `scale(0.96)`, `brightness(0.88)`. In 90ms, pops back over 300ms with `cubic-bezier(0.3, 1.35, 0.55, 1)`, from the theme |
 | `outlined` | up 1px on hover |
-| `text`, `IconButton` | background tint only; MUI ripple |
-| `ButtonBase` rows / chips | ripple + 150ms background/border/color |
+| `text` | background tint; press as `contained` |
+| `IconButton` | background tint; press as `contained` |
+| `ClickableCard` | press `scale(0.98)`, otherwise as `contained` |
+| Rows: `ListRow`, menu items, `ListItemButton` | press tints with primary at 16%, never shrinks |
+| Other `ButtonBase`, chips | press dims to 70% + 150ms background/border/color |
 | Center FAB | press `scale(0.92)` |
 | Large preview tile | hover `scale(1.02–1.04)`, press `scale(0.97–0.99)`, 100–160ms |
 | Marketing / full-page CTA (pill) | hover up 2–3px + larger primary glow, 300ms; end arrow nudges 4px toward reading direction |
@@ -1559,7 +1562,7 @@ Nothing extra to write for normal buttons: use `<Button variant="contained">` an
 | Clickable card lift | `transition: 'all 0.2s ease-in-out'`, hover `translateY(-2px)` + `borderColor: 'primary.main'` (or the entity color) |
 | List row | hover `action.hover`, 200ms |
 | Dialog (desktop) | fade 250ms, backdrop 50% black + 1px blur |
-| Bottom sheet | MUI bottom drawer slide |
+| Bottom sheet | MUI bottom drawer slide in; follows a drag down, closes with a flick or past half its height, else springs back (300ms, bounce 0.15) |
 | Progressive disclosure in forms | wrap revealed fields in `<Collapse in={show} unmountOnExit>` |
 | Toast countdown | 3px bar shrinking `width 100% → 0`, linear, equal to the auto-hide time (§6.9) |
 | Swipe to delete | `framer-motion` `drag="x"`, constraint 150px toward the start edge, no elasticity, red layer opacity follows drag, snaps back; direction mirrored manually in RTL |

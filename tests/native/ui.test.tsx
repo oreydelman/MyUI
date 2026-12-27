@@ -552,7 +552,9 @@ describe('chips and help', () => {
 
 describe('SwipeToDelete', () => {
   const gesture = (dx: number, dy = 0, vx = 0) => ({ dx, dy, vx }) as PanResponderGestureState;
-  const event = {} as Parameters<NonNullable<PanResponderCallbacks['onPanResponderRelease']>>[0];
+  const event = { nativeEvent: { timestamp: 0 } } as Parameters<
+    NonNullable<PanResponderCallbacks['onPanResponderRelease']>
+  >[0];
 
   // The gesture callbacks are driven directly: a synthetic touch history is not worth faking.
   const renderSwipe = async (
@@ -611,6 +613,16 @@ describe('SwipeToDelete', () => {
       config.onPanResponderRelease!(event, gesture(-60, 0, -0.8));
     });
     expect(onDelete).toHaveBeenCalledTimes(1);
+  });
+
+  it('does not take a rested finger for a flick', async () => {
+    const { onDelete, config } = await renderSwipe('ltr', { opensConfirmation: true });
+    const rested = { nativeEvent: { timestamp: 500 } } as typeof event;
+
+    await act(async () => {
+      config.onPanResponderRelease!(rested, gesture(-60, 0, -0.8));
+    });
+    expect(onDelete).not.toHaveBeenCalled();
   });
 
   // Called directly: fireEvent drops every event on a view whose pan responder declines taps.

@@ -14,13 +14,17 @@ import {
 import { type MouseEvent, type ReactNode, useEffect, useRef, useState } from 'react';
 
 import { useLabels } from '../../core/labels/MyUIProvider';
-import { isSwipeArmed, shouldDeleteOnRelease, SWIPE_DELETE } from '../../core/motion/swipeDelete';
+import {
+  isSwipeArmed,
+  shouldDeleteOnRelease,
+  SWIPE_DELETE,
+  SWIPE_RETURN_SPRING,
+} from '../../core/motion/swipeDelete';
 import { rowExit, swipeDeleteColor, swipeDeleteTextColor } from '../../core/theme/tokens';
 import { duration, easing, media } from '../theme/tokens';
 import { mergeSx } from '../utils/sx';
 
 const SETTLE = [0.2, 0.8, 0.2, 1] as const;
-const RETURN_BOUNCE = 0.2;
 // How long the list has to drop a deleted row before the row takes its place again.
 const RESTORE_DELAY = 400;
 
@@ -79,8 +83,8 @@ export const SwipeToDelete = ({
   const returnToPlace = (velocity = 0) =>
     animate(x, 0, {
       type: 'spring',
-      duration: toSeconds(duration.slow),
-      bounce: RETURN_BOUNCE,
+      duration: toSeconds(SWIPE_RETURN_SPRING.duration),
+      bounce: SWIPE_RETURN_SPRING.bounce,
       velocity,
     });
 

@@ -45,37 +45,38 @@ Icons are Ionicons names, or a function `({ color, size }) => node` (`IconSource
 
 ## Theme, primitives, layout
 
-| Name                                                              | Use when                                    | Key props                                                             |
-| ----------------------------------------------------------------- | ------------------------------------------- | --------------------------------------------------------------------- |
-| `AppThemeProvider`                                                | once, at the root                           | `brand`, `direction`, `fonts`, `storage`, `storageKey`, `defaultMode` |
-| `useTheme`                                                        | reading colors, spacing, radius, typography |                                                                       |
-| `useAppTheme`                                                     | changing the color mode                     | `toggleColorMode`, `setColorMode`, `mode`                             |
-| `createNativeTheme`, `resolveThemeColor`, `alpha`, `contrastText` | custom styling                              |                                                                       |
-| `MyUIProvider`, `useLabels`                                       | translating built-in strings                | `labels`                                                              |
-| `AppText`                                                         | all text                                    | `variant`, `color`, `weight`, `align`                                 |
-| `Icon`                                                            | one icon                                    | `icon`, `color`, `size`, `mirrorInRtl`                                |
-| `Button`                                                          | actions                                     | `label`, `variant`, `color`, `size`, `icon`, `loading`, `onPress`     |
-| `IconButton`                                                      | icon-only actions                           | `icon`, `label`, `onPress`                                            |
-| `Card`                                                            | a plain surface                             | `padding`                                                             |
-| `Divider`                                                         | separating rows                             |                                                                       |
-| `Row`, `Column`, `Center`                                         | layout                                      | `spacing`, `alignItems`, `justifyContent`, `flex`, `wrap`             |
-| `ResponsiveRow`                                                   | a row that stacks on phones                 |                                                                       |
-| `ScrollableColumn`                                                | a scrolling region                          | `spacing`                                                             |
-| `PageLayout`                                                      | every screen                                | `hasNaturalHeight` (scrolls), `spacing`                               |
+| Name                                                                              | Use when                                    | Key props                                                             |
+| --------------------------------------------------------------------------------- | ------------------------------------------- | --------------------------------------------------------------------- |
+| `AppThemeProvider`                                                                | once, at the root                           | `brand`, `direction`, `fonts`, `storage`, `storageKey`, `defaultMode` |
+| `useTheme`                                                                        | reading colors, spacing, radius, typography |                                                                       |
+| `useAppTheme`                                                                     | changing the color mode                     | `toggleColorMode`, `setColorMode`, `mode`                             |
+| `createNativeTheme`, `resolveThemeColor`, `alpha`, `contrastText`, `getPressTint` | custom styling                              |                                                                       |
+| `MyUIProvider`, `useLabels`                                                       | translating built-in strings                | `labels`                                                              |
+| `AppText`                                                                         | all text                                    | `variant`, `color`, `weight`, `align`                                 |
+| `Icon`                                                                            | one icon                                    | `icon`, `color`, `size`, `mirrorInRtl`                                |
+| `Button`                                                                          | actions                                     | `label`, `variant`, `color`, `size`, `icon`, `loading`, `onPress`     |
+| `IconButton`                                                                      | icon-only actions                           | `icon`, `label`, `onPress`                                            |
+| `Card`                                                                            | a plain surface                             | `padding`                                                             |
+| `Divider`                                                                         | separating rows                             |                                                                       |
+| `Row`, `Column`, `Center`                                                         | layout                                      | `spacing`, `alignItems`, `justifyContent`, `flex`, `wrap`             |
+| `ResponsiveRow`                                                                   | a row that stacks on phones                 |                                                                       |
+| `ScrollableColumn`                                                                | a scrolling region                          | `spacing`                                                             |
+| `PageLayout`                                                                      | every screen                                | `hasNaturalHeight` (scrolls), `spacing`                               |
 
 ## Hooks
 
-| Name                                                  | Use when                          |
-| ----------------------------------------------------- | --------------------------------- |
-| `useIsSmallScreen`, `useIsMobile`, `useIsLargeScreen` | below 900 / below 600 / from 1200 |
-| `useOpen`                                             | dialog state                      |
-| `useDebouncedValue`, `useMinLoadingDuration`          | timing                            |
-| `useUndoableAction`                                   | optimistic delete with undo       |
-| `useReducedMotion`                                    | before any animation              |
-| `useInsets`                                           | safe-area padding                 |
-| `useBackLayer`, `leaveBackLayers`                     | phone Back closes what is open    |
-| `useTilt`                                             | a card leaning in 3D on drag      |
-| `isNavItemActive`, `findActiveItem`                   | custom navigation                 |
+| Name                                                  | Use when                                                                                                                         |
+| ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `useIsSmallScreen`, `useIsMobile`, `useIsLargeScreen` | below 900 / below 600 / from 1200                                                                                                |
+| `useOpen`                                             | dialog state                                                                                                                     |
+| `useDebouncedValue`, `useMinLoadingDuration`          | timing                                                                                                                           |
+| `useUndoableAction`                                   | optimistic delete with undo                                                                                                      |
+| `useReducedMotion`                                    | before any animation                                                                                                             |
+| `usePress`                                            | your own pressable shrinking like `Button` (`'control'`) or `ClickableCard` (`'card'`); a row uses `getPressTint(theme)` instead |
+| `useInsets`                                           | safe-area padding                                                                                                                |
+| `useBackLayer`, `leaveBackLayers`                     | phone Back closes what is open                                                                                                   |
+| `useTilt`                                             | a card leaning in 3D on drag                                                                                                     |
+| `isNavItemActive`, `findActiveItem`                   | custom navigation                                                                                                                |
 
 ## Shell
 
@@ -124,7 +125,8 @@ top padding.
 
 ## Dialogs
 
-Render dialogs only while open. Dialogs draw above toasts.
+Render dialogs only while open. Dialogs draw above toasts. A bottom sheet closes when its handle is
+dragged down or flicked, through `closeDialog`.
 
 | Name                                       | Use when                        | Key props                                                                                            |
 | ------------------------------------------ | ------------------------------- | ---------------------------------------------------------------------------------------------------- |

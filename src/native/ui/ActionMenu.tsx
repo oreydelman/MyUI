@@ -10,6 +10,7 @@ import { AppText } from '../primitives/AppText';
 import { Divider } from '../primitives/Divider';
 import { Icon, type IconSource } from '../primitives/Icon';
 import { useTheme } from '../theme/AppThemeProvider';
+import { getPressTint } from '../theme/color';
 import { getDirectionProps } from '../theme/directionProps';
 
 export interface ActionMenuItem {
@@ -91,7 +92,7 @@ const MenuRow = ({
           paddingHorizontal: theme.spacing(isCompact ? 2 : 1),
           paddingVertical: theme.spacing(isCompact ? 0.75 : 1),
           borderRadius: isCompact ? 0 : theme.radius.row,
-          backgroundColor: pressed ? theme.colors.action.selected : 'transparent',
+          backgroundColor: pressed ? getPressTint(theme) : 'transparent',
         },
       ]}
     >

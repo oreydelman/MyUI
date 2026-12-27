@@ -5,6 +5,7 @@ import { useReducedMotion } from '../hooks/useReducedMotion';
 import { AppText } from '../primitives/AppText';
 import { Icon } from '../primitives/Icon';
 import { useTheme } from '../theme/AppThemeProvider';
+import { getPressTint } from '../theme/color';
 
 export interface ExpandableSectionProps {
   title: string;
@@ -65,7 +66,7 @@ export const ExpandableSection = ({
             paddingHorizontal: theme.spacing(2),
             gap: theme.spacing(1),
             borderRadius: theme.radius.row,
-            backgroundColor: pressed ? theme.colors.action.hover : 'transparent',
+            backgroundColor: pressed ? getPressTint(theme) : 'transparent',
           },
         ]}
       >

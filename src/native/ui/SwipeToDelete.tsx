@@ -2,6 +2,7 @@ import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import {
   type AccessibilityActionEvent,
   Animated,
+  type GestureResponderEvent,
   type LayoutChangeEvent,
   PanResponder,
   type PanResponderGestureState,
@@ -11,14 +12,21 @@ import {
 } from 'react-native';
 
 import { useLabels } from '../../core/labels/MyUIProvider';
-import { getSwipeOffset, isSwipeArmed, shouldDeleteOnRelease } from '../../core/motion/swipeDelete';
+import { toSpringPhysics } from '../../core/motion/spring';
+import {
+  getSwipeOffset,
+  isSwipeArmed,
+  shouldDeleteOnRelease,
+  SWIPE_DELETE,
+  SWIPE_RETURN_SPRING,
+} from '../../core/motion/swipeDelete';
 import { rowExit, swipeDeleteColor, swipeDeleteTextColor } from '../../core/theme/tokens';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import { AppText } from '../primitives/AppText';
 import { Icon } from '../primitives/Icon';
 import { useTheme } from '../theme/AppThemeProvider';
 
-const RETURN_SPRING = { stiffness: 440, damping: 34, mass: 1 } as const;
+const RETURN_SPRING = toSpringPhysics(SWIPE_RETURN_SPRING);
 // How long the list has to drop a deleted row before the row takes its place again.
 const RESTORE_DELAY = 400;
 // Movement before a touch counts as a swipe rather than a tap or a scroll.
@@ -113,10 +121,18 @@ export const SwipeToDelete = ({
         useNativeDriver: true,
       }).start(closeGap);
 
-    const finishSwipe = (_: unknown, { dx, vx }: PanResponderGestureState) => {
+    let movedAt = 0;
+
+    const finishSwipe = (
+      { nativeEvent }: GestureResponderEvent,
+      { dx, vx }: PanResponderGestureState
+    ) => {
+      // React Native reports the last movement's speed however long the finger then rested.
+      const hasRested = nativeEvent.timestamp - movedAt > SWIPE_DELETE.flickWindow;
+
       const isDeleted = shouldDeleteOnRelease({
         travel: dx * sign,
-        speed: vx * sign,
+        speed: hasRested ? 0 : vx * sign,
         rowWidth: rowSize.current.width,
       });
 
@@ -140,7 +156,8 @@ export const SwipeToDelete = ({
       // Capture, so a pressable row gives up the touch once it turns into a swipe.
       onMoveShouldSetPanResponderCapture: isSwipe,
       onMoveShouldSetPanResponder: isSwipe,
-      onPanResponderMove: (_, { dx }) => {
+      onPanResponderMove: ({ nativeEvent }, { dx }) => {
+        movedAt = nativeEvent.timestamp;
         x.setValue(sign * getSwipeOffset(dx * sign));
         setIsArmed(isSwipeArmed(dx * sign, rowSize.current.width));
       },
