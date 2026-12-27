@@ -7,7 +7,6 @@ import { animateElement } from '../utils/animate';
 import { mergeSx } from '../utils/sx';
 
 export type RowEntranceProps = Omit<BoxProps, 'children'> & {
-  /** True for a row the user just added. Rows that load with the list should not animate. */
   isNew: boolean;
   children: ReactNode;
 };

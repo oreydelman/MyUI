@@ -16,7 +16,6 @@ export const radius = Object.fromEntries(
 export const easing = {
   standard: 'ease',
   emphasized: 'cubic-bezier(0.4, 0, 0.2, 1)',
-  /** Starts at full speed and settles, for things that answer a tap or a finger. */
   settle: 'cubic-bezier(0.2, 0.8, 0.2, 1)',
 
   /** Slightly past the target and back. For letting go of something, not for entrances. */

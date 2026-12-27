@@ -25,13 +25,11 @@ import { duration, easing, media } from '../theme/tokens';
 import { mergeSx } from '../utils/sx';
 
 const SETTLE = [0.2, 0.8, 0.2, 1] as const;
-// How long the list has to drop a deleted row before the row takes its place again.
 const RESTORE_DELAY = 400;
 
 export type SwipeToDeleteProps = Omit<BoxProps, 'children'> & {
   children: ReactNode;
   onDelete: () => void;
-  /** True when `onDelete` asks first, so the row returns to its place instead of leaving. */
   opensConfirmation?: boolean;
   /** Defaults to the `swipeToDelete` label. */
   label?: string;
@@ -67,7 +65,6 @@ export const SwipeToDelete = ({
   // Drag values are applied in script, so the direction is mirrored by hand.
   const sign = theme.direction === 'rtl' ? 1 : -1;
   const backdropOpacity = useTransform(x, value => (value * sign > 0 ? 1 : 0));
-  // A hovered row is see-through, so the red would tint it.
   const rowBackground = useTransform(x, value =>
     value * sign > 0 ? theme.palette.background.paper : 'rgba(0, 0, 0, 0)'
   );

@@ -8,7 +8,6 @@ import { animateElement } from '../utils/animate';
 import { mergeSx } from '../utils/sx';
 
 export type SlideOnChangeProps = Omit<BoxProps, 'children' | 'position'> & {
-  /** Where the content sits in its order, such as a month's number. Higher is further ahead. */
   position: number;
   children: ReactNode;
 };
@@ -77,6 +76,7 @@ export const SlideOnChange = ({ position, children, sx, ...props }: SlideOnChang
           flexDirection: 'column',
           flex: '1 1 auto',
           minWidth: 0,
+          minHeight: 0,
           gap: 'inherit',
         }}
       >

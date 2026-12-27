@@ -6,7 +6,6 @@ import { useReducedMotion } from '../hooks/useReducedMotion';
 import { useTheme } from '../theme/AppThemeProvider';
 
 export interface SlideOnChangeProps extends Omit<ViewProps, 'children'> {
-  /** Where the content sits in its order, such as a month's number. Higher is further ahead. */
   position: number;
   children: ReactNode;
 }
@@ -36,7 +35,6 @@ export const SlideOnChange = ({ position, children, style, ...props }: SlideOnCh
       return;
     }
 
-    // Transforms are physical, so the direction is mirrored by hand.
     setStartOffset(slideIn.distance * (isAhead ? 1 : -1) * (isRtl ? -1 : 1));
     progress.setValue(0);
     Animated.timing(progress, {

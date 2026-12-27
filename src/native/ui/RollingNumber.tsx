@@ -10,7 +10,6 @@ import { getDirectionProps } from '../theme/directionProps';
 const DIGITS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
 
 export interface RollingNumberProps extends Omit<AppTextProps, 'children' | 'align'> {
-  /** The number as it should read, already formatted: `"8,450 ₪"`. Formatting is the app's job. */
   text: string;
 }
 
@@ -63,7 +62,6 @@ const RollingDigit = ({ digit, characterProps }: RollingDigitProps) => {
     }
 
     shownDigit.current = digit;
-    // No cleanup: the next roll takes over from wherever this one is.
     Animated.timing(position, {
       toValue: digit,
       duration: reduceMotion ? 0 : digitRollDuration,
@@ -79,7 +77,6 @@ const RollingDigit = ({ digit, characterProps }: RollingDigitProps) => {
       style={styles.digit}
       onLayout={({ nativeEvent }) => setLineHeight(nativeEvent.layout.height)}
     >
-      {/* Plain text until the line is measured; then it only keeps the digit's width. */}
       <AppText {...characterProps} style={[characterProps.style, isMeasured && styles.hidden]}>
         {digit}
       </AppText>

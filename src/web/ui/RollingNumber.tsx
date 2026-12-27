@@ -17,7 +17,6 @@ const visuallyHidden = {
 } as const;
 
 export type RollingNumberProps = Omit<BoxProps, 'children' | 'dir'> & {
-  /** The number as it should read, already formatted: `"8,450 ₪"`. Formatting is the app's job. */
   text: string;
 };
 
@@ -61,7 +60,6 @@ export const RollingNumber = ({ text, sx, ...props }: RollingNumberProps) => (
 
 const RollingDigit = ({ digit }: { digit: number }) => (
   <Box component="span" sx={{ position: 'relative', display: 'inline-block' }}>
-    {/* Keeps the width and the baseline of plain text; the reel is drawn over it. */}
     <Box component="span" sx={{ visibility: 'hidden' }}>
       {digit}
     </Box>

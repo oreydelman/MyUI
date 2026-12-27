@@ -14,7 +14,6 @@ import { useTheme } from '../theme/AppThemeProvider';
 import { resolveThemeColor } from '../theme/createNativeTheme';
 
 export interface RowEntranceProps extends Omit<ViewProps, 'children'> {
-  /** True for a row the user just added. Rows that load with the list should not animate. */
   isNew: boolean;
   children: ReactNode;
 }
@@ -48,7 +47,6 @@ export const RowEntrance = ({ isNew, children, style, ...props }: RowEntrancePro
       return;
     }
 
-    // The height drops back to the content's own once open, so later changes still fit.
     Animated.timing(height, {
       toValue: nativeEvent.layout.height,
       duration: rowEntrance.duration,
@@ -65,12 +63,7 @@ export const RowEntrance = ({ isNew, children, style, ...props }: RowEntrancePro
 
   return (
     <Animated.View {...props} style={[styles.root, style, isOpening && { height }]}>
-      <View
-        testID="entrance-content"
-        onLayout={openToContent}
-        // Out of the flow while opening, so it is measured at its full height.
-        style={isOpening && styles.measured}
-      >
+      <View testID="entrance-content" onLayout={openToContent} style={isOpening && styles.measured}>
         {children}
       </View>
       <Animated.View

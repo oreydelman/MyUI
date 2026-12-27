@@ -27,7 +27,6 @@ import { Icon } from '../primitives/Icon';
 import { useTheme } from '../theme/AppThemeProvider';
 
 const RETURN_SPRING = toSpringPhysics(SWIPE_RETURN_SPRING);
-// How long the list has to drop a deleted row before the row takes its place again.
 const RESTORE_DELAY = 400;
 // Movement before a touch counts as a swipe rather than a tap or a scroll.
 const SLOP = 10;
@@ -35,7 +34,6 @@ const SLOP = 10;
 export interface SwipeToDeleteProps extends Omit<ViewProps, 'children'> {
   children: ReactNode;
   onDelete: () => void;
-  /** True when `onDelete` asks first, so the row returns to its place instead of leaving. */
   opensConfirmation?: boolean;
   /** Defaults to the `swipeToDelete` label. */
   label?: string;
@@ -106,7 +104,6 @@ export const SwipeToDelete = ({
       Animated.timing(height, {
         toValue: 0,
         duration: inMs(rowExit.closeDuration),
-        // Height can't be driven natively.
         useNativeDriver: false,
       }).start(() => {
         onDeleteRef.current();
