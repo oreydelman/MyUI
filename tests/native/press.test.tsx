@@ -17,7 +17,6 @@ afterEach(() => {
 
 const settle = () => act(async () => jest.advanceTimersByTime(1000));
 
-// The native driver animates outside React, so the tests read what was asked of it.
 const spyOnMotion = () => ({
   timing: jest.spyOn(Animated, 'timing'),
   spring: jest.spyOn(Animated, 'spring'),

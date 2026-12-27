@@ -73,7 +73,6 @@ describe('dragging the bottom sheet', () => {
 
   beforeEach(() => {
     setViewport(390);
-    // jsdom has no layout and leaves transforms as written.
     vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(HEIGHT);
     vi.stubGlobal(
       'DOMMatrixReadOnly',
@@ -102,10 +101,8 @@ describe('dragging the bottom sheet', () => {
     return { close, sheet: screen.getByRole('dialog', { name: 'Share' }) };
   };
 
-  /** Holds still before letting go, so only the distance counts. */
   const drag = async (element: Element, distance: number) => {
     fireEvent.touchStart(element, { touches: [{ clientX: 0, clientY: 100 }] });
-    // The touch counts as a drag from its first real move, so that one doesn't shift the sheet.
     fireEvent.touchMove(element, { touches: [{ clientX: 0, clientY: 110 }] });
     fireEvent.touchMove(element, { touches: [{ clientX: 0, clientY: 110 + distance }] });
     await new Promise(resolve => setTimeout(resolve, 100));

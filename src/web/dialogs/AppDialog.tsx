@@ -59,7 +59,6 @@ const SHEET_STYLE: SxProps<Theme> = {
   px: 2,
   maxHeight: '92vh',
   overflowY: 'auto',
-  // Reaching the end of the content must not start the browser's pull to refresh.
   overscrollBehavior: 'contain',
   [ACTIONS]: { width: '100%', pt: 1.5, pb: 0, px: 0 },
   [`${ACTIONS} > .MuiStack-root`]: { width: '100%', m: 0, px: 0, pb: 0 },
@@ -68,7 +67,6 @@ const SHEET_STYLE: SxProps<Theme> = {
   [`${ACTIONS} .MuiButton-contained`]: { flex: 2 },
 };
 
-// The bar is thin, so the whole strip around it takes the drag. It reaches the sheet's edges.
 const HANDLE_STYLE: SxProps<Theme> = {
   flexShrink: 0,
   mx: -2,

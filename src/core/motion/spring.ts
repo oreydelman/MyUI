@@ -1,22 +1,15 @@
-/** A spring as designers set it: how long it feels, and how far it overshoots (0 to 1). */
 export interface Spring {
-  /** In ms. */
   duration: number;
   bounce: number;
 }
 
 export interface SpringState {
   position: number;
-  /** Per ms. */
   velocity: number;
 }
 
 const angularFrequency = ({ duration }: Spring) => (2 * Math.PI) / duration;
 
-/**
- * Where a spring is `elapsed` ms after leaving `start`. It leaves at the start's own velocity, so a
- * motion taken over from a finger has no jump.
- */
 export const getSpringState = (
   spring: Spring,
   start: SpringState,
@@ -49,9 +42,7 @@ export const getSpringState = (
   };
 };
 
-/** The same spring as the physical values React Native's `Animated.spring` takes. */
 export const toSpringPhysics = (spring: Spring) => {
-  // React Native counts in seconds.
   const omega = angularFrequency(spring) * 1000;
 
   return { mass: 1, stiffness: omega * omega, damping: 2 * (1 - spring.bounce) * omega };

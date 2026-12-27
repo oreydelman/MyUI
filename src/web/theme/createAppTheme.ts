@@ -62,12 +62,10 @@ const buildComponents = (mode: ColorMode, paperColor: string): ThemeOptions['com
 
   return {
     MuiButtonBase: {
-      // The press itself answers, at once, instead of a ripple that spreads after it.
       defaultProps: { disableRipple: true },
       styleOverrides: {
         root: ({ theme }) => ({
           '&:active': { opacity: press.dimOpacity },
-          // The ripple also drew the keyboard focus.
           '&.Mui-focusVisible': {
             outline: `2px solid ${theme.palette.primary.main}`,
             outlineOffset: -2,

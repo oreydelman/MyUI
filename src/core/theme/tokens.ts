@@ -37,16 +37,12 @@ export const dialogCloseColor = '#9e9e9e';
 /** Motion durations in ms. */
 export const duration = { fast: 150, base: 200, slow: 300 } as const;
 
-/** How things answer a finger: buttons and cards shrink, rows tint, the rest dims. */
 export const press = {
   controlScale: 0.96,
   cardScale: 0.98,
-  /** Under the shrink. */
   brightness: 0.88,
-  /** Primary over a pressed row. */
   tintAlpha: 0.16,
   dimOpacity: 0.7,
-  /** In is near instant, so the answer comes with the touch. Letting go pops back over `slow`. */
   inDuration: 90,
 } as const;
 
