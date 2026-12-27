@@ -31,10 +31,13 @@ import {
   MetricChip,
   PulseIcon,
   QuickPickChip,
+  RollingNumber,
+  RowEntrance,
   SectionCard,
   SettingsGroup,
   SettingsRow,
   Skeleton,
+  SlideOnChange,
   SnackbarProvider,
   UndoSnackbar,
   useSnackbar,
@@ -460,5 +463,57 @@ describe('AccountMenu', () => {
     await userEvent.click(screen.getByRole('button', { name: 'New account' }));
 
     expect(onClick).toHaveBeenCalledOnce();
+  });
+});
+
+describe('motion components', () => {
+  it('RollingNumber reads as one number and moves only the digits that changed', () => {
+    const { container, rerender } = renderUI(<RollingNumber text="8,450 ₪" />);
+    const reels = () => [...container.querySelectorAll<HTMLElement>('[data-digit]')];
+    const before = reels();
+
+    expect(screen.getByText('8,450 ₪')).toBeInTheDocument();
+    expect(before.map(reel => reel.dataset.digit)).toEqual(['8', '4', '5', '0']);
+
+    rerender(<RollingNumber text="18,400 ₪" />);
+
+    expect(reels().map(reel => reel.dataset.digit)).toEqual(['1', '8', '4', '0', '0']);
+    expect(reels().slice(1)).toEqual(before);
+    expect(before[2].style.transform).toBe('translateY(-0%)');
+  });
+
+  it.each([
+    ['ltr', 'translateX(44px)'],
+    ['rtl', 'translateX(-44px)'],
+  ] as const)('SlideOnChange enters from the side it comes from (%s)', (direction, transform) => {
+    const animate = vi.fn((..._args: unknown[]) => ({ cancel: vi.fn(), onfinish: null }));
+    Object.assign(HTMLElement.prototype, { animate });
+    const Months = ({ month }: { month: number }) => (
+      <SlideOnChange position={month}>Month {month}</SlideOnChange>
+    );
+    const { rerender } = renderUI(<Months month={1} />, { direction });
+
+    rerender(<Months month={1} />);
+    expect(animate).not.toHaveBeenCalled();
+
+    rerender(<Months month={2} />);
+    expect(animate.mock.lastCall?.[0]).toEqual([
+      { transform, opacity: 0 },
+      { transform: 'none', opacity: 1 },
+    ]);
+    Reflect.deleteProperty(HTMLElement.prototype, 'animate');
+  });
+
+  it('RowEntrance animates only a row that is new', () => {
+    const animate = vi.fn(() => ({ cancel: vi.fn() }));
+    Object.assign(HTMLElement.prototype, { animate });
+
+    renderUI(<RowEntrance isNew={false}>Milk</RowEntrance>);
+    expect(animate).not.toHaveBeenCalled();
+
+    renderUI(<RowEntrance isNew>Bread</RowEntrance>);
+    expect(animate).toHaveBeenCalledTimes(2);
+    expect(screen.getByText('Bread')).toBeInTheDocument();
+    Reflect.deleteProperty(HTMLElement.prototype, 'animate');
   });
 });

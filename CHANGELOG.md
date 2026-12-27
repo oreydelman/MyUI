@@ -6,6 +6,17 @@ history; where no reason was recorded, none is given.
 
 ## Unreleased
 
+- Changed: `SwipeToDelete` (web and native) follows the finger all the way, grows its bin once
+  letting go will delete, and deletes on a quick flick. The row then slides out and its gap closes
+  before `onDelete` runs. Pass `opensConfirmation` when `onDelete` opens a dialog, so the row returns
+  to its place instead. Why: the row stopped at 150px while deleting needed 200px, so the last part
+  of the drag moved nothing, and the row snapped back before it was deleted.
+- Added: `RollingNumber` (web and native), a formatted number whose changed digits roll. Why: Lyra's
+  balance counted up from zero on every change, which showed a wrong figure for a moment.
+- Added: `RowEntrance` (web and native), which opens a place in a list for a row the user just added.
+- Added: `SlideOnChange` (web and native), which slides content in from the side it comes from when
+  stepping through months or days.
+
 ## 0.22.0 (2026-12-27)
 
 - Added: `NavSection` takes `collapsible` (web and native). On the wide sidebar, a titled section

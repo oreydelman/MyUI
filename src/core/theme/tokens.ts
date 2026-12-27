@@ -37,6 +37,18 @@ export const dialogCloseColor = '#9e9e9e';
 /** Motion durations in ms. */
 export const duration = { fast: 150, base: 200, slow: 300 } as const;
 
+/** A deleted row leaving, in ms: it slides out, then the gap closes. */
+export const rowExit = { slideDuration: 200, closeDuration: 240 } as const;
+
+/** How long a changed digit rolls, in ms: slower than the interaction durations so it can be read. */
+export const digitRollDuration = 450;
+
+/** Content that slides in when its position changes: how far it travels (px) and for how long (ms). */
+export const slideIn = { distance: 44, duration: 260 } as const;
+
+/** A row that joins a list: how long it opens, and how long its tint takes to fade, in ms. */
+export const rowEntrance = { duration: 340, tintDuration: 1100, tintOpacity: 0.24 } as const;
+
 /** Skeleton pulse: one full fade out and back in, and how far it fades. Same on web and native. */
 export const skeletonPulse = { cycle: duration.slow * 6, dimOpacity: 0.45 } as const;
 

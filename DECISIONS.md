@@ -79,6 +79,13 @@
 - **Installing from git builds both versions**, so the first install also downloads React Native
   build tooling, even for a web app.
 
+## Motion
+
+- **`SwipeToDelete` no longer matches Lyra's old `SwipeableCard`.** Or asked for the row to follow the
+  finger, accept a flick and slide out. Lyra switches to this version.
+- **`RollingNumber`, `RowEntrance` and `SlideOnChange` have no Lyra original.** Or asked for them in
+  MyUI so every app gets them.
+
 ## Package structure
 
 - **Root excludes anything with an optional peer.** `AppThemeProvider` is on `/theme` (emotion cache,
