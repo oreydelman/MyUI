@@ -1,8 +1,9 @@
 import HomeIcon from '@mui/icons-material/Home';
 import SearchOffIcon from '@mui/icons-material/SearchOff';
 import TaskIcon from '@mui/icons-material/TaskAlt';
-import { Button } from '@mui/material';
+import { Button, Typography } from '@mui/material';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { useState } from 'react';
 
 import { useUndoableAction } from '../src/web/hooks';
 import { Column, Row } from '../src/web/layout';
@@ -17,7 +18,11 @@ import {
   ListSkeleton,
   LoadingScreen,
   PulseIcon,
+  RollingNumber,
+  RowEntrance,
+  SectionCard,
   Skeleton,
+  SlideOnChange,
   SnackbarProvider,
   UndoSnackbar,
   useSnackbar,
@@ -168,11 +173,78 @@ const Undo = () => {
 
 export const UndoSnackbarStory: StoryObj = { name: 'UndoSnackbar', render: () => <Undo /> };
 
+const SwipeList = () => {
+  const [items, setItems] = useState(['Milk', 'Bread', 'Eggs']);
+  const [lastDeleted, setLastDeleted] = useState<string>();
+  const remove = (name: string) => {
+    setItems(current => current.filter(item => item !== name));
+    setLastDeleted(name);
+  };
+
+  return (
+    <Column sx={{ gap: 2 }}>
+      <Column>
+        {items.map(name => (
+          <RowEntrance key={name} isNew={name === lastDeleted}>
+            <SwipeToDelete onDelete={() => remove(name)}>
+              <ListRow title={name} onClick={() => {}} sx={{ bgcolor: 'background.paper' }} />
+            </SwipeToDelete>
+          </RowEntrance>
+        ))}
+      </Column>
+      <Button
+        disabled={!lastDeleted || items.includes(lastDeleted)}
+        onClick={() => lastDeleted && setItems(current => [lastDeleted, ...current])}
+      >
+        Put back
+      </Button>
+    </Column>
+  );
+};
+
 export const SwipeToDeleteStory: StoryObj = {
-  name: 'SwipeToDelete',
-  render: () => (
-    <SwipeToDelete onDelete={() => window.alert('Deleted')}>
-      <ListRow title="Drag me sideways" sx={{ bgcolor: 'background.paper' }} />
-    </SwipeToDelete>
-  ),
+  name: 'SwipeToDelete and RowEntrance',
+  render: () => <SwipeList />,
+};
+
+const Balance = () => {
+  const [balance, setBalance] = useState(8450);
+
+  return (
+    <Column sx={{ gap: 2, alignItems: 'center' }}>
+      <Typography variant="h4">
+        <RollingNumber text={`${balance.toLocaleString('en-US')} ₪`} />
+      </Typography>
+      <Row sx={{ gap: 1 }}>
+        <Button onClick={() => setBalance(balance - 50)}>−50</Button>
+        <Button onClick={() => setBalance(balance + 1342)}>+1,342</Button>
+      </Row>
+    </Column>
+  );
+};
+
+export const RollingNumberStory: StoryObj = {
+  name: 'RollingNumber',
+  render: () => <Balance />,
+};
+
+const Months = () => {
+  const [month, setMonth] = useState(1);
+
+  return (
+    <Column sx={{ gap: 2 }}>
+      <Row sx={{ gap: 1 }}>
+        <Button onClick={() => setMonth(month - 1)}>Previous</Button>
+        <Button onClick={() => setMonth(month + 1)}>Next</Button>
+      </Row>
+      <SlideOnChange position={month}>
+        <SectionCard title={`Month ${month}`}>Slides in from the side it comes from</SectionCard>
+      </SlideOnChange>
+    </Column>
+  );
+};
+
+export const SlideOnChangeStory: StoryObj = {
+  name: 'SlideOnChange',
+  render: () => <Months />,
 };

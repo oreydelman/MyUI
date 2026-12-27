@@ -2,6 +2,8 @@ import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import {
   type AccessibilityActionEvent,
   Animated,
+  type GestureResponderEvent,
+  type LayoutChangeEvent,
   PanResponder,
   type PanResponderGestureState,
   StyleSheet,
@@ -10,27 +12,38 @@ import {
 } from 'react-native';
 
 import { useLabels } from '../../core/labels/MyUIProvider';
-import { swipeDeleteColor, swipeDeleteTextColor } from '../../core/theme/tokens';
+import { toSpringPhysics } from '../../core/motion/spring';
+import {
+  getSwipeOffset,
+  isSwipeArmed,
+  shouldDeleteOnRelease,
+  SWIPE_DELETE,
+  SWIPE_RETURN_SPRING,
+} from '../../core/motion/swipeDelete';
+import { rowExit, swipeDeleteColor, swipeDeleteTextColor } from '../../core/theme/tokens';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import { AppText } from '../primitives/AppText';
 import { Icon } from '../primitives/Icon';
 import { useTheme } from '../theme/AppThemeProvider';
 
-const REVEAL = 150;
-const DELETE_THRESHOLD = 200;
+const RETURN_SPRING = toSpringPhysics(SWIPE_RETURN_SPRING);
+const RESTORE_DELAY = 400;
 // Movement before a touch counts as a swipe rather than a tap or a scroll.
 const SLOP = 10;
 
 export interface SwipeToDeleteProps extends Omit<ViewProps, 'children'> {
   children: ReactNode;
   onDelete: () => void;
+  opensConfirmation?: boolean;
   /** Defaults to the `swipeToDelete` label. */
   label?: string;
   disabled?: boolean;
 }
 
 /**
- * Drag a row toward the reading start to delete it. Screen readers get a "delete" action instead.
+ * Drag or flick a row toward the reading start to delete it. The row follows the finger, slides out
+ * and closes its gap, then calls `onDelete`; if the row is still in the list after that, it returns.
+ * Screen readers get a "delete" action instead.
  * A touch shortcut: also offer a visible delete action, and pair it with `UndoSnackbar`.
  *
  * @example
@@ -39,6 +52,7 @@ export interface SwipeToDeleteProps extends Omit<ViewProps, 'children'> {
 export const SwipeToDelete = ({
   children,
   onDelete,
+  opensConfirmation = false,
   label,
   disabled = false,
   style,
@@ -48,6 +62,11 @@ export const SwipeToDelete = ({
   const labels = useLabels();
   const reduceMotion = useReducedMotion();
   const [x] = useState(() => new Animated.Value(0));
+  const [height] = useState(() => new Animated.Value(0));
+  const [isClosing, setIsClosing] = useState(false);
+  const [isArmed, setIsArmed] = useState(false);
+  const rowSize = useRef({ width: 0, height: 0 });
+  const restoreTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const onDeleteRef = useRef(onDelete);
   // Touch coordinates and transforms are physical, so the direction is mirrored by hand.
   const sign = theme.direction === 'rtl' ? 1 : -1;
@@ -57,18 +76,76 @@ export const SwipeToDelete = ({
     onDeleteRef.current = onDelete;
   }, [onDelete]);
 
+  useEffect(() => () => clearTimeout(restoreTimer.current), []);
+
   const responder = useMemo(() => {
-    const settle = (shouldDelete: boolean) => {
-      Animated.timing(x, {
+    const inMs = (ms: number) => (reduceMotion ? 0 : ms);
+
+    const returnToPlace = () => {
+      if (reduceMotion) {
+        x.setValue(0);
+
+        return;
+      }
+
+      Animated.spring(x, { toValue: 0, ...RETURN_SPRING, useNativeDriver: true }).start();
+    };
+
+    const restoreIfStillListed = () => {
+      restoreTimer.current = setTimeout(() => {
+        x.setValue(0);
+        setIsClosing(false);
+      }, RESTORE_DELAY);
+    };
+
+    const closeGap = () => {
+      height.setValue(rowSize.current.height);
+      setIsClosing(true);
+      Animated.timing(height, {
         toValue: 0,
-        duration: reduceMotion ? 0 : theme.duration.base,
-        useNativeDriver: true,
+        duration: inMs(rowExit.closeDuration),
+        useNativeDriver: false,
       }).start(() => {
-        if (shouldDelete) {
-          onDeleteRef.current();
-        }
+        onDeleteRef.current();
+        restoreIfStillListed();
       });
     };
+
+    const leaveList = () =>
+      Animated.timing(x, {
+        toValue: sign * rowSize.current.width,
+        duration: inMs(rowExit.slideDuration),
+        useNativeDriver: true,
+      }).start(closeGap);
+
+    let movedAt = 0;
+
+    const finishSwipe = (
+      { nativeEvent }: GestureResponderEvent,
+      { dx, vx }: PanResponderGestureState
+    ) => {
+      // React Native reports the last movement's speed however long the finger then rested.
+      const hasRested = nativeEvent.timestamp - movedAt > SWIPE_DELETE.flickWindow;
+
+      const isDeleted = shouldDeleteOnRelease({
+        travel: dx * sign,
+        speed: hasRested ? 0 : vx * sign,
+        rowWidth: rowSize.current.width,
+      });
+
+      if (isDeleted && !opensConfirmation) {
+        leaveList();
+
+        return;
+      }
+
+      returnToPlace();
+
+      if (isDeleted) {
+        onDeleteRef.current();
+      }
+    };
+
     const isSwipe = (_: unknown, { dx, dy }: PanResponderGestureState) =>
       !disabled && dx * sign > SLOP && Math.abs(dx) > Math.abs(dy) * 1.5;
 
@@ -76,14 +153,17 @@ export const SwipeToDelete = ({
       // Capture, so a pressable row gives up the touch once it turns into a swipe.
       onMoveShouldSetPanResponderCapture: isSwipe,
       onMoveShouldSetPanResponder: isSwipe,
-      onPanResponderMove: (_, { dx }) =>
-        x.setValue(sign * Math.min(Math.max(dx * sign, 0), REVEAL)),
-      onPanResponderRelease: (_, { dx }) => settle(dx * sign > DELETE_THRESHOLD),
-      onPanResponderTerminate: () => settle(false),
+      onPanResponderMove: ({ nativeEvent }, { dx }) => {
+        movedAt = nativeEvent.timestamp;
+        x.setValue(sign * getSwipeOffset(dx * sign));
+        setIsArmed(isSwipeArmed(dx * sign, rowSize.current.width));
+      },
+      onPanResponderRelease: finishSwipe,
+      onPanResponderTerminate: returnToPlace,
       // A scroll view must not take the touch back mid-swipe.
       onPanResponderTerminationRequest: () => false,
     });
-  }, [x, sign, disabled, reduceMotion, theme.duration.base]);
+  }, [x, height, sign, disabled, opensConfirmation, reduceMotion]);
 
   const runAction = ({ nativeEvent }: AccessibilityActionEvent) => {
     if (nativeEvent.actionName === 'delete' && !disabled) {
@@ -91,8 +171,19 @@ export const SwipeToDelete = ({
     }
   };
 
+  const measureRow = ({ nativeEvent }: LayoutChangeEvent) => {
+    if (!isClosing) {
+      rowSize.current = nativeEvent.layout;
+    }
+  };
+
   return (
-    <View {...props} style={[styles.root, style]}>
+    <Animated.View
+      {...props}
+      testID="swipe-row"
+      onLayout={measureRow}
+      style={[styles.root, style, isClosing && { height }]}
+    >
       <Animated.View
         accessibilityElementsHidden
         importantForAccessibility="no-hide-descendants"
@@ -103,14 +194,16 @@ export const SwipeToDelete = ({
             paddingHorizontal: theme.spacing(2),
             backgroundColor: swipeDeleteColor,
             opacity: x.interpolate({
-              inputRange: sign === 1 ? [0, REVEAL] : [-REVEAL, 0],
+              inputRange: sign === 1 ? [0, 1] : [-1, 0],
               outputRange: sign === 1 ? [0, 1] : [1, 0],
               extrapolate: 'clamp',
             }),
           },
         ]}
       >
-        <Icon icon="trash-outline" color={swipeDeleteTextColor} />
+        <View style={isArmed && styles.armedIcon}>
+          <Icon icon="trash-outline" color={swipeDeleteTextColor} />
+        </View>
         <AppText
           variant="caption"
           weight="medium"
@@ -130,7 +223,7 @@ export const SwipeToDelete = ({
       >
         {children}
       </Animated.View>
-    </View>
+    </Animated.View>
   );
 };
 
@@ -146,5 +239,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'flex-end',
   },
+  armedIcon: { transform: [{ scale: 1.3 }] },
   label: { fontSize: 11 },
 });

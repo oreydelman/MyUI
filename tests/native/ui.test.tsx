@@ -40,10 +40,13 @@ import {
   MetricChip,
   PulseIcon,
   QuickPickChip,
+  RollingNumber,
+  RowEntrance,
   SectionCard,
   SettingsGroup,
   SettingsRow,
   Skeleton,
+  SlideOnChange,
   SnackbarProvider,
   SwipeToDelete,
   UndoSnackbar,
@@ -548,20 +551,32 @@ describe('chips and help', () => {
 });
 
 describe('SwipeToDelete', () => {
-  const gesture = (dx: number, dy = 0) => ({ dx, dy }) as PanResponderGestureState;
-  const event = {} as Parameters<NonNullable<PanResponderCallbacks['onPanResponderRelease']>>[0];
+  const gesture = (dx: number, dy = 0, vx = 0) => ({ dx, dy, vx }) as PanResponderGestureState;
+  const event = { nativeEvent: { timestamp: 0 } } as Parameters<
+    NonNullable<PanResponderCallbacks['onPanResponderRelease']>
+  >[0];
 
   // The gesture callbacks are driven directly: a synthetic touch history is not worth faking.
-  const renderSwipe = async (direction: 'ltr' | 'rtl', disabled = false) => {
+  const renderSwipe = async (
+    direction: 'ltr' | 'rtl',
+    { disabled = false, opensConfirmation = false } = {}
+  ) => {
     const create = jest.spyOn(PanResponder, 'create');
     const onDelete = jest.fn();
     await renderNative(
       <AppThemeProvider direction={direction}>
-        <SwipeToDelete onDelete={onDelete} disabled={disabled}>
+        <SwipeToDelete
+          onDelete={onDelete}
+          disabled={disabled}
+          opensConfirmation={opensConfirmation}
+        >
           <AppText>Milk</AppText>
         </SwipeToDelete>
       </AppThemeProvider>
     );
+    await fireEvent(screen.getByTestId('swipe-row'), 'layout', {
+      nativeEvent: { layout: { x: 0, y: 0, width: 320, height: 60 } },
+    });
 
     return { onDelete, config: create.mock.calls[create.mock.calls.length - 1][0] };
   };
@@ -587,7 +602,27 @@ describe('SwipeToDelete', () => {
     expect(onDelete).not.toHaveBeenCalled();
 
     await release(260 * sign);
+    await advance(300);
     expect(onDelete).toHaveBeenCalledTimes(1);
+  });
+
+  it('deletes on a quick flick, and asks at once when the app confirms first', async () => {
+    const { onDelete, config } = await renderSwipe('ltr', { opensConfirmation: true });
+
+    await act(async () => {
+      config.onPanResponderRelease!(event, gesture(-60, 0, -0.8));
+    });
+    expect(onDelete).toHaveBeenCalledTimes(1);
+  });
+
+  it('does not take a rested finger for a flick', async () => {
+    const { onDelete, config } = await renderSwipe('ltr', { opensConfirmation: true });
+    const rested = { nativeEvent: { timestamp: 500 } } as typeof event;
+
+    await act(async () => {
+      config.onPanResponderRelease!(rested, gesture(-60, 0, -0.8));
+    });
+    expect(onDelete).not.toHaveBeenCalled();
   });
 
   // Called directly: fireEvent drops every event on a view whose pan responder declines taps.
@@ -606,7 +641,7 @@ describe('SwipeToDelete', () => {
   });
 
   it('does nothing while disabled', async () => {
-    const { onDelete, config } = await renderSwipe('ltr', true);
+    const { onDelete, config } = await renderSwipe('ltr', { disabled: true });
     const row = screen.getByTestId('swipe-content');
 
     expect(config.onMoveShouldSetPanResponder!(event, gesture(-60))).toBe(false);
@@ -698,5 +733,46 @@ describe('AccountMenu', () => {
     await fireEvent.press(screen.getByRole('button', { name: 'New account' }));
 
     expect(onPress).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('motion components', () => {
+  it('RollingNumber is read as one number', async () => {
+    await renderNative(<RollingNumber text="8,450 ₪" />);
+
+    expect(screen.getByLabelText('8,450 ₪')).toBeTruthy();
+  });
+
+  it('SlideOnChange keeps its content mounted when it moves', async () => {
+    const view = await renderNative(
+      <SlideOnChange position={1}>
+        <AppText>January</AppText>
+      </SlideOnChange>
+    );
+    await view.rerender(
+      <SlideOnChange position={2}>
+        <AppText>February</AppText>
+      </SlideOnChange>
+    );
+    await advance(400);
+
+    expect(screen.getByText('February')).toBeTruthy();
+    expect(screen.getByTestId('slide-content')).toHaveStyle({ opacity: 1 });
+  });
+
+  it('RowEntrance opens to the height of its content', async () => {
+    await renderNative(
+      <RowEntrance isNew testID="row">
+        <AppText>Milk</AppText>
+      </RowEntrance>
+    );
+    expect(screen.getByTestId('row')).toHaveStyle({ height: 0 });
+
+    await fireEvent(screen.getByTestId('entrance-content'), 'layout', {
+      nativeEvent: { layout: { x: 0, y: 0, width: 320, height: 60 } },
+    });
+    await advance(1200);
+
+    expect(screen.getByTestId('row')).not.toHaveStyle({ height: 0 });
   });
 });

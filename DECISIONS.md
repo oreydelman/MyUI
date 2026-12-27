@@ -23,6 +23,18 @@
 
 ## Where this differs from Lyra's behavior
 
+- **Presses shrink or tint instead of rippling, and bottom sheets drag.** Asked for by Or on
+  2026-12-27, ahead of Lyra, which gets both when it moves to this version. Buttons and
+  cards shrink; rows tint, because a full-width row that shrinks looks broken. The press uses the CSS
+  `scale` property, so it adds to a control's own `transform`. Native has no brightness filter, so
+  only filled buttons darken there, through opacity.
+- **Sheets drag from the handle only on native.** A drag that starts on a native scroll view belongs
+  to the system's scrolling, and taking it back is unreliable. On web a touch drags from anywhere
+  once the content is scrolled to its top. An element with `touch-action: none` (a slider, a
+  sortable row) keeps its own drag.
+- **The sheet's drag is written without `framer-motion`**, because `/dialogs` may import required
+  peers only. The spring and the release rule are in `src/core/motion`, shared with native.
+
 - **Page header hooks are safe with unstable values.** State and setters live in separate contexts,
   so `usePrimaryAction(() => …)` and inline JSX can't loop. The month-selector slot became a generic
   `useNavBarCenter(node)`.
@@ -78,6 +90,13 @@
 - **Ambient animations** (skeleton pulse, pulse rings) are slower than the 150 / 200 / 300 set.
 - **Installing from git builds both versions**, so the first install also downloads React Native
   build tooling, even for a web app.
+
+## Motion
+
+- **`SwipeToDelete` no longer matches Lyra's old `SwipeableCard`.** Or asked for the row to follow the
+  finger, accept a flick and slide out. Lyra switches to this version.
+- **`RollingNumber`, `RowEntrance` and `SlideOnChange` have no Lyra original.** Or asked for them in
+  MyUI so every app gets them.
 
 ## Package structure
 

@@ -1,6 +1,12 @@
 import { radiusValues } from '../../core/theme/tokens';
 
-export { duration, floatingBorderColor, infoTooltipColors, sizes } from '../../core/theme/tokens';
+export {
+  duration,
+  floatingBorderColor,
+  infoTooltipColors,
+  press,
+  sizes,
+} from '../../core/theme/tokens';
 
 /** Corner radii as CSS values. Keep them as strings in `sx`: a bare number is multiplied by 4. */
 export const radius = Object.fromEntries(
@@ -10,6 +16,8 @@ export const radius = Object.fromEntries(
 export const easing = {
   standard: 'ease',
   emphasized: 'cubic-bezier(0.4, 0, 0.2, 1)',
+  settle: 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+  spring: 'cubic-bezier(0.3, 1.35, 0.55, 1)',
 } as const;
 
 export const media = {

@@ -3,7 +3,8 @@ import type {} from '@mui/x-date-pickers/themeAugmentation';
 
 import { surfaces } from '../../core/theme/surfaces';
 import type { BrandPalette, ColorMode } from './brand';
-import { duration, easing, floatingBorderColor, media, radius, sizes } from './tokens';
+import { pressStyles, pressTransition } from './press';
+import { duration, easing, floatingBorderColor, media, press, radius, sizes } from './tokens';
 
 export interface ThemeFonts {
   /** Font stack used when the direction is left-to-right. */
@@ -44,14 +45,34 @@ const TOOLTIP_TEXT = '#ffffff';
 const TOOLTIP_BORDER = '1px solid rgba(148, 163, 184, 0.12)';
 const FLOATING_BORDER = `1px solid ${floatingBorderColor}`;
 
-const buttonTransition = ['background-color', 'border-color', 'color', 'box-shadow', 'transform']
-  .map(property => `${property} ${duration.base}ms ${easing.standard}`)
-  .join(', ');
+const buttonTransition = [
+  ...['background-color', 'border-color', 'color', 'box-shadow', 'transform'].map(
+    property => `${property} ${duration.base}ms ${easing.standard}`
+  ),
+  pressTransition,
+].join(', ');
+
+const iconButtonTransition = [
+  `background-color ${duration.fast}ms ${easing.standard}`,
+  pressTransition,
+].join(', ');
 
 const buildComponents = (mode: ColorMode, paperColor: string): ThemeOptions['components'] => {
   const surface = surfaces[mode];
 
   return {
+    MuiButtonBase: {
+      defaultProps: { disableRipple: true },
+      styleOverrides: {
+        root: ({ theme }) => ({
+          '&:active': { opacity: press.dimOpacity },
+          '&.Mui-focusVisible': {
+            outline: `2px solid ${theme.palette.primary.main}`,
+            outlineOffset: -2,
+          },
+        }),
+      },
+    },
     MuiButton: {
       styleOverrides: {
         root: {
@@ -62,7 +83,8 @@ const buildComponents = (mode: ColorMode, paperColor: string): ThemeOptions['com
           boxShadow: 'none',
           backdropFilter: 'blur(20px)',
           transition: buttonTransition,
-          [media.reducedMotion]: { transition: 'none' },
+          ...pressStyles.control,
+          '&.Mui-focusVisible': { outlineOffset: 2 },
         },
         sizeLarge: { height: sizes.buttonHeightLarge },
         contained: {
@@ -89,6 +111,8 @@ const buildComponents = (mode: ColorMode, paperColor: string): ThemeOptions['com
         root: {
           minWidth: sizes.touchTarget,
           minHeight: sizes.touchTarget,
+          transition: iconButtonTransition,
+          ...pressStyles.control,
           // Buttons nested inside another control keep that control's size.
           '.MuiInputAdornment-root &, .MuiAlert-action &, .MuiAutocomplete-endAdornment &': {
             minWidth: 0,
@@ -168,7 +192,12 @@ const buildComponents = (mode: ColorMode, paperColor: string): ThemeOptions['com
       },
     },
     MuiMenuItem: {
-      styleOverrides: { root: { minHeight: sizes.touchTarget } },
+      styleOverrides: {
+        root: ({ theme }) => ({ minHeight: sizes.touchTarget, ...pressStyles.row(theme) }),
+      },
+    },
+    MuiListItemButton: {
+      styleOverrides: { root: ({ theme }) => pressStyles.row(theme) },
     },
     MuiTooltip: {
       styleOverrides: {

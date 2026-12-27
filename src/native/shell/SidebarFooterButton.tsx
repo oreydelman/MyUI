@@ -11,6 +11,7 @@ import {
 import { AppText } from '../primitives/AppText';
 import { Icon, type IconSource } from '../primitives/Icon';
 import { useTheme } from '../theme/AppThemeProvider';
+import { getPressTint } from '../theme/color';
 import { useSidebar } from './SidebarContext';
 
 export interface SidebarFooterButtonProps extends Omit<PressableProps, 'children' | 'style'> {
@@ -45,7 +46,7 @@ export const SidebarFooterButton = forwardRef<ComponentRef<typeof View>, Sidebar
             gap: theme.spacing(2),
             borderRadius: theme.radius.row,
             justifyContent: expanded ? 'flex-start' : 'center',
-            backgroundColor: pressed ? theme.colors.action.hover : 'transparent',
+            backgroundColor: pressed ? getPressTint(theme) : 'transparent',
           },
           style,
         ]}

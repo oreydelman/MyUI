@@ -59,7 +59,9 @@ here; Lyra's workspace switcher goes in its `headerContent`).
 - Fully typed, no `any`. `forwardRef` on layout primitives, inputs and anything a Tooltip may wrap.
 - Relative imports only. MUI is imported per path (`@mui/material/Button`).
 - Every exported component and hook has a one-line JSDoc description and an `@example`.
-- `const` arrow functions. Comments explain why, not what. Name functions by what they do.
+- `const` arrow functions. Name functions by what they do.
+- Almost no comments. Write one only when the code would be misread without it, and then say why, never
+  what or how. The JSDoc on exported components and hooks is the exception.
 
 ## Platforms
 

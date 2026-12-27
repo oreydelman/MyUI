@@ -37,6 +37,23 @@ export const dialogCloseColor = '#9e9e9e';
 /** Motion durations in ms. */
 export const duration = { fast: 150, base: 200, slow: 300 } as const;
 
+export const rowExit = { slideDuration: 200, closeDuration: 240 } as const;
+
+export const digitRollDuration = 450;
+
+export const slideIn = { distance: 44, duration: 260 } as const;
+
+export const rowEntrance = { duration: 340, tintDuration: 1100, tintOpacity: 0.24 } as const;
+
+export const press = {
+  controlScale: 0.96,
+  cardScale: 0.98,
+  brightness: 0.88,
+  tintAlpha: 0.16,
+  dimOpacity: 0.7,
+  inDuration: 90,
+} as const;
+
 /** Skeleton pulse: one full fade out and back in, and how far it fades. Same on web and native. */
 export const skeletonPulse = { cycle: duration.slow * 6, dimOpacity: 0.45 } as const;
 

@@ -45,37 +45,38 @@ Icons are Ionicons names, or a function `({ color, size }) => node` (`IconSource
 
 ## Theme, primitives, layout
 
-| Name                                                              | Use when                                    | Key props                                                             |
-| ----------------------------------------------------------------- | ------------------------------------------- | --------------------------------------------------------------------- |
-| `AppThemeProvider`                                                | once, at the root                           | `brand`, `direction`, `fonts`, `storage`, `storageKey`, `defaultMode` |
-| `useTheme`                                                        | reading colors, spacing, radius, typography |                                                                       |
-| `useAppTheme`                                                     | changing the color mode                     | `toggleColorMode`, `setColorMode`, `mode`                             |
-| `createNativeTheme`, `resolveThemeColor`, `alpha`, `contrastText` | custom styling                              |                                                                       |
-| `MyUIProvider`, `useLabels`                                       | translating built-in strings                | `labels`                                                              |
-| `AppText`                                                         | all text                                    | `variant`, `color`, `weight`, `align`                                 |
-| `Icon`                                                            | one icon                                    | `icon`, `color`, `size`, `mirrorInRtl`                                |
-| `Button`                                                          | actions                                     | `label`, `variant`, `color`, `size`, `icon`, `loading`, `onPress`     |
-| `IconButton`                                                      | icon-only actions                           | `icon`, `label`, `onPress`                                            |
-| `Card`                                                            | a plain surface                             | `padding`                                                             |
-| `Divider`                                                         | separating rows                             |                                                                       |
-| `Row`, `Column`, `Center`                                         | layout                                      | `spacing`, `alignItems`, `justifyContent`, `flex`, `wrap`             |
-| `ResponsiveRow`                                                   | a row that stacks on phones                 |                                                                       |
-| `ScrollableColumn`                                                | a scrolling region                          | `spacing`                                                             |
-| `PageLayout`                                                      | every screen                                | `hasNaturalHeight` (scrolls), `spacing`                               |
+| Name                                                                              | Use when                                    | Key props                                                             |
+| --------------------------------------------------------------------------------- | ------------------------------------------- | --------------------------------------------------------------------- |
+| `AppThemeProvider`                                                                | once, at the root                           | `brand`, `direction`, `fonts`, `storage`, `storageKey`, `defaultMode` |
+| `useTheme`                                                                        | reading colors, spacing, radius, typography |                                                                       |
+| `useAppTheme`                                                                     | changing the color mode                     | `toggleColorMode`, `setColorMode`, `mode`                             |
+| `createNativeTheme`, `resolveThemeColor`, `alpha`, `contrastText`, `getPressTint` | custom styling                              |                                                                       |
+| `MyUIProvider`, `useLabels`                                                       | translating built-in strings                | `labels`                                                              |
+| `AppText`                                                                         | all text                                    | `variant`, `color`, `weight`, `align`                                 |
+| `Icon`                                                                            | one icon                                    | `icon`, `color`, `size`, `mirrorInRtl`                                |
+| `Button`                                                                          | actions                                     | `label`, `variant`, `color`, `size`, `icon`, `loading`, `onPress`     |
+| `IconButton`                                                                      | icon-only actions                           | `icon`, `label`, `onPress`                                            |
+| `Card`                                                                            | a plain surface                             | `padding`                                                             |
+| `Divider`                                                                         | separating rows                             |                                                                       |
+| `Row`, `Column`, `Center`                                                         | layout                                      | `spacing`, `alignItems`, `justifyContent`, `flex`, `wrap`             |
+| `ResponsiveRow`                                                                   | a row that stacks on phones                 |                                                                       |
+| `ScrollableColumn`                                                                | a scrolling region                          | `spacing`                                                             |
+| `PageLayout`                                                                      | every screen                                | `hasNaturalHeight` (scrolls), `spacing`                               |
 
 ## Hooks
 
-| Name                                                  | Use when                          |
-| ----------------------------------------------------- | --------------------------------- |
-| `useIsSmallScreen`, `useIsMobile`, `useIsLargeScreen` | below 900 / below 600 / from 1200 |
-| `useOpen`                                             | dialog state                      |
-| `useDebouncedValue`, `useMinLoadingDuration`          | timing                            |
-| `useUndoableAction`                                   | optimistic delete with undo       |
-| `useReducedMotion`                                    | before any animation              |
-| `useInsets`                                           | safe-area padding                 |
-| `useBackLayer`, `leaveBackLayers`                     | phone Back closes what is open    |
-| `useTilt`                                             | a card leaning in 3D on drag      |
-| `isNavItemActive`, `findActiveItem`                   | custom navigation                 |
+| Name                                                  | Use when                                                                                                                         |
+| ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `useIsSmallScreen`, `useIsMobile`, `useIsLargeScreen` | below 900 / below 600 / from 1200                                                                                                |
+| `useOpen`                                             | dialog state                                                                                                                     |
+| `useDebouncedValue`, `useMinLoadingDuration`          | timing                                                                                                                           |
+| `useUndoableAction`                                   | optimistic delete with undo                                                                                                      |
+| `useReducedMotion`                                    | before any animation                                                                                                             |
+| `usePress`                                            | your own pressable shrinking like `Button` (`'control'`) or `ClickableCard` (`'card'`); a row uses `getPressTint(theme)` instead |
+| `useInsets`                                           | safe-area padding                                                                                                                |
+| `useBackLayer`, `leaveBackLayers`                     | phone Back closes what is open                                                                                                   |
+| `useTilt`                                             | a card leaning in 3D on drag                                                                                                     |
+| `isNavItemActive`, `findActiveItem`                   | custom navigation                                                                                                                |
 
 ## Shell
 
@@ -124,7 +125,8 @@ top padding.
 
 ## Dialogs
 
-Render dialogs only while open. Dialogs draw above toasts.
+Render dialogs only while open. Dialogs draw above toasts. A bottom sheet closes when its handle is
+dragged down or flicked, through `closeDialog`.
 
 | Name                                       | Use when                        | Key props                                                                                            |
 | ------------------------------------------ | ------------------------------- | ---------------------------------------------------------------------------------------------------- |
@@ -171,32 +173,35 @@ All take `name`, `required`, `rules`, inside a `FormProvider`.
 
 ## UI
 
-| Name                                                | Use when                 | Key props                                                                                                         |
-| --------------------------------------------------- | ------------------------ | ----------------------------------------------------------------------------------------------------------------- |
-| `EmptyState`                                        | no data                  | `icon`, `title`, `description`, `action` (`buttonProps`), `isMuted`, `variant`, `onDropFiles` (web on a computer) |
-| `ErrorState`                                        | loading failed           | `message`, `onRetry`                                                                                              |
-| `ErrorBoundary`, `ErrorFallback`                    | crashes                  | `fallback`, `onError`, `onReload`                                                                                 |
-| `Skeleton`                                          | one loading shape        | `width`, `height`, `radius` (theme name or number; `pill` on a square: circle)                                    |
-| `ListSkeleton`, `CardGridSkeleton`                  | loading                  | `rows` / `count`, `columns`                                                                                       |
-| `LoadingScreen`, `PulseIcon`                        | app boot                 | `icon`, `caption`                                                                                                 |
-| `SnackbarProvider`, `useSnackbar`                   | toasts                   | `alertSuccess`, `alertError`, `alertWarning`, `alertInfo`                                                         |
-| `UndoSnackbar`                                      | undo                     | `open`, `actionKey`, `message`, `onUndo`, `onExpire`, `bottomOffset`                                              |
-| `IconFrame`                                         | tinted or raised tile    | `icon`, `color`, `size`, `variant`                                                                                |
-| `ListRow`                                           | one row                  | `title`, `subtitle`, `icon`, `value`, `onPress`, `endAction`                                                      |
-| `SectionCard`, `ViewAllLink`                        | titled section           | `title`, `action` / `onPress`                                                                                     |
-| `CardGrid`, `ClickableCard`                         | entity cards             | `columns` / `onPress`, `action`, `accentColor`, `isHighlighted`                                                   |
-| `AddTile`                                           | dashed add tile or bar   | `label`, `onPress`, `variant`, `description`, `icon`                                                              |
-| `AccountMenu`                                       | the signed-in user       | `name`, `email`, `photoUri`, `badge`, `items`, `isCompact`                                                        |
-| `ActionMenu`, `MenuTriggerButton`                   | overflow actions         | `open`, `onClose`, `items`                                                                                        |
-| `SettingsGroup`, `SettingsRow`, `ExpandableSection` | settings                 | `title`, `label`, `helper`                                                                                        |
-| `FilterChips`, `QuickPickChip`, `MetricChip`        | chips                    |                                                                                                                   |
-| `InfoTooltip`                                       | "?" explanation          | `content`                                                                                                         |
-| `ActionFab`                                         | floating create button   | `onPress` or `actions`, `buttonProps`                                                                             |
-| `SwipeToDelete`                                     | swipe shortcut           | `onDelete`                                                                                                        |
-| `Avatar`                                            | a person's photo         | `uri`, `name`, `icon`, `color`, `size`, `isHighlighted`                                                           |
-| `EditableText`                                      | edit text in place       | `value`, `onChange`, `placeholder`, `variant`, `weight`, `maxLength`, `showPencil`                                |
-| `EditDeleteButtons`                                 | pencil and bin on a card | `onDelete`, `onEdit`, `editLabel`, `deleteLabel`, `disabled`                                                      |
-| `FileDropZone`                                      | add files                | `onPick`, `onDropFiles` (web), `title`, `hint`, `note`, `buttonLabel`                                             |
+| Name                                                | Use when                        | Key props                                                                                                         |
+| --------------------------------------------------- | ------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `EmptyState`                                        | no data                         | `icon`, `title`, `description`, `action` (`buttonProps`), `isMuted`, `variant`, `onDropFiles` (web on a computer) |
+| `ErrorState`                                        | loading failed                  | `message`, `onRetry`                                                                                              |
+| `ErrorBoundary`, `ErrorFallback`                    | crashes                         | `fallback`, `onError`, `onReload`                                                                                 |
+| `Skeleton`                                          | one loading shape               | `width`, `height`, `radius` (theme name or number; `pill` on a square: circle)                                    |
+| `ListSkeleton`, `CardGridSkeleton`                  | loading                         | `rows` / `count`, `columns`                                                                                       |
+| `LoadingScreen`, `PulseIcon`                        | app boot                        | `icon`, `caption`                                                                                                 |
+| `SnackbarProvider`, `useSnackbar`                   | toasts                          | `alertSuccess`, `alertError`, `alertWarning`, `alertInfo`                                                         |
+| `UndoSnackbar`                                      | undo                            | `open`, `actionKey`, `message`, `onUndo`, `onExpire`, `bottomOffset`                                              |
+| `IconFrame`                                         | tinted or raised tile           | `icon`, `color`, `size`, `variant`                                                                                |
+| `ListRow`                                           | one row                         | `title`, `subtitle`, `icon`, `value`, `onPress`, `endAction`                                                      |
+| `SectionCard`, `ViewAllLink`                        | titled section                  | `title`, `action` / `onPress`                                                                                     |
+| `CardGrid`, `ClickableCard`                         | entity cards                    | `columns` / `onPress`, `action`, `accentColor`, `isHighlighted`                                                   |
+| `AddTile`                                           | dashed add tile or bar          | `label`, `onPress`, `variant`, `description`, `icon`                                                              |
+| `AccountMenu`                                       | the signed-in user              | `name`, `email`, `photoUri`, `badge`, `items`, `isCompact`                                                        |
+| `ActionMenu`, `MenuTriggerButton`                   | overflow actions                | `open`, `onClose`, `items`                                                                                        |
+| `SettingsGroup`, `SettingsRow`, `ExpandableSection` | settings                        | `title`, `label`, `helper`                                                                                        |
+| `FilterChips`, `QuickPickChip`, `MetricChip`        | chips                           |                                                                                                                   |
+| `InfoTooltip`                                       | "?" explanation                 | `content`                                                                                                         |
+| `ActionFab`                                         | floating create button          | `onPress` or `actions`, `buttonProps`                                                                             |
+| `SwipeToDelete`                                     | swipe shortcut                  | `onDelete`, `opensConfirmation` (when `onDelete` asks first)                                                      |
+| `RollingNumber`                                     | a figure that changes on screen | `text` (already formatted), text props                                                                            |
+| `RowEntrance`                                       | a just-added row                | `isNew`, a stable `key`                                                                                           |
+| `SlideOnChange`                                     | stepping through months         | `position` (a number that grows ahead)                                                                            |
+| `Avatar`                                            | a person's photo                | `uri`, `name`, `icon`, `color`, `size`, `isHighlighted`                                                           |
+| `EditableText`                                      | edit text in place              | `value`, `onChange`, `placeholder`, `variant`, `weight`, `maxLength`, `showPencil`                                |
+| `EditDeleteButtons`                                 | pencil and bin on a card        | `onDelete`, `onEdit`, `editLabel`, `deleteLabel`, `disabled`                                                      |
+| `FileDropZone`                                      | add files                       | `onPick`, `onDropFiles` (web), `title`, `hint`, `note`, `buttonLabel`                                             |
 
 `SnackbarProvider`, `UndoSnackbar`, `ActionFab`, `LoadingScreen` and `ErrorFallback` position
 against their parent: place them at the app or screen root, not inside scrolling content.

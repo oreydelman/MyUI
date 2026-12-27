@@ -1,9 +1,16 @@
-import { useTheme } from '@mui/material/styles';
+import Button from '@mui/material/Button';
+import { alpha, useTheme } from '@mui/material/styles';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import { MyUIProvider, useLabels } from '../../src/core/labels';
-import { AppThemeProvider, createAppTheme, defaultBrand, useAppTheme } from '../../src/web/theme';
+import {
+  AppThemeProvider,
+  createAppTheme,
+  defaultBrand,
+  pressStyles,
+  useAppTheme,
+} from '../../src/web/theme';
 import { resolveThemeColor } from '../../src/web/utils/color';
 
 describe('createAppTheme', () => {
@@ -34,6 +41,29 @@ describe('createAppTheme', () => {
 
     expect(theme.shape.borderRadius).toBe(6);
     expect(theme.components?.MuiCard).toBeDefined();
+  });
+
+  it('answers a press without a ripple, and still shows keyboard focus', async () => {
+    render(
+      <AppThemeProvider>
+        <Button>Save</Button>
+      </AppThemeProvider>
+    );
+    await userEvent.tab();
+
+    const button = screen.getByRole('button', { name: 'Save' });
+    expect(button).toHaveClass('Mui-focusVisible');
+    expect(getComputedStyle(button).outline).toContain('solid');
+    expect(button.querySelector('.MuiTouchRipple-root')).toBeNull();
+  });
+
+  it('shrinks a pressed button and tints a pressed row', () => {
+    const theme = createAppTheme(defaultBrand, 'light');
+
+    expect(pressStyles.control['&:active']).toMatchObject({ scale: '0.96', opacity: 1 });
+    expect(Object.values(pressStyles.row(theme))[0]).toMatchObject({
+      backgroundColor: alpha(theme.palette.primary.main, 0.16),
+    });
   });
 
   it('resolves palette names, paths and raw colors', () => {

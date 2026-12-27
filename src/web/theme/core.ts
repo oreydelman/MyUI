@@ -7,4 +7,5 @@ export type { ColorModeContextValue } from './colorModeContext';
 export { useAppTheme } from './colorModeContext';
 export type { CreateAppThemeOptions, ThemeFonts } from './createAppTheme';
 export { createAppTheme, defaultFonts } from './createAppTheme';
+export { pressStyles, pressTransition } from './press';
 export { duration, easing, media, radius, sizes } from './tokens';

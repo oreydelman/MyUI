@@ -4,7 +4,34 @@ Newest first. One entry per release, saying what was added, changed or fixed and
 not released yet goes under "Unreleased". Entries up to 0.5.2 were written afterwards from git
 history; where no reason was recorded, none is given.
 
-## Unreleased
+## 0.23.0 (2026-12-27)
+
+- Changed: `SwipeToDelete` (web and native) follows the finger all the way, grows its bin once
+  letting go will delete, and deletes on a quick flick. The row then slides out and its gap closes
+  before `onDelete` runs. Pass `opensConfirmation` when `onDelete` opens a dialog, so the row returns
+  to its place instead. Why: the row stopped at 150px while deleting needed 200px, so the last part
+  of the drag moved nothing, and the row snapped back before it was deleted.
+- Added: `RollingNumber` (web and native), a formatted number whose changed digits roll. Why: Lyra's
+  balance counted up from zero on every change, which showed a wrong figure for a moment.
+- Added: `RowEntrance` (web and native), which opens a place in a list for a row the user just added.
+- Added: `SlideOnChange` (web and native), which slides content in from the side it comes from when
+  stepping through months or days.
+- Added: bottom sheets (`AppDialog` below 900, and everything built on it) can be dragged down and
+  flicked closed (web and native). The sheet follows the finger, can be caught mid-motion, resists a
+  pull up, and springs back or closes depending on distance and speed. On web a touch drags from
+  anywhere the content is not scrolling, and a mouse from the handle; on native, from the handle.
+  Closing calls `closeDialog`, like a tap outside, and a sheet the app keeps open springs back. Why:
+  the handle was drawn but did nothing.
+- Changed: **a visible change in every app.** A press now answers at once (web and native). Buttons and
+  icon buttons shrink to 96% and `ClickableCard` to 98%, slightly darker, and pop back when let go.
+  Rows (`ListRow`, menu items, sidebar rows, collapsible headers, native option lists) tint with the
+  primary color. On web every other pressable dims to 70%. With reduced motion nothing shrinks. This
+  replaces MUI's ripple, which is off through the theme; keyboard focus, which the ripple also drew,
+  is an outline. To bring the ripple back, pass `themeOptions` with
+  `components.MuiButtonBase.defaultProps.disableRipple: false`. Why: Or liked it in the demo page and
+  wants it in every app.
+- Added: `pressStyles` (`control`, `card`, `row`) and `pressTransition` on web, and `usePress` and
+  `getPressTint` on native, to give an app's own pressable the same answer.
 
 ## 0.22.1 (2026-12-27)
 

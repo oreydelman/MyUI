@@ -1,6 +1,7 @@
 import { type ComponentRef, forwardRef } from 'react';
 import {
   ActivityIndicator,
+  Animated,
   Pressable,
   type PressableProps,
   type StyleProp,
@@ -9,11 +10,15 @@ import {
   type ViewStyle,
 } from 'react-native';
 
+import { press } from '../../core/theme/tokens';
+import { usePress } from '../hooks/usePress';
 import { useTheme } from '../theme/AppThemeProvider';
 import { alpha } from '../theme/color';
 import type { PaletteColorName } from '../theme/createNativeTheme';
 import { AppText } from './AppText';
 import { Icon, type IconSource } from './Icon';
+
+const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
 export interface ButtonProps extends Omit<PressableProps, 'children' | 'style'> {
   label: string;
@@ -58,16 +63,21 @@ export const Button = forwardRef<ComponentRef<typeof View>, ButtonProps>(
       : isContained
         ? tone.contrastText
         : tone.main;
+    const { isPressed, scaleStyle, pressHandlers } = usePress('control', {
+      ...props,
+      disabled: isDisabled,
+    });
 
     return (
-      <Pressable
+      <AnimatedPressable
         ref={ref}
         accessibilityRole="button"
         accessibilityLabel={label}
         accessibilityState={{ disabled: isDisabled, busy: loading }}
         {...props}
+        {...pressHandlers}
         disabled={isDisabled}
-        style={({ pressed }) => [
+        style={[
           styles.base,
           {
             minHeight: size === 'large' ? theme.sizes.buttonHeightLarge : theme.sizes.buttonHeight,
@@ -80,12 +90,13 @@ export const Button = forwardRef<ComponentRef<typeof View>, ButtonProps>(
               ? isDisabled
                 ? theme.colors.action.disabledBackground
                 : tone.main
-              : pressed
+              : isPressed
                 ? alpha(tone.main, 0.12)
                 : 'transparent',
-            opacity: pressed && isContained ? 0.85 : 1,
+            opacity: isPressed && isContained ? press.brightness : 1,
           },
           fullWidth && styles.fullWidth,
+          scaleStyle,
           style,
         ]}
       >
@@ -97,7 +108,7 @@ export const Button = forwardRef<ComponentRef<typeof View>, ButtonProps>(
         <AppText variant="button" color={textColor} numberOfLines={1}>
           {label}
         </AppText>
-      </Pressable>
+      </AnimatedPressable>
     );
   }
 );

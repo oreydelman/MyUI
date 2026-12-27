@@ -3,6 +3,7 @@ import { Pressable, type StyleProp, StyleSheet, View, type ViewStyle } from 'rea
 
 import { AppText } from '../primitives/AppText';
 import { useTheme } from '../theme/AppThemeProvider';
+import { getPressTint } from '../theme/color';
 
 export interface ListRowProps {
   title: string;
@@ -79,7 +80,7 @@ export const ListRow = ({
       onPress={onPress}
       style={({ pressed }) => [
         rowStyle,
-        pressed && { backgroundColor: theme.colors.action.hover },
+        pressed && { backgroundColor: getPressTint(theme) },
         style,
       ]}
     >
