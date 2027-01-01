@@ -8,6 +8,7 @@ import dayjs, { type Dayjs } from 'dayjs';
 import { useState } from 'react';
 
 import { useLabels } from '../../core/labels/MyUIProvider';
+import { useBackLayer } from '../hooks/useBackLayer';
 import { Row, type RowProps } from '../layout/Row';
 import { media } from '../theme/tokens';
 import { flipIconForRtl } from './flipIconForRtl';
@@ -48,6 +49,10 @@ export const MonthSelector = ({
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
   const previous = value.subtract(1, 'month').startOf('month');
   const next = value.add(1, 'month').startOf('month');
+
+  const closePanel = () => setAnchorEl(null);
+
+  useBackLayer(Boolean(anchorEl), closePanel);
 
   return (
     <>
@@ -91,7 +96,7 @@ export const MonthSelector = ({
       <Popover
         open={Boolean(anchorEl)}
         anchorEl={anchorEl}
-        onClose={() => setAnchorEl(null)}
+        onClose={closePanel}
         anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
         transformOrigin={{ vertical: 'top', horizontal: 'center' }}
       >
@@ -102,7 +107,7 @@ export const MonthSelector = ({
           formatMonthName={formatMonthName}
           onSelect={month => {
             onChange(month);
-            setAnchorEl(null);
+            closePanel();
           }}
         />
       </Popover>

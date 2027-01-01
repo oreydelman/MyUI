@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { type BackStack, createBackStack } from '../../src/native/hooks/backStack';
+import { type BackStack, createBackStack } from '../../src/core/hooks/backStack';
 
 /** jsdom moves through history after a task, like a browser. */
 const settle = () => new Promise(resolve => setTimeout(resolve, 80));
@@ -95,5 +95,98 @@ describe('createBackStack', () => {
 
     expect(window.history.state).toEqual({ id: 'page' });
     expect(layer.back).not.toHaveBeenCalled();
+  });
+
+  it('keeps an address the app replaced while something was open', async () => {
+    start();
+    const layer = { back: vi.fn(() => stack.remove(layer)) };
+    stack.add(layer);
+    window.history.replaceState({ ...window.history.state, id: 'filtered' }, '', '/page?filter=1');
+
+    await pressBack();
+
+    expect(layer.back).toHaveBeenCalledTimes(1);
+    expect(window.history.state).toEqual({ id: 'filtered' });
+    expect(window.location.search).toBe('?filter=1');
+  });
+
+  it('closes a view opened after a reload that left the extra entry behind', async () => {
+    window.history.replaceState({ id: 'page' }, '', '/page');
+    window.history.pushState({ id: 'page', myuiBackGuard: true }, '');
+    stack = createBackStack(window);
+    const layer = { back: vi.fn(() => stack.remove(layer)) };
+    stack.add(layer);
+
+    await pressBack();
+
+    expect(layer.back).toHaveBeenCalledTimes(1);
+    expect(window.history.state).toEqual({ id: 'page' });
+  });
+});
+
+describe('createBackStack on Android', () => {
+  const open: FakeWatcher[] = [];
+
+  class FakeWatcher {
+    onclose: (() => void) | null = null;
+
+    constructor() {
+      open.push(this);
+    }
+
+    destroy() {
+      const index = open.indexOf(this);
+
+      if (index > -1) {
+        open.splice(index, 1);
+      }
+    }
+  }
+
+  const pressAndroidBack = async () => {
+    const watcher = open.pop();
+    watcher?.onclose?.();
+    await settle();
+
+    return Boolean(watcher);
+  };
+
+  it('closes one layer per press without touching history, then lets Back leave', async () => {
+    const stack = createBackStack(
+      Object.assign(Object.create(window) as Window, {
+        history: window.history,
+        location: window.location,
+        navigator: { userAgent: 'Mozilla/5.0 (Linux; Android 16) Chrome/150' },
+        addEventListener: () => {},
+        removeEventListener: () => {},
+        CloseWatcher: FakeWatcher,
+      })
+    );
+    const length = window.history.length;
+    let step = 3;
+    const sheet = { back: vi.fn(() => stack.remove(sheet)) };
+    const form = {
+      back: () => {
+        step -= 1;
+
+        if (step === 1) {
+          stack.remove(form);
+        }
+      },
+    };
+    stack.add(sheet);
+    stack.add(form);
+
+    await pressAndroidBack();
+    expect(step).toBe(2);
+    await pressAndroidBack();
+    expect(step).toBe(1);
+    expect(sheet.back).not.toHaveBeenCalled();
+    await pressAndroidBack();
+    expect(sheet.back).toHaveBeenCalledTimes(1);
+
+    expect(await pressAndroidBack()).toBe(false);
+    expect(window.history.length).toBe(length);
+    stack.dispose();
   });
 });

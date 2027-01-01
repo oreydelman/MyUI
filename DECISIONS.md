@@ -119,7 +119,11 @@
 
 - **Back closes one layer per press, newest first.** A menu, a sheet, a dialog, an expanded row or a
   form's later step is a layer; Back leaves the page only when none is open.
-- **The web keeps one extra history entry, not one per layer.** The browser tells a page about Back
+- **Android uses `CloseWatcher`, other browsers a history entry.** Android browsers give Back to a
+  `CloseWatcher` before moving through history. It leaves the address and the router alone, and it
+  works for several presses in a row, where Chrome skips history entries added without a new tap.
+  Only Android: on a computer a `CloseWatcher` gets Escape and not the browser's Back.
+- **The history way keeps one extra entry, not one per layer.** The browser tells a page about Back
   only after going back, so while anything is open the page keeps a copy of its own entry on top
   and puts it back after each press while more is open. One entry per layer would leave dead
   entries behind whenever the app closes a layer itself, since a page cannot remove history.

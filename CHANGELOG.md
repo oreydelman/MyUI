@@ -4,6 +4,20 @@ Newest first. One entry per release, saying what was added, changed or fixed and
 not released yet goes under "Unreleased". Entries up to 0.5.2 were written afterwards from git
 history; where no reason was recorded, none is given.
 
+## 0.24.0 (2027-01-01)
+
+- Added: the phone's Back closes what is open on web too, one thing per press, instead of leaving the
+  page. `AppDialog` (and its sheet, `ConfirmDialog`, `FormDialog`, `SettingsDialog`, the icon picker),
+  `ActionMenu`, `AccountMenu`, `MonthSelector`, `RHFDatePicker`, `MultiSelectChip`, every select field,
+  `LanguageSelect` and the phone sidebar do it by themselves. `useBackLayer` and `leaveBackLayers` are
+  now in `/hooks` for an app's own views, as on native. Why: native had this since 0.12.0, and in Lyra
+  on a phone Back with a sheet open left the page.
+- Changed: on Android, Back is taken with the browser's `CloseWatcher` instead of an extra history
+  entry (web, and native in a browser). Why: Chrome skips entries a page adds right after a Back with no
+  tap between, so a second Back (a dialog over a sheet, step 3 to step 1) left the page.
+- Fixed: where the history entry is still used, an address the app replaces while something is open
+  (a filter kept in the URL) stays after closing, and Back works after a reload with something open.
+
 ## 0.23.0 (2026-12-27)
 
 - Changed: `SwipeToDelete` (web and native) follows the finger all the way, grows its bin once

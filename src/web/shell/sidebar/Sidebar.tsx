@@ -5,6 +5,7 @@ import { type ReactNode, useMemo } from 'react';
 
 import { useLabels } from '../../../core/labels/MyUIProvider';
 import { useIsSmallScreen } from '../../hooks/breakpoints';
+import { useBackLayer } from '../../hooks/useBackLayer';
 import { Column } from '../../layout/Column';
 import { ScrollableColumn } from '../../layout/ScrollableColumn';
 import { duration, easing, media, sizes } from '../../theme/tokens';
@@ -58,6 +59,8 @@ export const Sidebar = ({
   const labels = useLabels();
   const isExpanded = isSmallScreen || expanded;
   const slideFromRelease = useSwipeReleasePosition();
+
+  useBackLayer(isSmallScreen && mobileOpen, onMobileClose);
 
   const context = useMemo(
     () => ({
