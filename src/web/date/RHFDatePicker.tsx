@@ -4,12 +4,13 @@ import type { DateView } from '@mui/x-date-pickers';
 import { DesktopDatePicker } from '@mui/x-date-pickers/DesktopDatePicker';
 import { MobileDatePicker } from '@mui/x-date-pickers/MobileDatePicker';
 import dayjs, { type Dayjs } from 'dayjs';
-import { forwardRef, useId } from 'react';
+import { forwardRef, useId, useState } from 'react';
 import { useController } from 'react-hook-form';
 
 import { useFieldRules } from '../../core/forms/useFieldRules';
 import { useLabels } from '../../core/labels/MyUIProvider';
 import { useIsMobile } from '../hooks/breakpoints';
+import { useBackLayer } from '../hooks/useBackLayer';
 import { Column } from '../layout/Column';
 
 export interface RHFDatePickerProps {
@@ -64,10 +65,24 @@ export const RHFDatePicker = forwardRef<HTMLInputElement, RHFDatePickerProps>(
     const isMobile = useIsMobile();
     const labels = useLabels();
     const labelId = useId();
+    const [isSelfOpen, setIsSelfOpen] = useState(false);
+    const isOpen = open ?? isSelfOpen;
     const rules = useFieldRules({ label, required });
     const { field, fieldState } = useController({ name, rules });
     const Picker = isMobile ? MobileDatePicker : DesktopDatePicker;
     const views: DateView[] = monthYearOnly ? ['year', 'month'] : ['year', 'month', 'day'];
+
+    const openCalendar = () => {
+      setIsSelfOpen(true);
+      onOpen?.();
+    };
+
+    const closeCalendar = () => {
+      setIsSelfOpen(false);
+      onClose?.();
+    };
+
+    useBackLayer(isOpen, closeCalendar);
 
     return (
       <Column spacing={0.5} sx={{ minWidth: 0.5 }}>
@@ -89,9 +104,9 @@ export const RHFDatePicker = forwardRef<HTMLInputElement, RHFDatePickerProps>(
           minDate={minDate}
           maxDate={maxDate}
           disabled={disabled}
-          open={open}
-          onOpen={onOpen}
-          onClose={onClose}
+          open={isOpen}
+          onOpen={openCalendar}
+          onClose={closeCalendar}
           inputRef={element => {
             field.ref(element);
 

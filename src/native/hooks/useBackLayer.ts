@@ -1,20 +1,9 @@
 import { useEffect, useRef } from 'react';
 import { BackHandler, Platform } from 'react-native';
 
-import { type BackStack, type BackWindow, createBackStack } from './backStack';
+import { getAppBackStack } from '../../core/hooks/backStack';
 
-let webStack: BackStack | null = null;
-
-const stackForWeb = () => {
-  const win = (globalThis as { window?: BackWindow }).window;
-
-  if (Platform.OS !== 'web' || !win) {
-    return null;
-  }
-  webStack ??= createBackStack(win);
-
-  return webStack;
-};
+const stackForWeb = () => (Platform.OS === 'web' ? getAppBackStack() : null);
 
 interface BackLayerOptions {
   /**
@@ -27,8 +16,8 @@ interface BackLayerOptions {
 /**
  * While `active`, the phone's Back calls `back` instead of leaving the page: closing a menu, sheet,
  * dialog or expanded row, or going to the previous step of a form. Layers stack, so one press
- * undoes only the newest. On the web (Chrome on Android) this keeps one extra history entry while
- * anything is open; leave the page with `leaveBackLayers` so that entry goes first.
+ * undoes only the newest. On the web, browsers other than Android's keep one extra history entry
+ * while anything is open; leave the page with `leaveBackLayers` so that entry goes first.
  *
  * @example
  * useBackLayer(step > 1, () => setStep(step - 1));

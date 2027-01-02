@@ -13,6 +13,7 @@ import { forwardRef, type ReactElement, type ReactNode, type Ref, useId } from '
 
 import { useLabels } from '../../core/labels/MyUIProvider';
 import { useIsSmallScreen } from '../hooks/breakpoints';
+import { useBackLayer } from '../hooks/useBackLayer';
 import { Row } from '../layout/Row';
 import { radius } from '../theme/tokens';
 import type { ThemeColor } from '../utils/color';
@@ -79,7 +80,7 @@ const HANDLE_STYLE: SxProps<Theme> = {
 
 /**
  * The app's dialog: centered from `md` up, a bottom sheet below it. The sheet follows a drag down
- * and closes with a flick. Render it only while open and order actions as cancel, then primary.
+ * and closes with a flick. The phone's Back closes it too. Render it only while open and order actions as cancel, then primary.
  *
  * @example
  * {isOpen && (
@@ -106,6 +107,8 @@ export const AppDialog = ({
   const theme = useTheme();
   const labels = useLabels();
   const titleId = useId();
+
+  useBackLayer(isOpen, closeDialog);
 
   const isSheet = isSmallScreen && !forceDialog;
   const { sheetRef, handleRef } = useSheetDrag(isOpen && isSheet, closeDialog);

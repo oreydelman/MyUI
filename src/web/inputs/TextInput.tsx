@@ -1,3 +1,4 @@
+import type { SelectProps } from '@mui/material/Select';
 import TextField, { type TextFieldProps } from '@mui/material/TextField';
 import {
   type ChangeEvent,
@@ -20,6 +21,7 @@ import { useFieldRules } from '../../core/forms/useFieldRules';
 import { useLabels } from '../../core/labels/MyUIProvider';
 import { Column } from '../layout/Column';
 import { NumberStepper } from './NumberStepper';
+import { useSelectBackLayer } from './useSelectBackLayer';
 
 export type TextInputProps = Omit<TextFieldProps, 'name' | 'required' | 'label' | 'inputRef'> & {
   /** Field path in the surrounding react-hook-form form. */
@@ -85,6 +87,8 @@ export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
     });
     const { field, fieldState } = useController({ name, rules: fieldRules });
     const [draft, setDraft] = useState<string | null>(null);
+    const selectSlotProps = slotProps?.select as SelectProps | undefined;
+    const selectOpenProps = useSelectBackLayer(selectSlotProps);
     const inputRef = useRef<HTMLInputElement | null>(null);
 
     useImperativeHandle(ref, () => inputRef.current!, []);
@@ -171,6 +175,7 @@ export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
           helperText={errorMessage ?? helperText}
           slotProps={{
             ...slotProps,
+            ...(props.select && { select: { ...selectSlotProps, ...selectOpenProps } }),
             input: { ...inputSlotProps, endAdornment },
             htmlInput: {
               ...(isGrouped && { inputMode: 'decimal' }),

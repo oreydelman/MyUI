@@ -99,20 +99,21 @@ In the tables, "root" means `@oreydelman/myui` or the named subpath; other value
 
 ## Hooks (root, `/hooks`)
 
-| Name                    | Use when                                                            |
-| ----------------------- | ------------------------------------------------------------------- |
-| `useIsSmallScreen`      | below 900px: mobile shell behavior                                  |
-| `useIsMobile`           | below 600px: phone-only behavior                                    |
-| `useIsLargeScreen`      | 1200px and up                                                       |
-| `useOpen`               | dialog state: `[isOpen, open, close]`                               |
-| `useDebouncedValue`     | waiting for typing to stop                                          |
-| `useMinLoadingDuration` | stopping a loader from flashing                                     |
-| `useOnlineStatus`       | showing offline state                                               |
-| `useUndoableAction`     | optimistic delete with undo: `pending`, `trigger`, `undo`, `expire` |
-| `useDragScroll`         | mouse-dragging a horizontal strip                                   |
-| `useInViewTrigger`      | infinite scroll sentinel                                            |
-| `useFittingRowCount`    | showing only as many rows as fit (`FIT_ROW_ATTRIBUTE`)              |
-| `useTilt`               | a card or device leaning in 3D toward the mouse, and with a drag    |
+| Name                              | Use when                                                                                    |
+| --------------------------------- | ------------------------------------------------------------------------------------------- |
+| `useIsSmallScreen`                | below 900px: mobile shell behavior                                                          |
+| `useIsMobile`                     | below 600px: phone-only behavior                                                            |
+| `useIsLargeScreen`                | 1200px and up                                                                               |
+| `useOpen`                         | dialog state: `[isOpen, open, close]`                                                       |
+| `useDebouncedValue`               | waiting for typing to stop                                                                  |
+| `useMinLoadingDuration`           | stopping a loader from flashing                                                             |
+| `useOnlineStatus`                 | showing offline state                                                                       |
+| `useUndoableAction`               | optimistic delete with undo: `pending`, `trigger`, `undo`, `expire`                         |
+| `useDragScroll`                   | mouse-dragging a horizontal strip                                                           |
+| `useInViewTrigger`                | infinite scroll sentinel                                                                    |
+| `useFittingRowCount`              | showing only as many rows as fit (`FIT_ROW_ATTRIBUTE`)                                      |
+| `useBackLayer`, `leaveBackLayers` | the phone's Back closes your own open view; MyUI's dialogs, menus and pickers already do it |
+| `useTilt`                         | a card or device leaning in 3D toward the mouse, and with a drag                            |
 
 ## App shell (`/shell`)
 

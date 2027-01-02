@@ -5,6 +5,7 @@ import Typography from '@mui/material/Typography';
 
 import { type FlagCode, flagImages } from '../../core/flags/flagImages';
 import { Row } from '../layout/Row';
+import { useSelectBackLayer } from './useSelectBackLayer';
 
 export interface LanguageOption<TCode extends string = string> {
   code: TCode;
@@ -35,21 +36,26 @@ export const LanguageSelect = <TCode extends string>({
   value,
   languages,
   onChange,
-}: LanguageSelectProps<TCode>) => (
-  <Select
-    size="small"
-    value={value}
-    onChange={event => onChange(event.target.value as TCode)}
-    inputProps={{ 'aria-label': label }}
-    sx={{ width: 160, flexShrink: 0 }}
-  >
-    {languages.map(language => (
-      <MenuItem key={language.code} value={language.code}>
-        <Row spacing={1.5} alignItems="center">
-          <Box component="img" src={flagImages[language.flag]} alt="" sx={{ width: 20 }} />
-          <Typography variant="body2">{language.label}</Typography>
-        </Row>
-      </MenuItem>
-    ))}
-  </Select>
-);
+}: LanguageSelectProps<TCode>) => {
+  const openProps = useSelectBackLayer();
+
+  return (
+    <Select
+      {...openProps}
+      size="small"
+      value={value}
+      onChange={event => onChange(event.target.value as TCode)}
+      inputProps={{ 'aria-label': label }}
+      sx={{ width: 160, flexShrink: 0 }}
+    >
+      {languages.map(language => (
+        <MenuItem key={language.code} value={language.code}>
+          <Row spacing={1.5} alignItems="center">
+            <Box component="img" src={flagImages[language.flag]} alt="" sx={{ width: 20 }} />
+            <Typography variant="body2">{language.label}</Typography>
+          </Row>
+        </MenuItem>
+      ))}
+    </Select>
+  );
+};

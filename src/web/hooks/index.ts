@@ -6,6 +6,7 @@ export { useOpen } from '../../core/hooks/useOpen';
 export type { UndoableAction, UseUndoableActionOptions } from '../../core/hooks/useUndoableAction';
 export { useUndoableAction } from '../../core/hooks/useUndoableAction';
 export { useIsLargeScreen, useIsMobile, useIsSmallScreen } from './breakpoints';
+export { leaveBackLayers, useBackLayer } from './useBackLayer';
 export { useDragScroll } from './useDragScroll';
 export type { UseFittingRowCountOptions } from './useFittingRowCount';
 export { FIT_ROW_ATTRIBUTE, useFittingRowCount } from './useFittingRowCount';

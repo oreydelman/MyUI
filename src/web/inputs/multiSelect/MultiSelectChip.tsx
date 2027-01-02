@@ -9,6 +9,7 @@ import Typography from '@mui/material/Typography';
 import { type MouseEvent, useState } from 'react';
 
 import { useLabels } from '../../../core/labels/MyUIProvider';
+import { useBackLayer } from '../../hooks/useBackLayer';
 import { getScrollbarStyle } from '../../layout/scrollbarStyle';
 import { radius, sizes } from '../../theme/tokens';
 import { mergeSx } from '../../utils/sx';
@@ -44,6 +45,10 @@ export const MultiSelectChip = ({
   // Popover positions are computed in script, so the RTL style plugin can't mirror them.
   const startSide = theme.direction === 'rtl' ? 'right' : 'left';
 
+  const closeList = () => setAnchorEl(null);
+
+  useBackLayer(Boolean(anchorEl), closeList);
+
   const toggleItem = (id: string) =>
     onChange(
       selectedIds.includes(id) ? selectedIds.filter(other => other !== id) : [...selectedIds, id]
@@ -77,7 +82,7 @@ export const MultiSelectChip = ({
       <Popover
         open={Boolean(anchorEl)}
         anchorEl={anchorEl}
-        onClose={() => setAnchorEl(null)}
+        onClose={closeList}
         anchorOrigin={{ vertical: 'bottom', horizontal: startSide }}
         transformOrigin={{ vertical: 'top', horizontal: startSide }}
         slotProps={{

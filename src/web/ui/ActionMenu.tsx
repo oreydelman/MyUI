@@ -8,6 +8,7 @@ import { useTheme } from '@mui/material/styles';
 import Tooltip from '@mui/material/Tooltip';
 import { type MouseEvent, type ReactNode } from 'react';
 
+import { useBackLayer } from '../hooks/useBackLayer';
 import { stopReactPropagation } from '../utils/events';
 
 export interface ActionMenuItem {
@@ -40,6 +41,9 @@ export interface ActionMenuProps extends Omit<MenuProps, 'open' | 'onClose'> {
  */
 export const ActionMenu = ({ open, onClose, items, header, ...menuProps }: ActionMenuProps) => {
   const theme = useTheme();
+
+  // Handlers may stop the event, and Back has none of its own.
+  useBackLayer(open, () => onClose(new Event('close') as unknown as MouseEvent<HTMLElement>));
 
   return (
     <Menu
